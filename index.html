@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>クリエイター検索｜新人Streamerのための制作依頼先リンク集（非公式）</title>
+<meta name="description" content="新人VTuber・歌い手などのStreamerが、イラスト・Live2D・MV・サムネイル・MIXなどの制作を依頼できるクリエイターを探せる非公式リンク集です。料金・実績数・受付状況で絞り込めます。">
+<meta property="og:title" content="クリエイター検索｜新人Streamerのための制作依頼先リンク集">
+<meta property="og:description" content="イラスト・Live2D・MV・サムネ・MIXなど、制作依頼先を料金・実績・受付状況で絞り込める非公式リンク集。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3d7cf5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%98%81%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f6fb; --surface:#fff; --surface-2:#eef2f8; --surface-3:#e4eaf3;
+  --text:#1b2330; --muted:#5d6878; --faint:#8a94a3; --line:#dce3ed;
+  --accent:#3d7cf5; --accent-2:#7b61ff; --accent-ink:#fff; --accent-soft:#e4edff;
+  --open:#0f9a4c; --open-soft:#daf4e5; --limited:#b86e00; --limited-soft:#fff0d1;
+  --closed:#b42318; --closed-soft:#fde4e1;
+  --c-illust:#e0457b; --c-model:#8457f0; --c-video:#e96d12; --c-design:#0c968f; --c-music:#2d6fe0; --c-other:#667085;
+  --shadow:0 1px 2px rgba(22,40,80,.06),0 6px 18px rgba(22,40,80,.06);
+  --shadow-hi:0 2px 4px rgba(22,40,80,.08),0 12px 28px rgba(22,40,80,.12);
+  --r:14px; --tb-h:112px;
+  --av-l:86%; --av-ink-l:32%; --av-s:70%;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141c; --surface:#171d27; --surface-2:#1f2733; --surface-3:#2a3341;
+    --text:#e8edf5; --muted:#a3adbd; --faint:#7a8597; --line:#2b3442;
+    --accent:#6b9bff; --accent-2:#a08cff; --accent-ink:#0b1220; --accent-soft:#1d2b48;
+    --open:#4fd28a; --open-soft:#163626; --limited:#f3b453; --limited-soft:#3a2c12;
+    --closed:#ff8a80; --closed-soft:#3d1c1a;
+    --c-illust:#ff7aa6; --c-model:#b197ff; --c-video:#ff9f5a; --c-design:#3fd0c6; --c-music:#78a6ff; --c-other:#a3adbd;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+    --shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4);
+    --av-l:30%; --av-ink-l:86%; --av-s:40%;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#171d27; --surface-2:#1f2733; --surface-3:#2a3341;
+  --text:#e8edf5; --muted:#a3adbd; --faint:#7a8597; --line:#2b3442;
+  --accent:#6b9bff; --accent-2:#a08cff; --accent-ink:#0b1220; --accent-soft:#1d2b48;
+  --open:#4fd28a; --open-soft:#163626; --limited:#f3b453; --limited-soft:#3a2c12;
+  --closed:#ff8a80; --closed-soft:#3d1c1a;
+  --c-illust:#ff7aa6; --c-model:#b197ff; --c-video:#ff9f5a; --c-design:#3fd0c6; --c-music:#78a6ff; --c-other:#a3adbd;
+  --av-l:30%; --av-ink-l:86%; --av-s:40%;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html:has(dialog[open]),html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.hero{padding:18px 0 10px;background:
+  radial-gradient(900px 220px at 10% -40%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+  radial-gradient(700px 200px at 95% -30%,color-mix(in srgb,var(--accent-2) 20%,transparent),transparent 70%)}
+.hero-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
+.brand{display:flex;align-items:center;gap:10px;margin:0;font-size:22px;line-height:1.25;letter-spacing:.02em}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:22px;box-shadow:var(--shadow)}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.hero-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.hero-stats li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.hero-stats b{color:var(--text);font-size:14px}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb-row{display:flex;gap:8px;align-items:center;padding-top:10px}
+.search{position:relative;flex:1;min-width:0}
+.search input{width:100%;height:42px;padding:0 36px 0 38px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.search input::placeholder{color:var(--faint)}
+.search svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--faint)}
+.search .clear{position:absolute;right:6px;top:50%;translate:0 -50%;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--faint);display:none}
+.search.has-q .clear{display:block}
+.sort{height:42px;max-width:44vw;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a94a3' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;box-shadow:var(--shadow)}
+.filter-btn{display:none;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);white-space:nowrap;align-items:center;gap:6px}
+.filter-btn .n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.filter-btn .n:empty{display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.chip:active{transform:scale(.97)}
+.chip .cnt{font-weight:500;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--cc,var(--accent));border-color:var(--cc,var(--accent));color:#fff}
+.chip[aria-pressed="true"] .cnt{color:rgba(255,255,255,.85)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0b1220}:root:not([data-theme="light"]) .chip[aria-pressed="true"] .cnt{color:rgba(11,18,32,.7)}}
+.chip.zero:not([aria-pressed="true"]){opacity:.45}
+.chips .sep{flex:none;width:1px;margin:6px 2px;background:var(--line)}
+.toggle-chip::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid currentColor;opacity:.5}
+.toggle-chip[aria-pressed="true"]::before{opacity:1;background:currentColor;box-shadow:inset 0 0 0 2px var(--cc,var(--accent))}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:20px;align-items:start;padding-top:16px;padding-bottom:40px}
+.panel{position:sticky;top:calc(var(--tb-h) + 12px);max-height:calc(100vh - var(--tb-h) - 24px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.panel-head,.panel-foot,.scrim{display:none}
+.panel-body{padding:4px 14px 14px}
+.sec{border-bottom:1px solid var(--line);padding:4px 0}
+.sec:last-child{border-bottom:0}
+.sec>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-weight:700;font-size:14px;cursor:pointer}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);rotate:45deg;translate:0 -2px;transition:rotate .15s}
+.sec[open]>summary::after{rotate:-135deg;translate:0 2px}
+.sec .hint{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.grp{margin:2px 0 8px}
+.grp>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:4px 0;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.grp>summary::-webkit-details-marker{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.opt{display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 -6px;border-radius:8px;font-size:13.5px;cursor:pointer;line-height:1.35}
+.opt:hover{background:var(--surface-2)}
+.opt input{width:16px;height:16px;margin:0;accent-color:var(--accent);flex:none}
+.opt .l{flex:1;min-width:0}
+.cnt-b{flex:none;min-width:26px;padding:0 6px;border-radius:999px;background:var(--surface-2);font-size:11.5px;line-height:20px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.zero:not(:has(input:checked)){opacity:.42}
+.opt:has(input:checked){font-weight:700}
+.opt:has(input:checked) .cnt-b{background:var(--accent-soft);color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px}
+.seg button .c{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.seg button[aria-pressed="true"] .c{color:inherit;opacity:.8}
+.seg button.zero:not([aria-pressed="true"]){opacity:.45}
+.range{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.range label{flex:1;position:relative}
+.range input{width:100%;height:36px;padding:0 26px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-variant-numeric:tabular-nums}
+.range label::after{content:"円";position:absolute;right:9px;top:50%;translate:0 -50%;font-size:12px;color:var(--faint);pointer-events:none}
+.range span{color:var(--faint)}
+.range input::-webkit-inner-spin-button{display:none}
+
+/* ---------- results ---------- */
+.res-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.count{margin:0;font-size:14px;color:var(--muted)}
+.count b{font-size:24px;color:var(--text);font-variant-numeric:tabular-nums;margin-right:2px}
+.reset{margin-left:auto;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;font-weight:600}
+.reset:disabled{opacity:.4;cursor:default}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.active:empty{display:none}
+.active button{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600}
+.active button::after{content:"×";font-size:15px;line-height:1;padding:0 3px}
+.notes{margin:0 0 10px;padding:0;list-style:none;font-size:12.5px;color:var(--limited)}
+.notes:empty{display:none}
+.notes li::before{content:"※ "}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:12px}
+
+/* mini card */
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s;animation:pop .22s ease both}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hi);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.card:active{transform:scale(.985)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;transition:none}}
+.c-top{display:flex;align-items:center;gap:10px;min-width:0}
+.c-who{flex:1;min-width:0}
+.c-name{font-weight:700;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-id{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:transparent;color:var(--faint);border:1px dashed var(--line)}
+.badge.open,.badge.limited,.badge.closed{border:0}
+.badge.open{background:var(--open-soft);color:var(--open)}
+.badge.open::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.limited{background:var(--limited-soft);color:var(--limited)}
+.badge.closed{background:var(--closed-soft);color:var(--closed)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:600;line-height:1.5;color:var(--cc,var(--muted));background:color-mix(in srgb,var(--cc,var(--muted)) 12%,transparent)}
+.tag.more{color:var(--faint);background:var(--surface-2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:auto 0 0;border-top:1px dashed var(--line);padding-top:8px}
+.stats div{min-width:0;padding:0 6px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats dt{font-size:11px;color:var(--faint);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats dd{margin:0;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats dd.na{font-weight:500;font-size:12.5px;color:var(--faint)}
+
+/* avatar */
+.av{--size:46px;position:relative;flex:none;width:var(--size);height:var(--size);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h) var(--av-s) var(--av-l));color:hsl(var(--h) 45% var(--av-ink-l));font-weight:800;font-size:calc(var(--size) * .42);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--line)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.av img.ok{opacity:1}
+.more-wrap{display:flex;justify-content:center;margin-top:18px}
+.more{min-width:240px;height:46px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:700;box-shadow:var(--shadow)}
+.more[hidden]{display:none}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.empty p{margin:0 0 12px}
+
+/* ---------- dialogs ---------- */
+dialog{padding:0;border:0;border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 24px 60px rgba(0,0,0,.3);width:min(560px,calc(100% - 24px));max-height:min(88dvh,900px)}
+dialog::backdrop{background:rgba(12,18,30,.5);backdrop-filter:blur(2px)}
+dialog[open]{animation:dlg .2s ease}
+@keyframes dlg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dlg-scroll{max-height:inherit;overflow:auto;overscroll-behavior:contain}
+.notice-body{padding:24px 22px 20px}
+.notice-body h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+.notice-body p{margin:0 0 12px;font-size:14px;line-height:1.75}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none}
+.btn-x{background:#111;color:#fff}
+:root[data-theme="dark"] .btn-x{background:#fff;color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-x{background:#fff;color:#111}}
+
+.d-head{position:sticky;top:0;z-index:1;display:flex;gap:14px;align-items:center;padding:18px 18px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.d-head .av{--size:72px}
+.d-who{flex:1;min-width:0}
+.d-name{margin:0;font-size:20px;line-height:1.3}
+.d-id{font-size:13px;color:var(--muted)}
+.d-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.icon-btn{flex:none;align-self:flex-start;width:36px;height:36px;border:0;border-radius:10px;background:var(--surface-2);font-size:20px;line-height:1}
+.d-body{padding:14px 18px 6px}
+.d-sec{margin:0 0 16px}
+.d-sec h3{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+.d-sec ul{margin:0;padding-left:1.2em}
+.d-sec li{margin:2px 0}
+.d-sec .none{color:var(--faint);font-size:13.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.facts div{padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.facts div.wide{grid-column:1/-1}
+.facts dt{font-size:11px;color:var(--faint)}
+.facts dd{margin:0;font-weight:700;font-size:14px}
+.facts dd small{font-weight:500;color:var(--muted)}
+.price-lines{list-style:none;padding:0!important}
+.price-lines li{padding:4px 0;border-bottom:1px dashed var(--line);font-weight:600}
+.price-lines li:last-child{border-bottom:0}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);color:var(--faint)}
+.flag.yes{border-color:transparent;background:var(--open-soft);color:var(--open);font-weight:700}
+.flag.no{text-decoration:line-through}
+.d-foot{position:sticky;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.d-nav{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.d-nav button{flex:1;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;color:var(--muted)}
+.d-nav button:disabled{opacity:.35;cursor:default}
+.d-caution{margin:0 0 10px;font-size:12px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.site-foot{padding:28px 0 40px;border-top:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);text-align:center}
+.site-foot p{margin:4px 0}
+.site-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:12px}
+.linklike{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:600}
+.theme-btn{margin-top:12px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);font-size:12px;color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:959px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .filter-btn{display:inline-flex}
+  .panel{position:fixed;z-index:40;inset:auto 0 0 0;top:auto;max-height:none;height:86dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;translate:0 105%;transition:translate .25s ease;visibility:hidden}
+  .panel.is-open{translate:0 0;visibility:visible}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+  .panel-head h2{margin:0;font-size:16px}
+  .panel-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:4px 16px 16px}
+  .panel-foot{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .panel-foot .reset{margin:0;height:46px}
+  .panel-foot .btn-primary{flex:1;height:46px}
+  .scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(12,18,30,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.is-open{opacity:1;pointer-events:auto}
+  .opt{padding:8px 6px}
+}
+@media (max-width:560px){
+  .brand{font-size:19px}
+  .hero{padding-top:14px}
+  .hero-stats{display:none}
+  .grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  /* スマホ：アイコン左・情報右の横長ミニカードで1画面あたりの件数を増やす */
+  .card{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;row-gap:6px;padding:11px 12px}
+  .c-top{display:contents}
+  .card .av{--size:42px;grid-row:1/span 3;align-self:start}
+  .c-who{grid-column:2;display:flex;align-items:baseline;gap:6px;min-width:0;padding-right:78px}
+  .c-name{flex:0 1 auto;min-width:0}
+  .c-id{flex:1 1 0;min-width:0}
+  .card .badge{position:absolute;top:11px;right:12px}
+  .card .tags,.card .stats{grid-column:2}
+  .stats{padding-top:6px}
+  .sort{width:112px;font-size:14px;padding-right:26px}
+  .filter-btn .lbl{display:none}
+  dialog#detail{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh}
+  .d-head .av{--size:60px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <h1 class="brand"><span class="brand-mark" aria-hidden="true">☁</span><span>クリエイター検索<small>新人Streamerのための制作依頼先リンク集（非公式）</small></span></h1>
+    <ul class="hero-stats">
+      <li>登録 <b id="statTotal">-</b> 名</li>
+      <li>掲載情報 <span id="statAsOf">2026年12月</span>時点</li>
+    </ul>
+  </div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="wrap">
+    <div class="tb-row">
+      <div class="search" id="searchBox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="q" class="sr">名前・@IDで検索</label>
+        <input id="q" type="search" placeholder="名前・@IDで検索" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="clear" id="qClear" aria-label="検索語を消す">×</button>
+      </div>
+      <label for="sort" class="sr">並び替え</label>
+      <select id="sort" class="sort">
+        <option value="default">掲載順</option>
+        <option value="name">名前順</option>
+        <option value="priceAsc">料金が安い順</option>
+        <option value="priceDesc">料金が高い順</option>
+        <option value="works">実績数が多い順</option>
+        <option value="followers">Xフォロワー数順</option>
+      </select>
+      <button type="button" class="filter-btn" id="openPanel" aria-controls="panel" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span class="lbl">絞り込み</span><span class="n" id="panelCount"></span>
+      </button>
+    </div>
+    <div class="chips" id="quickChips" role="group" aria-label="カテゴリと表示条件"></div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside class="panel" id="panel" aria-label="絞り込み条件">
+    <div class="panel-head"><h2>絞り込み</h2><button type="button" class="icon-btn" data-close-panel aria-label="閉じる">×</button></div>
+    <div class="panel-body" id="panelBody"></div>
+    <div class="panel-foot">
+      <button type="button" class="reset" data-reset>リセット</button>
+      <button type="button" class="btn-primary" data-close-panel><span id="panelShow">0件を表示</span></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" data-close-panel></div>
+
+  <main id="main">
+    <div class="res-head">
+      <p class="count" aria-live="polite"><b id="hitCount">0</b>件 <span>／ 登録 <span id="totalCount">0</span>件</span></p>
+      <button type="button" class="reset" data-reset id="resetTop">条件をすべてリセット</button>
+    </div>
+    <ul class="active" id="activeChips" aria-label="適用中の条件"></ul>
+    <ul class="notes" id="notes"></ul>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><p>条件に合うクリエイターが見つかりませんでした。</p><button type="button" class="reset" data-reset style="margin:0">条件をすべてリセット</button></div>
+    <div class="more-wrap"><button type="button" class="more" id="more" hidden>もっと見る</button></div>
+    <noscript><p class="empty">このサイトの検索・表示にはJavaScriptが必要です。</p></noscript>
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav>
+      <button type="button" class="linklike" id="openNotice">ご利用の前に</button>
+      <a href="https://x.com/VMarketing_Kumo" target="_blank" rel="noopener">掲載・修正のご連絡</a>
+    </nav>
+    <p>各クリエイターや団体とは関係のない、非公式のリンク集です</p>
+    <p>掲載情報は<span id="footAsOf">2026年12月</span>時点のものです</p>
+    <p>Created by Kumo <a href="https://x.com/VMarketing_Kumo" target="_blank" rel="noopener">@VMarketing_Kumo</a></p>
+    <button type="button" class="theme-btn" id="themeBtn">表示テーマ：自動</button>
+  </div>
+</footer>
+
+<dialog id="notice" aria-labelledby="noticeTitle">
+  <div class="dlg-scroll">
+    <div class="notice-body">
+      <h2 id="noticeTitle"><span aria-hidden="true">☁</span>ご利用の前に</h2>
+      <p>このサイトは、新人Streamerの活動を応援するために個人が運営している、クリエイターへのリンク集です。掲載されているクリエイター・団体とは関係のない、非公式のサイトです。</p>
+      <p>カードに表示しているアイコンは、各クリエイターがXで公開しているプロフィール画像をそのまま表示しているものです。AIによる学習・加工・生成は一切行っていません。表示用に大きさをそろえているのみです。</p>
+      <p>料金・実績・受付状況は、公開情報をもとに収集した時点の参考値です。変わっている場合がありますので、ご依頼の際は必ずクリエイターご本人のページで最新の情報をご確認ください。</p>
+      <p>掲載を希望されない場合、または情報に相違がある場合は、Xの @VMarketing_Kumo までご連絡ください。確認のうえ速やかに対応します。</p>
+      <button type="button" class="btn-primary" id="ackNotice" autofocus>確認しました</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="dlg-scroll" id="detailInner"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ================= 設定・定数 ================= */
+const META = Object.assign({ pageSize: 24, avatarUrl: 'https://unavatar.io/x/{id}?fallback=false', dataAsOf: '', ownerX: 'VMarketing_Kumo' }, window.SITE_META || {});
+const CATS = window.CATEGORIES || [];
+const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.key, c.label]));
+const CAT_ICON = { illust: '🎨', model: '🧸', video: '🎬', design: '✏️', music: '🎵', other: '✨' };
+const TAG_GROUPS = window.TAG_GROUPS || {};
+const TYPES = [
+  { key: 'commission', label: '受託' },
+  { key: 'product', label: '素材・完成品販売' },
+  { key: 'both', label: '両方' }
+];
+const TYPE_LABEL = { commission: '受託（個別制作）', product: '素材・完成品販売', both: '受託・販売の両方' };
+const STATUS = { open: { label: '受付中', cls: 'open' }, limited: { label: '要相談', cls: 'limited' }, closed: { label: '停止中', cls: 'closed' } };
+const FLAGS = [
+  { key: 'setPlan', label: 'セット・一括プランあり' },
+  { key: 'beginner', label: '新人・初心者歓迎の明記あり' },
+  { key: 'major', label: '大手・有名実績あり' },
+  { key: 'commercial', label: '商用利用可' },
+  { key: 'english', label: '英語対応可' }
+];
+const PRICE_PRESETS = [
+  { label: '〜5,000円', min: null, max: 5000 },
+  { label: '〜10,000円', min: null, max: 10000 },
+  { label: '〜30,000円', min: null, max: 30000 },
+  { label: '〜50,000円', min: null, max: 50000 },
+  { label: '50,000円〜', min: 50000, max: null }
+];
+const WORKS_STEPS = [100, 500, 1000];
+const RATING_STEPS = [4.5, 4.8, 5.0];
+const NOTICE_KEY = 'creator-search:notice-ack:v1';
+const THEME_KEY = 'creator-search:theme';
+
+/* ================= ユーティリティ ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(+v) ? +v : null);
+const norm = s => String(s ?? '').normalize('NFKC').toLowerCase()
+  .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+  .replace(/[\s@＠・._\-]/g, '');
+const yen = n => '¥' + n.toLocaleString('ja-JP');
+const fmtNum = n => n.toLocaleString('ja-JP');
+const fmtFollowers = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ja-JP') + '万' : fmtNum(n);
+const hue = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h % 360; };
+const initial = name => { const ch = Array.from(String(name).trim())[0] || '?'; return ch.toUpperCase(); };
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const storage = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* 保存できない環境でも動作は継続 */ } }
+};
+
+// タグ → カテゴリ（色分け・見出し分け用）
+const TAG_CAT = {};
+for (const [cat, tags] of Object.entries(TAG_GROUPS)) for (const t of tags) TAG_CAT[t] = cat;
+
+/* ================= データ正規化・検証 ================= */
+const DATA = (window.CREATORS || []).map((r, i) => {
+  const id = String(r.id || '').replace(/^@/, '').trim();
+  const cats = Array.isArray(r.categories) ? r.categories : (r.category ? [r.category] : []);
+  const c = {
+    idx: i, id, name: String(r.name || id), yomi: r.yomi || '',
+    categories: cats.length ? cats : ['other'],
+    type: r.type || null,
+    tags: Array.isArray(r.tags) ? r.tags : [],
+    works: Array.isArray(r.works) ? r.works.filter(Boolean) : (r.works ? [String(r.works)] : []),
+    worksCount: num(r.worksCount), followers: num(r.followers), followersAsOf: r.followersAsOf || null,
+    priceText: r.priceText || null, priceMin: num(r.priceMin),
+    status: STATUS[r.status] ? r.status : null, statusNote: r.statusNote || null,
+    schedule: r.schedule || null, rating: num(r.rating),
+    flags: Object.assign({}, r.flags || {}), icon: r.icon || null
+  };
+  c.search = [norm(c.name), norm(c.yomi), norm(c.id)].join('\n');
+  c.sortName = c.yomi || c.name;
+  c.hue = hue(c.id || c.name);
+  return c;
+});
+(function validate() {
+  const seen = new Set();
+  DATA.forEach(c => {
+    const where = `CREATORS[${c.idx}] (${c.id || '?'})`;
+    if (!c.id) console.warn(where, 'id がありません');
+    if (seen.has(c.id.toLowerCase())) console.warn(where, 'id が重複しています');
+    seen.add(c.id.toLowerCase());
+    c.categories.forEach(k => { if (!CAT_LABEL[k]) console.warn(where, '未定義のカテゴリ:', k); });
+    if (c.type && !TYPE_LABEL[c.type]) console.warn(where, '未定義の対応タイプ:', c.type);
+    if (!c.tags.length) console.warn(where, '専門タグがありません');
+    if (c.priceText && c.priceMin == null) console.warn(where, 'priceText があるのに priceMin が null です');
+  });
+})();
+const BY_ID = new Map(DATA.map(c => [c.id, c]));
+
+// 専門タグ一覧（TAG_GROUPS の順 → 未登録タグは主カテゴリ末尾）
+const TAGS_BY_CAT = {};
+CATS.forEach(c => TAGS_BY_CAT[c.key] = []);
+const allTags = new Set(DATA.flatMap(c => c.tags));
+for (const cat of Object.keys(TAGS_BY_CAT)) for (const t of (TAG_GROUPS[cat] || [])) if (allTags.has(t)) TAGS_BY_CAT[cat].push(t);
+for (const c of DATA) for (const t of c.tags) {
+  if (TAG_CAT[t]) continue;
+  TAG_CAT[t] = 'other';
+  if (!TAGS_BY_CAT.other.includes(t)) TAGS_BY_CAT.other.push(t);
+}
+const tagCat = (t, c) => TAG_CAT[t] || (c && c.categories[0]) || 'other';
+
+/* ================= 状態 ================= */
+const S = {
+  q: '', cats: new Set(), tags: new Set(), type: '', pmin: null, pmax: null,
+  priced: false, open: false, works: 0, rating: 0, flags: new Set(), sort: 'default',
+  limit: META.pageSize
+};
+const hasAnyFilter = () => !!(S.q || S.cats.size || S.tags.size || S.type || S.pmin != null || S.pmax != null || S.priced || S.open || S.works || S.rating || S.flags.size);
+
+/* ================= 絞り込み軸（軸間AND・タグ/カテゴリ内OR） ================= */
+let nq = '';
+const typeOk = (c, t) => t === 'both' ? c.type === 'both' : (c.type === t || c.type === 'both');
+const priceIn = (c, lo, hi) => c.priceMin != null && (lo == null || c.priceMin >= lo) && (hi == null || c.priceMin <= hi);
+const AXES = [
+  { k: 'q', on: () => !!nq, t: c => c.search.includes(nq) },
+  { k: 'cats', on: () => S.cats.size > 0, t: c => c.categories.some(x => S.cats.has(x)) },
+  { k: 'tags', on: () => S.tags.size > 0, t: c => c.tags.some(x => S.tags.has(x)) },
+  { k: 'type', on: () => !!S.type, t: c => typeOk(c, S.type) },
+  { k: 'price', on: () => S.pmin != null || S.pmax != null, t: c => priceIn(c, S.pmin, S.pmax) },
+  { k: 'priced', on: () => S.priced, t: c => c.priceMin != null },
+  { k: 'open', on: () => S.open, t: c => c.status === 'open' },
+  { k: 'works', on: () => S.works > 0, t: c => c.worksCount != null && c.worksCount >= S.works },
+  { k: 'rating', on: () => S.rating > 0, t: c => c.rating != null && c.rating >= S.rating },
+  ...FLAGS.map(f => ({ k: 'f:' + f.key, on: () => S.flags.has(f.key), t: c => c.flags[f.key] === true }))
+];
+
+let FAIL = [];      // 各データが落ちた軸: 0=全通過 / 軸キー=1軸だけ不一致 / 2=複数不一致
+let RESULTS = [];   // 並び替え済みの該当データ
+function compute() {
+  nq = norm(S.q);
+  const active = AXES.filter(a => a.on());
+  RESULTS = [];
+  FAIL = DATA.map(c => {
+    let miss = 0, key = 0;
+    for (const a of active) { if (!a.t(c)) { miss++; key = a.k; if (miss > 1) return 2; } }
+    if (!miss) RESULTS.push(c);
+    return miss ? key : 0;
+  });
+  RESULTS.sort(SORTERS[S.sort] || SORTERS.default);
+}
+// ファセット件数の母集団：その軸以外の条件をすべて満たすデータ
+const base = k => DATA.filter((c, i) => FAIL[i] === 0 || FAIL[i] === k);
+const countIf = (arr, fn) => { let n = 0; for (const c of arr) if (fn(c)) n++; return n; };
+
+const collator = new Intl.Collator('ja', { sensitivity: 'base', numeric: true });
+const byNull = (a, b, dir) => (a == null && b == null) ? 0 : a == null ? 1 : b == null ? -1 : dir * (a - b);
+const SORTERS = {
+  default: (a, b) => a.idx - b.idx,
+  name: (a, b) => collator.compare(a.sortName, b.sortName) || a.idx - b.idx,
+  priceAsc: (a, b) => byNull(a.priceMin, b.priceMin, 1) || a.idx - b.idx,
+  priceDesc: (a, b) => byNull(a.priceMin, b.priceMin, -1) || a.idx - b.idx,
+  works: (a, b) => byNull(a.worksCount, b.worksCount, -1) || a.idx - b.idx,
+  followers: (a, b) => byNull(a.followers, b.followers, -1) || a.idx - b.idx
+};
+
+/* ================= 描画パーツ ================= */
+function avatarHTML(c) {
+  const src = c.icon || META.avatarUrl.replace('{id}', encodeURIComponent(c.id));
+  return `<span class="av" style="--h:${c.hue}" aria-hidden="true">${esc(initial(c.name))}`
+    + `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
+}
+const tagHTML = (t, c) => `<span class="tag" style="--cc:var(--c-${tagCat(t, c)})">${esc(t)}</span>`;
+const statusBadge = c => {
+  const st = STATUS[c.status];
+  return st ? `<span class="badge ${st.cls}">${st.label}</span>` : `<span class="badge">受付 未確認</span>`;
+};
+
+function cardHTML(c) {
+  const shown = c.tags.slice(0, 3);
+  const rest = c.tags.length - shown.length;
+  const price = c.priceMin != null ? `<dd>${yen(c.priceMin)}〜</dd>` : `<dd class="na">未確認</dd>`;
+  const works = c.worksCount != null ? `<dd>${fmtNum(c.worksCount)}件</dd>` : `<dd class="na">未確認</dd>`;
+  const fol = c.followers != null ? `<div><dt>Xフォロワー</dt><dd>${fmtFollowers(c.followers)}</dd></div>` : '';
+  return `<article class="card" tabindex="0" role="button" data-id="${esc(c.id)}" aria-label="${esc(c.name)} の詳細を開く">
+  <div class="c-top">${avatarHTML(c)}<div class="c-who"><div class="c-name">${esc(c.name)}</div><div class="c-id">@${esc(c.id)}</div></div>${statusBadge(c)}</div>
+  <div class="tags">${shown.map(t => tagHTML(t, c)).join('')}${rest > 0 ? `<span class="tag more">+${rest}</span>` : ''}</div>
+  <dl class="stats"><div><dt>料金目安</dt>${price}</div><div><dt>実績数</dt>${works}</div>${fol}</dl>
+</article>`;
+}
+
+/* ================= フィルターUI構築 ================= */
+const quickChips = $('#quickChips');
+quickChips.innerHTML =
+  `<button type="button" class="chip" data-cat="" aria-pressed="false">すべて <span class="cnt"></span></button>`
+  + CATS.map(c => `<button type="button" class="chip" data-cat="${c.key}" style="--cc:var(--c-${c.key})" aria-pressed="false"><span aria-hidden="true">${CAT_ICON[c.key] || ''}</span>${esc(c.label)} <span class="cnt"></span></button>`).join('')
+  + `<span class="sep" aria-hidden="true"></span>`
+  + `<button type="button" class="chip toggle-chip" data-toggle="open" style="--cc:var(--open)" aria-pressed="false">受付中のみ <span class="cnt"></span></button>`
+  + `<button type="button" class="chip toggle-chip" data-toggle="priced" aria-pressed="false">料金公開のみ <span class="cnt"></span></button>`;
+
+const opt = (name, value, label) =>
+  `<label class="opt"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="l">${esc(label)}</span><span class="cnt-b" data-cnt></span></label>`;
+const segBtn = (attr, value, label) => `<button type="button" data-${attr}="${esc(value)}" aria-pressed="false">${esc(label)} <span class="c"></span></button>`;
+
+$('#panelBody').innerHTML = `
+<details class="sec" open><summary>専門タグ</summary>
+  <p class="hint">選んだタグの<b>いずれか</b>に当てはまる人を表示します。</p>
+  ${CATS.filter(c => TAGS_BY_CAT[c.key].length).map(c => `
+  <details class="grp" open><summary><span class="dot" style="--cc:var(--c-${c.key})"></span>${esc(c.label)}</summary>
+    ${TAGS_BY_CAT[c.key].map(t => opt('tag', t, t)).join('')}
+  </details>`).join('')}
+</details>
+<details class="sec" open><summary>料金（下限）</summary>
+  <div class="range">
+    <label><span class="sr">下限</span><input type="number" id="pmin" inputmode="numeric" min="0" step="1000" placeholder="下限"></label>
+    <span>〜</span>
+    <label><span class="sr">上限</span><input type="number" id="pmax" inputmode="numeric" min="0" step="1000" placeholder="上限"></label>
+  </div>
+  <div class="seg" id="pricePresets">${PRICE_PRESETS.map((p, i) => segBtn('preset', i, p.label)).join('')}</div>
+  <p class="hint" style="margin-top:8px">各クリエイターの最低料金（下限値）で判定します。料金未確認の人は、料金で絞り込むと表示されません。</p>
+</details>
+<details class="sec" open><summary>実績数</summary>
+  <div class="seg" id="worksSeg">${segBtn('works', 0, '指定なし')}${WORKS_STEPS.map(n => segBtn('works', n, fmtNum(n) + '件以上')).join('')}</div>
+  <p class="hint" style="margin-top:8px">販売・制作・取引件数などの代表値です。実績数が未確認の人は、実績数で絞り込むと表示されません。</p>
+</details>
+<details class="sec" open><summary>対応タイプ</summary>
+  <div class="seg" id="typeSeg">${segBtn('type', '', 'すべて')}${TYPES.map(t => segBtn('type', t.key, t.label)).join('')}</div>
+  <p class="hint" style="margin-top:8px">「受託」「素材・完成品販売」には、両方に対応する人も含みます。</p>
+</details>
+<details class="sec" open><summary>こだわり条件</summary>
+  ${FLAGS.map(f => opt('flag', f.key, f.label)).join('')}
+  <p class="hint" style="margin-top:6px">公開情報から読み取れた人のみ「あり」としています（それ以外は未確認）。</p>
+</details>
+<details class="sec"><summary>プラットフォーム評価</summary>
+  <div class="seg" id="ratingSeg">${segBtn('rating', 0, '指定なし')}${RATING_STEPS.map(n => segBtn('rating', n, '★' + n.toFixed(1) + (n < 5 ? '以上' : ''))).join('')}</div>
+  <p class="hint" style="margin-top:8px">ココナラ・SKIMA等の評価の記載がある人のみが対象です。</p>
+</details>`;
+
+const panelBody = $('#panelBody');
+const tagInputs = [...panelBody.querySelectorAll('input[name="tag"]')];
+const flagInputs = [...panelBody.querySelectorAll('input[name="flag"]')];
+const pminEl = $('#pmin'), pmaxEl = $('#pmax');
+
+/* ================= 更新処理 ================= */
+const setCnt = (el, n, pressed) => {
+  const c = el.querySelector('.cnt, .c, [data-cnt]');
+  if (c) c.textContent = fmtNum(n);
+  el.classList.toggle('zero', n === 0 && !pressed);
+};
+
+function updateFacets() {
+  // カテゴリ
+  const bCat = base('cats');
+  quickChips.querySelectorAll('[data-cat]').forEach(b => {
+    const k = b.dataset.cat;
+    const pressed = k ? S.cats.has(k) : S.cats.size === 0;
+    b.setAttribute('aria-pressed', pressed);
+    setCnt(b, k ? countIf(bCat, c => c.categories.includes(k)) : bCat.length, pressed);
+  });
+  // トグル
+  quickChips.querySelectorAll('[data-toggle]').forEach(b => {
+    const k = b.dataset.toggle;
+    b.setAttribute('aria-pressed', S[k]);
+    const n = k === 'open' ? countIf(base('open'), c => c.status === 'open') : countIf(base('priced'), c => c.priceMin != null);
+    setCnt(b, n, S[k]);
+  });
+  // タグ
+  const bTag = base('tags'); const tc = {};
+  for (const c of bTag) for (const t of c.tags) tc[t] = (tc[t] || 0) + 1;
+  tagInputs.forEach(inp => { inp.checked = S.tags.has(inp.value); setCnt(inp.parentElement, tc[inp.value] || 0, inp.checked); });
+  // 料金
+  const bP = base('price');
+  panelBody.querySelectorAll('[data-preset]').forEach(b => {
+    const p = PRICE_PRESETS[+b.dataset.preset];
+    const pressed = S.pmin === p.min && S.pmax === p.max;
+    b.setAttribute('aria-pressed', pressed);
+    setCnt(b, countIf(bP, c => priceIn(c, p.min, p.max)), pressed);
+  });
+  if (document.activeElement !== pminEl) pminEl.value = S.pmin ?? '';
+  if (document.activeElement !== pmaxEl) pmaxEl.value = S.pmax ?? '';
+  // 実績数
+  const bW = base('works');
+  panelBody.querySelectorAll('[data-works]').forEach(b => {
+    const n = +b.dataset.works; const pressed = S.works === n;
+    b.setAttribute('aria-pressed', pressed);
+    setCnt(b, n ? countIf(bW, c => c.worksCount != null && c.worksCount >= n) : bW.length, pressed);
+  });
+  // 対応タイプ
+  const bT = base('type');
+  panelBody.querySelectorAll('[data-type]').forEach(b => {
+    const k = b.dataset.type; const pressed = S.type === k;
+    b.setAttribute('aria-pressed', pressed);
+    setCnt(b, k ? countIf(bT, c => typeOk(c, k)) : bT.length, pressed);
+  });
+  // こだわり条件
+  flagInputs.forEach(inp => {
+    inp.checked = S.flags.has(inp.value);
+    setCnt(inp.parentElement, countIf(base('f:' + inp.value), c => c.flags[inp.value] === true), inp.checked);
+  });
+  // 評価
+  const bR = base('rating');
+  panelBody.querySelectorAll('[data-rating]').forEach(b => {
+    const n = +b.dataset.rating; const pressed = S.rating === n;
+    b.setAttribute('aria-pressed', pressed);
+    setCnt(b, n ? countIf(bR, c => c.rating != null && c.rating >= n) : bR.length, pressed);
+  });
+}
+
+function updateNotes() {
+  const notes = [];
+  if (S.pmin != null || S.pmax != null) {
+    const n = countIf(base('price'), c => c.priceMin == null);
+    if (n) notes.push(`料金未確認の${n}人は、料金の絞り込み中は表示されません。`);
+  }
+  if (S.works) {
+    const n = countIf(base('works'), c => c.worksCount == null);
+    if (n) notes.push(`実績数未確認の${n}人は、実績数の絞り込み中は表示されません。`);
+  }
+  if (S.rating) {
+    const n = countIf(base('rating'), c => c.rating == null);
+    if (n) notes.push(`評価の記載がない${n}人は、評価の絞り込み中は表示されません。`);
+  }
+  if (S.sort === 'priceAsc' || S.sort === 'priceDesc') notes.push('料金順は各クリエイターの最低料金（下限値）で並べています。料金未確認の人は末尾です。');
+  $('#notes').innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join('');
+}
+
+function updateActive() {
+  const items = [];
+  if (S.q) items.push(['q', `「${S.q}」`]);
+  S.cats.forEach(k => items.push(['cat:' + k, CAT_LABEL[k] || k]));
+  S.tags.forEach(t => items.push(['tag:' + t, t]));
+  if (S.type) items.push(['type', '対応：' + TYPES.find(t => t.key === S.type).label]);
+  if (S.pmin != null || S.pmax != null) items.push(['price', `料金 ${S.pmin != null ? yen(S.pmin) : ''}〜${S.pmax != null ? yen(S.pmax) : ''}`]);
+  if (S.open) items.push(['open', '受付中のみ']);
+  if (S.priced) items.push(['priced', '料金公開のみ']);
+  if (S.works) items.push(['works', `実績${fmtNum(S.works)}件以上`]);
+  if (S.rating) items.push(['rating', `評価★${S.rating.toFixed(1)}以上`]);
+  S.flags.forEach(k => items.push(['flag:' + k, FLAGS.find(f => f.key === k).label]));
+  $('#activeChips').innerHTML = items.map(([k, l]) => `<li><button type="button" data-rm="${esc(k)}" aria-label="${esc(l)} を解除">${esc(l)}</button></li>`).join('');
+  document.querySelectorAll('[data-reset]').forEach(b => b.disabled = !hasAnyFilter());
+  // パネル内（タグ・料金・実績・タイプ・こだわり・評価）の適用数
+  const n = S.tags.size + S.flags.size + (S.type ? 1 : 0) + ((S.pmin != null || S.pmax != null) ? 1 : 0) + (S.works ? 1 : 0) + (S.rating ? 1 : 0);
+  $('#panelCount').textContent = n || '';
+}
+
+const grid = $('#grid'), moreBtn = $('#more');
+function renderList() {
+  grid.innerHTML = RESULTS.slice(0, S.limit).map(cardHTML).join('');
+  updateMore();
+  $('#empty').hidden = RESULTS.length > 0;
+}
+function updateMore() {
+  const rest = RESULTS.length - S.limit;
+  moreBtn.hidden = rest <= 0;
+  moreBtn.textContent = `もっと見る（残り${fmtNum(rest)}件）`;
+}
+moreBtn.addEventListener('click', () => {
+  const from = S.limit;
+  S.limit += META.pageSize;
+  grid.insertAdjacentHTML('beforeend', RESULTS.slice(from, S.limit).map(cardHTML).join(''));
+  updateMore();
+  const first = grid.children[from];
+  if (first) first.focus({ preventScroll: true });
+});
+
+function update({ keepLimit = false } = {}) {
+  if (!keepLimit) S.limit = META.pageSize;
+  compute();
+  updateFacets();
+  updateNotes();
+  updateActive();
+  renderList();
+  $('#hitCount').textContent = fmtNum(RESULTS.length);
+  $('#panelShow').textContent = `${fmtNum(RESULTS.length)}件を表示`;
+  $('#searchBox').classList.toggle('has-q', !!S.q);
+  writeURL();
+}
+
+/* ================= URL（条件の共有・リロード復元） ================= */
+function writeURL() {
+  const p = new URLSearchParams();
+  if (S.q) p.set('q', S.q);
+  S.cats.forEach(v => p.append('cat', v));
+  S.tags.forEach(v => p.append('tag', v));
+  if (S.type) p.set('type', S.type);
+  if (S.pmin != null) p.set('pmin', S.pmin);
+  if (S.pmax != null) p.set('pmax', S.pmax);
+  if (S.open) p.set('open', '1');
+  if (S.priced) p.set('priced', '1');
+  if (S.works) p.set('works', S.works);
+  if (S.rating) p.set('rating', S.rating);
+  S.flags.forEach(v => p.append('f', v));
+  if (S.sort !== 'default') p.set('sort', S.sort);
+  const qs = p.toString();
+  const url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+  if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
+}
+function readURL() {
+  const p = new URLSearchParams(location.search);
+  S.q = p.get('q') || '';
+  p.getAll('cat').forEach(v => CAT_LABEL[v] && S.cats.add(v));
+  p.getAll('tag').forEach(v => allTags.has(v) && S.tags.add(v));
+  if (TYPES.some(t => t.key === p.get('type'))) S.type = p.get('type');
+  S.pmin = num(p.get('pmin')); S.pmax = num(p.get('pmax'));
+  S.open = p.get('open') === '1'; S.priced = p.get('priced') === '1';
+  if (WORKS_STEPS.includes(+p.get('works'))) S.works = +p.get('works');
+  if (RATING_STEPS.includes(+p.get('rating'))) S.rating = +p.get('rating');
+  p.getAll('f').forEach(v => FLAGS.some(f => f.key === v) && S.flags.add(v));
+  if (SORTERS[p.get('sort')]) S.sort = p.get('sort');
+}
+
+/* ================= イベント ================= */
+const qEl = $('#q'), sortEl = $('#sort');
+const onQuery = debounce(() => { S.q = qEl.value.trim(); update(); }, 150);
+qEl.addEventListener('input', e => { if (!e.isComposing) onQuery(); });
+qEl.addEventListener('compositionend', onQuery);
+$('#qClear').addEventListener('click', () => { qEl.value = ''; S.q = ''; update(); qEl.focus(); });
+sortEl.addEventListener('change', () => { S.sort = sortEl.value; update(); });
+
+quickChips.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('cat' in b.dataset) {
+    const k = b.dataset.cat;
+    if (!k) S.cats.clear(); else S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k);
+  } else if (b.dataset.toggle) {
+    S[b.dataset.toggle] = !S[b.dataset.toggle];
+  }
+  update();
+});
+
+panelBody.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'tag') { t.checked ? S.tags.add(t.value) : S.tags.delete(t.value); update(); }
+  else if (t.name === 'flag') { t.checked ? S.flags.add(t.value) : S.flags.delete(t.value); update(); }
+});
+panelBody.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.preset != null) {
+    const p = PRICE_PRESETS[+d.preset];
+    const same = S.pmin === p.min && S.pmax === p.max;
+    S.pmin = same ? null : p.min; S.pmax = same ? null : p.max;
+    pminEl.value = S.pmin ?? ''; pmaxEl.value = S.pmax ?? '';
+  } else if (d.works != null) S.works = +d.works;
+  else if (d.type != null) S.type = d.type;
+  else if (d.rating != null) S.rating = +d.rating;
+  else return;
+  update();
+});
+const onRange = debounce(() => {
+  let lo = num(pminEl.value), hi = num(pmaxEl.value);
+  if (lo != null && lo < 0) lo = 0;
+  if (lo != null && hi != null && lo > hi) [lo, hi] = [hi, lo];
+  S.pmin = lo; S.pmax = hi; update();
+}, 300);
+pminEl.addEventListener('input', onRange); pmaxEl.addEventListener('input', onRange);
+[pminEl, pmaxEl].forEach(el => el.addEventListener('blur', () => { el.value = (el === pminEl ? S.pmin : S.pmax) ?? ''; }));
+
+$('#activeChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const [k, ...rest] = b.dataset.rm.split(':'); const v = rest.join(':');
+  ({
+    q: () => { S.q = ''; qEl.value = ''; },
+    cat: () => S.cats.delete(v), tag: () => S.tags.delete(v), flag: () => S.flags.delete(v),
+    type: () => S.type = '', price: () => { S.pmin = S.pmax = null; },
+    open: () => S.open = false, priced: () => S.priced = false,
+    works: () => S.works = 0, rating: () => S.rating = 0
+  })[k]?.();
+  update();
+});
+document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+  Object.assign(S, { q: '', type: '', pmin: null, pmax: null, priced: false, open: false, works: 0, rating: 0 });
+  S.cats.clear(); S.tags.clear(); S.flags.clear();
+  qEl.value = '';
+  update();
+}));
+
+/* ---- モバイル用 絞り込みパネル ---- */
+const panel = $('#panel'), scrim = $('#scrim'), openPanelBtn = $('#openPanel');
+function setPanel(open) {
+  panel.classList.toggle('is-open', open); scrim.classList.toggle('is-open', open);
+  document.documentElement.classList.toggle('lock', open);
+  openPanelBtn.setAttribute('aria-expanded', open);
+  if (open) panel.querySelector('.panel-head button').focus(); else openPanelBtn.focus({ preventScroll: true });
+}
+openPanelBtn.addEventListener('click', () => setPanel(true));
+document.querySelectorAll('[data-close-panel]').forEach(el => el.addEventListener('click', () => setPanel(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setPanel(false); });
+matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches && panel.classList.contains('is-open')) setPanel(false); });
+
+/* ---- アイコン：読込成功で表示、失敗時は頭文字のまま ---- */
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.parentElement?.classList.contains('av')) e.target.classList.add('ok'); }, true);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.parentElement?.classList.contains('av')) e.target.remove(); }, true);
+
+/* ================= 詳細カード（モーダル） ================= */
+const detailDlg = $('#detail'), detailInner = $('#detailInner');
+let lastCard = null;
+
+function detailHTML(c) {
+  const pos = RESULTS.indexOf(c);
+  const xUrl = 'https://x.com/' + encodeURIComponent(c.id);
+  const priceLines = c.priceText ? c.priceText.split(/、\s*/).filter(Boolean) : [];
+  const st = STATUS[c.status];
+  const fact = (label, value, wide) => `<div${wide ? ' class="wide"' : ''}><dt>${label}</dt><dd>${value}</dd></div>`;
+  const na = '<small>未確認</small>';
+  return `
+<div class="d-head">
+  ${avatarHTML(c)}
+  <div class="d-who">
+    <h2 class="d-name" id="dName">${esc(c.name)}</h2>
+    <div class="d-id">@${esc(c.id)}</div>
+    <div class="d-meta">${statusBadge(c)}${c.categories.map(k => `<span class="tag" style="--cc:var(--c-${k})">${esc(CAT_LABEL[k] || k)}</span>`).join('')}</div>
+  </div>
+  <button type="button" class="icon-btn" data-close aria-label="閉じて一覧に戻る">×</button>
+</div>
+<div class="d-body">
+  <section class="d-sec"><h3>専門タグ</h3><div class="tags">${c.tags.map(t => tagHTML(t, c)).join('')}</div></section>
+  <section class="d-sec"><h3>料金の目安</h3>
+    ${priceLines.length ? `<ul class="price-lines">${priceLines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="none">未確認（本人のページでご確認ください）</p>'}
+  </section>
+  <section class="d-sec"><h3>実績</h3>
+    ${c.works.length ? `<ul>${c.works.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '<p class="none">（実績は本人のページ参照）</p>'}
+  </section>
+  <section class="d-sec"><h3>受付・基本情報</h3><dl class="facts">
+    ${fact('受付状況', st ? st.label + (c.statusNote ? `<br><small>${esc(c.statusNote)}</small>` : '') : na, !!c.statusNote)}
+    ${fact('納品・着手時期の目安', c.schedule ? esc(c.schedule) : na)}
+    ${fact('料金の下限', c.priceMin != null ? yen(c.priceMin) + '〜' : na)}
+    ${fact('実績数', c.worksCount != null ? fmtNum(c.worksCount) + '件' : na)}
+    ${fact('プラットフォーム評価', c.rating != null ? '★' + c.rating.toFixed(1) : na)}
+    ${fact('Xフォロワー', c.followers != null ? fmtNum(c.followers) + (c.followersAsOf ? `<br><small>${esc(c.followersAsOf)}時点</small>` : '') : na)}
+    ${fact('対応タイプ', c.type ? esc(TYPE_LABEL[c.type]) : na, true)}
+  </dl></section>
+  <section class="d-sec"><h3>こだわり条件</h3><div class="flags">
+    ${FLAGS.map(f => { const v = c.flags[f.key]; return `<span class="flag ${v === true ? 'yes' : v === false ? 'no' : ''}">${v === true ? '✓ ' : ''}${esc(f.label)}${v == null ? '：未確認' : ''}</span>`; }).join('')}
+  </div></section>
+</div>
+<div class="d-foot">
+  <p class="d-caution">掲載情報は収集時点の参考値です。ご依頼前に必ずご本人のページで最新情報をご確認ください。</p>
+  <a class="btn-primary btn-x" href="${xUrl}" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.36 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.57l11.1 14.43Z"/></svg>
+    Xを見る（@${esc(c.id)}）</a>
+  <div class="d-nav">
+    <button type="button" data-step="-1" ${pos <= 0 ? 'disabled' : ''}>‹ 前の人</button>
+    <button type="button" data-close>一覧に戻る</button>
+    <button type="button" data-step="1" ${pos < 0 || pos >= RESULTS.length - 1 ? 'disabled' : ''}>次の人 ›</button>
+  </div>
+</div>`;
+}
+
+function openDetail(id, mode = 'push') {
+  const c = BY_ID.get(id); if (!c) return;
+  detailInner.innerHTML = detailHTML(c);
+  detailInner.scrollTop = 0;
+  detailDlg.dataset.id = id;
+  if (!detailDlg.open) detailDlg.showModal();
+  // 戻るボタン（スマホ）で詳細だけを閉じられるよう履歴を1段積む
+  if (mode === 'push') history.pushState({ detail: id }, '');
+  else if (mode === 'replace') history.replaceState({ detail: id }, '');
+}
+function closeDetail() {
+  if (history.state && history.state.detail) history.back();
+  else if (detailDlg.open) detailDlg.close();
+}
+window.addEventListener('popstate', e => {
+  const id = e.state && e.state.detail;
+  if (id && BY_ID.has(id)) openDetail(id, 'none');
+  else if (detailDlg.open) detailDlg.close();
+});
+detailDlg.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+detailDlg.addEventListener('click', e => {
+  if (e.target === detailDlg) return closeDetail(); // 背景クリック
+  if (e.target.closest('[data-close]')) return closeDetail();
+  const step = e.target.closest('[data-step]');
+  if (step) stepDetail(+step.dataset.step);
+});
+detailDlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') stepDetail(1);
+  else if (e.key === 'ArrowLeft') stepDetail(-1);
+});
+detailDlg.addEventListener('close', () => {
+  // 一覧のスクロール位置を動かさずにフォーカスを元のカードへ戻す
+  if (lastCard && lastCard.isConnected) lastCard.focus({ preventScroll: true });
+});
+function stepDetail(d) {
+  const i = RESULTS.indexOf(BY_ID.get(detailDlg.dataset.id));
+  const next = RESULTS[i + d];
+  if (i < 0 || !next) return;
+  openDetail(next.id, 'replace');
+}
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  lastCard = card; openDetail(card.dataset.id);
+});
+grid.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) {
+    e.preventDefault(); lastCard = e.target; openDetail(e.target.dataset.id);
+  }
+});
+
+/* ================= ご利用の前に（告知） ================= */
+const noticeDlg = $('#notice');
+noticeDlg.addEventListener('cancel', e => { if (!storage.get(NOTICE_KEY)) e.preventDefault(); });
+$('#ackNotice').addEventListener('click', () => { storage.set(NOTICE_KEY, '1'); noticeDlg.close(); });
+$('#openNotice').addEventListener('click', () => noticeDlg.showModal());
+
+/* ================= 表示テーマ ================= */
+const themeBtn = $('#themeBtn');
+const THEMES = ['auto', 'light', 'dark'], THEME_LABEL = { auto: '自動', light: 'ライト', dark: 'ダーク' };
+function applyTheme(t) {
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  themeBtn.textContent = '表示テーマ：' + THEME_LABEL[t]; themeBtn.dataset.t = t;
+}
+applyTheme(THEMES.includes(storage.get(THEME_KEY)) ? storage.get(THEME_KEY) : 'auto');
+themeBtn.addEventListener('click', () => { const t = THEMES[(THEMES.indexOf(themeBtn.dataset.t) + 1) % 3]; storage.set(THEME_KEY, t); applyTheme(t); });
+
+/* ================= 初期化 ================= */
+const toolbar = $('#toolbar');
+const syncTb = () => document.documentElement.style.setProperty('--tb-h', toolbar.offsetHeight + 'px');
+if ('ResizeObserver' in window) new ResizeObserver(syncTb).observe(toolbar); else syncTb();
+
+$('#statTotal').textContent = fmtNum(DATA.length);
+$('#totalCount').textContent = fmtNum(DATA.length);
+if (META.dataAsOf) { $('#statAsOf').textContent = META.dataAsOf; $('#footAsOf').textContent = META.dataAsOf; }
+if (history.state && history.state.detail) history.replaceState(null, '');
+readURL();
+qEl.value = S.q; sortEl.value = S.sort;
+update();
+if (!storage.get(NOTICE_KEY)) noticeDlg.showModal();
+})();
+</script>
+</body>
+</html>
