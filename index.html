@@ -186,6 +186,9 @@ button{cursor:pointer}
 .grp>summary{list-style:none;display:flex;align-items:center;gap:7px;padding:5px 0;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;letter-spacing:.04em}
 .grp>summary::-webkit-details-marker{display:none}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc)}
+.grp-n{margin-left:auto;font:700 10.5px/1 var(--font-num);color:var(--faint)}
+.grp:not(.show-all) .opt.extra:not(:has(input:checked)){display:none}
+.grp-more{margin:4px 0 2px;padding:4px 0;border:0;background:none;font-size:12px;font-weight:700;color:var(--accent-ink)}
 .opt{display:flex;align-items:center;gap:10px;padding:6px 8px;margin:0 -8px;border-radius:10px;font-size:13.5px;cursor:pointer;line-height:1.35;transition:background .12s}
 .opt:hover{background:var(--surface-2)}
 .opt input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid var(--line-2);border-radius:6px;background:var(--surface);display:grid;place-items:center;transition:background .12s,border-color .12s}
@@ -239,7 +242,10 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.card{animation:none;transition:none}}
 .c-top{display:flex;align-items:center;gap:12px;min-width:0}
 .c-who{flex:1;min-width:0}
-.c-name{font-weight:800;font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-feature-settings:"palt"}
+.c-name{display:flex;align-items:center;gap:6px;min-width:0;font-weight:800;font-size:15.5px;line-height:1.3;font-feature-settings:"palt"}
+.c-name .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{flex:none;display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:6px;font:800 10px/1 var(--font-num);letter-spacing:.06em;color:var(--c-music);background:color-mix(in srgb,var(--c-music) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-music) 28%,transparent)}
+.d-meta .lang{height:22px;padding:0 8px;font-size:11px;border-radius:999px}
 .c-id{font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-num)}
 .badge{flex:none;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;letter-spacing:.02em;background:var(--surface-2);color:var(--muted)}
 .badge.open{background:var(--open-soft);color:var(--open)}
@@ -327,6 +333,7 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
 .facts dt{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.03em}
 .facts dd{margin:2px 0 0;font-weight:800;font-size:14.5px}
 .facts dd.n{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.facts dd.txt{font-weight:600;font-size:13.5px;line-height:1.7}
 .facts dd small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);font-family:var(--font)}
 .flags{display:flex;flex-wrap:wrap;gap:6px}
 .flag{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--open-soft);color:var(--open)}
@@ -593,6 +600,12 @@ const FLAGS = [
   { key: 'commercial', label: '商用利用可' },
   { key: 'english', label: '英語対応可' }
 ];
+// 主な言語（data の language）。'ja'=日本語メイン / 'en'=英語メイン / 'other'=その他の外国語 / null=不明
+const LANGS = { ja: { label: '日本語' }, en: { label: '英語', badge: 'EN' }, other: { label: 'その他の外国語', badge: '外国語' } };
+// クイック切り替え（トグル）の判定
+const TOGGLE_TEST = { open: c => c.status === 'open', priced: c => c.priceMin != null, ja: c => c.language === 'ja' };
+// 専門タグ欄で、各カテゴリの最初に見せる件数（残りは「すべて表示」で展開）
+const TAG_VISIBLE = 8;
 const PRICE_PRESETS = [
   { label: '〜5,000円', min: null, max: 5000 },
   { label: '〜10,000円', min: null, max: 10000 },
@@ -628,6 +641,39 @@ const storage = {
 const TAG_CAT = {};
 for (const [cat, tags] of Object.entries(TAG_GROUPS)) for (const t of tags) TAG_CAT[t] = cat;
 
+/* 表示用の整形（data.js の値は変更しない）
+   - 実績欄の末尾に付いた調査用の内部メモ（「 / 【kedama_…】…」「 / 【claude_…】…」以降）は表示しない
+   - 実績の1項目を「 / 」区切りごとに判定し、「未確認」で始まる部分と「料金：未確認」「受付：未確認」だけを除いて、
+     残りの実データは表示する（例：「未確認（…） / Skeb作品数18」→「Skeb作品数18」）
+     区切りは前後どちらかに空白のある「/」「／」のうち、括弧（「」『』（）など）の外にあるものだけ
+     （「MIX / 名前」のようなクレジット内の「/」や URL では区切らない）
+   - 「未確認」という名前のタグは表示しない */
+const INTERNAL_MEMO = /\s*(?:\/\s*)?【(?:kedama|claude)_[^】]*】[\s\S]*$/;
+const UNCONFIRMED_FIELD = /(?:料金|受付)[:：]\s*未確認(?:[（(][^）)]*[）)])?/g;
+const BRACKET_OPEN = '（(「『【[［〔', BRACKET_CLOSE = '）)」』】]］〕';
+function splitWork(s) {
+  const parts = [];
+  let cur = '', depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (BRACKET_OPEN.includes(ch)) depth++;
+    else if (BRACKET_CLOSE.includes(ch)) depth = Math.max(0, depth - 1);
+    else if ((ch === '/' || ch === '／') && depth === 0 && (/\s/.test(s[i - 1] || '') || /\s/.test(s[i + 1] || ''))) {
+      parts.push(cur); cur = ''; continue;
+    }
+    cur += ch;
+  }
+  parts.push(cur);
+  return parts;
+}
+function cleanWork(x) {
+  const s = String(x ?? '').replace(INTERNAL_MEMO, '');
+  return splitWork(s)
+    .map(p => p.replace(UNCONFIRMED_FIELD, '').trim())
+    .filter(p => p && !/^未確認/.test(p))
+    .join(' / ');
+}
+
 /* ================= データ正規化・検証 ================= */
 const DATA = (window.CREATORS || []).map((r, i) => {
   const id = String(r.id || '').replace(/^@/, '').trim();
@@ -636,12 +682,13 @@ const DATA = (window.CREATORS || []).map((r, i) => {
     idx: i, id, name: String(r.name || id), yomi: r.yomi || '',
     categories: cats.length ? cats : ['other'],
     type: r.type || null,
-    tags: Array.isArray(r.tags) ? r.tags : [],
-    works: Array.isArray(r.works) ? r.works.filter(Boolean) : (r.works ? [String(r.works)] : []),
+    tags: Array.isArray(r.tags) ? r.tags.filter(t => t && t !== '未確認') : [],
+    works: (Array.isArray(r.works) ? r.works : (r.works ? [r.works] : [])).map(cleanWork).filter(Boolean),
     worksCount: num(r.worksCount), followers: num(r.followers), followersAsOf: r.followersAsOf || null,
     priceText: r.priceText || null, priceMin: num(r.priceMin),
     status: STATUS[r.status] ? r.status : null, statusNote: r.statusNote || null,
     schedule: r.schedule || null, rating: num(r.rating),
+    language: LANGS[r.language] ? r.language : null,
     flags: Object.assign({}, r.flags || {}), icon: r.icon || null
   };
   c.search = [norm(c.name), norm(c.yomi), norm(c.id)].join('\n');
@@ -650,40 +697,57 @@ const DATA = (window.CREATORS || []).map((r, i) => {
   c.cat = c.categories[0];
   return c;
 });
+// データ不備は種類ごとに件数をまとめてコンソールへ（大量データでも警告が埋もれないように）
 (function validate() {
-  const seen = new Set();
+  const seen = new Set(), issues = {};
+  const add = (kind, c) => (issues[kind] = issues[kind] || []).push(c.id || `CREATORS[${c.idx}]`);
   DATA.forEach(c => {
-    const where = `CREATORS[${c.idx}] (${c.id || '?'})`;
-    if (!c.id) console.warn(where, 'id がありません');
-    if (seen.has(c.id.toLowerCase())) console.warn(where, 'id が重複しています');
+    const raw = window.CREATORS[c.idx] || {};
+    if (!c.id) add('id がない', c);
+    else if (seen.has(c.id.toLowerCase())) add('id が重複', c);
     seen.add(c.id.toLowerCase());
-    c.categories.forEach(k => { if (!CAT_LABEL[k]) console.warn(where, '未定義のカテゴリ:', k); });
-    if (c.type && !TYPE_LABEL[c.type]) console.warn(where, '未定義の対応タイプ:', c.type);
-    if (!c.tags.length) console.warn(where, '専門タグがありません');
-    if (c.priceText && c.priceMin == null) console.warn(where, 'priceText があるのに priceMin が null です');
+    if (c.categories.some(k => !CAT_LABEL[k])) add('未定義のカテゴリ', c);
+    if (c.type && !TYPE_LABEL[c.type]) add('未定義の対応タイプ', c);
+    if (!c.tags.length) add('専門タグがない', c);
+    if (c.priceText && c.priceMin == null) add('priceText があるのに priceMin が null', c);
+    if (raw.language != null && !LANGS[raw.language]) add('未定義の language', c);
+    if (raw.status != null && !STATUS[raw.status]) add('未定義の status', c);
   });
+  for (const [kind, ids] of Object.entries(issues)) console.warn(`[data.js] ${kind}: ${ids.length}件`, ids.slice(0, 30));
 })();
 const BY_ID = new Map(DATA.map(c => [c.id, c]));
 
-// 専門タグ一覧（TAG_GROUPS の順 → 未登録タグは「その他」末尾）
+// 専門タグ一覧：TAG_GROUPS にあるタグはその順、無いタグは「そのタグを持つ人に多いカテゴリ」へ振り分けて件数順
 const TAGS_BY_CAT = {};
 CATS.forEach(c => TAGS_BY_CAT[c.key] = []);
-const allTags = new Set(DATA.flatMap(c => c.tags));
-for (const cat of Object.keys(TAGS_BY_CAT)) for (const t of (TAG_GROUPS[cat] || [])) if (allTags.has(t)) TAGS_BY_CAT[cat].push(t);
+const TAG_TALLY = {};
 for (const c of DATA) for (const t of c.tags) {
+  const o = TAG_TALLY[t] || (TAG_TALLY[t] = { n: 0, cats: {} });
+  o.n++; for (const k of c.categories) o.cats[k] = (o.cats[k] || 0) + 1;
+}
+const allTags = new Set(Object.keys(TAG_TALLY));
+for (const cat of Object.keys(TAGS_BY_CAT)) for (const t of (TAG_GROUPS[cat] || [])) if (allTags.has(t)) TAGS_BY_CAT[cat].push(t);
+const inferred = {};
+for (const [t, o] of Object.entries(TAG_TALLY)) {
   if (TAG_CAT[t]) continue;
-  TAG_CAT[t] = 'other';
-  if (!TAGS_BY_CAT.other.includes(t)) TAGS_BY_CAT.other.push(t);
+  let best = 'other', bn = 0;
+  for (const { key } of CATS) if ((o.cats[key] || 0) > bn) { best = key; bn = o.cats[key]; }
+  TAG_CAT[t] = best;
+  (inferred[best] = inferred[best] || []).push(t);
+}
+for (const [cat, tags] of Object.entries(inferred)) {
+  tags.sort((a, b) => TAG_TALLY[b].n - TAG_TALLY[a].n || a.localeCompare(b, 'ja'));
+  (TAGS_BY_CAT[cat] || TAGS_BY_CAT.other).push(...tags);
 }
 const tagCat = (t, c) => TAG_CAT[t] || (c && c.cat) || 'other';
 
 /* ================= 状態 ================= */
 const S = {
   q: '', cats: new Set(), tags: new Set(), type: '', pmin: null, pmax: null,
-  priced: false, open: false, works: 0, rating: 0, flags: new Set(), sort: 'default',
+  priced: false, open: false, ja: false, works: 0, rating: 0, flags: new Set(), sort: 'default',
   limit: META.pageSize
 };
-const hasAnyFilter = () => !!(S.q || S.cats.size || S.tags.size || S.type || S.pmin != null || S.pmax != null || S.priced || S.open || S.works || S.rating || S.flags.size);
+const hasAnyFilter = () => !!(S.q || S.cats.size || S.tags.size || S.type || S.pmin != null || S.pmax != null || S.priced || S.open || S.ja || S.works || S.rating || S.flags.size);
 
 /* ================= 絞り込み軸（軸間AND・タグ/カテゴリ内OR） ================= */
 let nq = '';
@@ -695,8 +759,9 @@ const AXES = [
   { k: 'tags', on: () => S.tags.size > 0, t: c => c.tags.some(x => S.tags.has(x)) },
   { k: 'type', on: () => !!S.type, t: c => typeOk(c, S.type) },
   { k: 'price', on: () => S.pmin != null || S.pmax != null, t: c => priceIn(c, S.pmin, S.pmax) },
-  { k: 'priced', on: () => S.priced, t: c => c.priceMin != null },
-  { k: 'open', on: () => S.open, t: c => c.status === 'open' },
+  { k: 'priced', on: () => S.priced, t: TOGGLE_TEST.priced },
+  { k: 'open', on: () => S.open, t: TOGGLE_TEST.open },
+  { k: 'ja', on: () => S.ja, t: TOGGLE_TEST.ja },
   { k: 'works', on: () => S.works > 0, t: c => c.worksCount != null && c.worksCount >= S.works },
   { k: 'rating', on: () => S.rating > 0, t: c => c.rating != null && c.rating >= S.rating },
   ...FLAGS.map(f => ({ k: 'f:' + f.key, on: () => S.flags.has(f.key), t: c => c.flags[f.key] === true }))
@@ -739,9 +804,15 @@ function avatarHTML(c) {
 }
 const tagHTML = (t, c) => `<span class="tag" style="--cc:var(--c-${tagCat(t, c)})">${esc(t)}</span>`;
 // ミニカード：受付状況が分かっている人だけバッジを出す（把握できていない人は何も出さない）
+// 受付状況の原文（statusNote）は長いものがあるため、一覧のバッジは短いラベル＋ツールチップで原文を出す
 const statusBadge = c => {
   const st = STATUS[c.status];
-  return st ? `<span class="badge ${st.cls}">${st.label}</span>` : '';
+  return st ? `<span class="badge ${st.cls}"${c.statusNote ? ` title="${esc(c.statusNote)}"` : ''}>${st.label}</span>` : '';
+};
+// 英語・外国語メインの人だけ言語バッジを出す（日本語・不明は出さない）
+const langBadge = c => {
+  const L = LANGS[c.language];
+  return L && L.badge ? `<span class="lang" title="${esc(L.label)}がメイン">${esc(L.badge)}</span>` : '';
 };
 const priceShort = c => c.priceMin != null
   ? `<b class="v">${yen(c.priceMin)}<small>〜</small></b>`
@@ -756,7 +827,7 @@ function cardHTML(c) {
     c.followers != null ? `<span class="m" aria-label="Xフォロワー ${fmtNum(c.followers)}"><span class="k">${X_ICON} フォロワー</span><b>${fmtFollowers(c.followers)}</b></span>` : ''
   ].join('');
   return `<article class="card" style="--cc:var(--c-${c.cat})" tabindex="0" role="button" data-id="${esc(c.id)}" aria-label="${esc(c.name)} の詳細を開く">
-  <div class="c-top">${avatarHTML(c)}<div class="c-who"><div class="c-name">${esc(c.name)}</div><div class="c-id">@${esc(c.id)}</div></div>${statusBadge(c)}</div>
+  <div class="c-top">${avatarHTML(c)}<div class="c-who"><div class="c-name"><span class="nm">${esc(c.name)}</span>${langBadge(c)}</div><div class="c-id">@${esc(c.id)}</div></div>${statusBadge(c)}</div>
   <div class="tags">${shown.map(t => tagHTML(t, c)).join('')}${rest > 0 ? `<span class="tag more">+${rest}</span>` : ''}</div>
   <div class="c-foot"><div class="c-price"><span class="k">料金目安</span>${priceShort(c)}</div>${meta ? `<div class="c-meta">${meta}</div>` : ''}</div>
 </article>`;
@@ -769,18 +840,20 @@ quickChips.innerHTML =
   + CATS.map(c => `<button type="button" class="chip" data-cat="${c.key}" style="--cc:var(--c-${c.key})" aria-pressed="false"><span class="dot" aria-hidden="true"></span>${esc(c.label)} <span class="cnt"></span></button>`).join('')
   + `<span class="sep" aria-hidden="true"></span>`
   + `<button type="button" class="chip toggle-chip" data-toggle="open" style="--cc:var(--open)" aria-pressed="false"><span class="sw" aria-hidden="true"></span>受付中のみ <span class="cnt"></span></button>`
-  + `<button type="button" class="chip toggle-chip" data-toggle="priced" aria-pressed="false"><span class="sw" aria-hidden="true"></span>料金公開のみ <span class="cnt"></span></button>`;
+  + `<button type="button" class="chip toggle-chip" data-toggle="priced" aria-pressed="false"><span class="sw" aria-hidden="true"></span>料金公開のみ <span class="cnt"></span></button>`
+  + `<button type="button" class="chip toggle-chip" data-toggle="ja" style="--cc:var(--c-illust)" aria-pressed="false"><span class="sw" aria-hidden="true"></span>日本語のみ <span class="cnt"></span></button>`;
 
-const opt = (name, value, label) =>
-  `<label class="opt"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="l">${esc(label)}</span><span class="cnt-b" data-cnt></span></label>`;
+const opt = (name, value, label, extra = false) =>
+  `<label class="opt${extra ? ' extra' : ''}"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="l">${esc(label)}</span><span class="cnt-b" data-cnt></span></label>`;
 const segBtn = (attr, value, label) => `<button type="button" data-${attr}="${esc(value)}" aria-pressed="false">${esc(label)} <span class="c"></span></button>`;
 
 $('#panelBody').innerHTML = `
 <details class="sec" open><summary>専門タグ</summary>
   <p class="hint">選んだタグの<b>いずれか</b>に当てはまる人を表示します。</p>
   ${CATS.filter(c => TAGS_BY_CAT[c.key].length).map(c => `
-  <details class="grp" open><summary><span class="dot" style="--cc:var(--c-${c.key})"></span>${esc(c.label)}</summary>
-    ${TAGS_BY_CAT[c.key].map(t => opt('tag', t, t)).join('')}
+  <details class="grp" open><summary><span class="dot" style="--cc:var(--c-${c.key})"></span>${esc(c.label)}<span class="grp-n">${TAGS_BY_CAT[c.key].length}</span></summary>
+    ${TAGS_BY_CAT[c.key].map((t, i) => opt('tag', t, t, i >= TAG_VISIBLE)).join('')}
+    ${TAGS_BY_CAT[c.key].length > TAG_VISIBLE ? `<button type="button" class="grp-more" data-more="${TAGS_BY_CAT[c.key].length - TAG_VISIBLE}">すべて表示（+${TAGS_BY_CAT[c.key].length - TAG_VISIBLE}）</button>` : ''}
   </details>`).join('')}
 </details>
 <details class="sec" open><summary>料金（下限）</summary>
@@ -834,8 +907,7 @@ function updateFacets() {
   quickChips.querySelectorAll('[data-toggle]').forEach(b => {
     const k = b.dataset.toggle;
     b.setAttribute('aria-pressed', S[k]);
-    const n = k === 'open' ? countIf(base('open'), c => c.status === 'open') : countIf(base('priced'), c => c.priceMin != null);
-    setCnt(b, n, S[k]);
+    setCnt(b, countIf(base(k), TOGGLE_TEST[k]), S[k]);
   });
   // タグ
   const bTag = base('tags'); const tc = {};
@@ -895,6 +967,10 @@ function updateNotes() {
     if (n) notes.push(`評価の記載を確認できていない${n}人は、評価の絞り込み中は表示されません。`);
   }
   if (S.open) notes.push('「受付中のみ」は、受付中であることを公開情報で確認できた人だけを表示します。');
+  if (S.ja) {
+    const n = countIf(base('ja'), c => c.language == null);
+    notes.push(`「日本語のみ」は、日本語がメインと確認できた人だけを表示します${n ? `（言語を確認できていない${n}人も表示されません）` : ''}。`);
+  }
   if (S.sort === 'priceAsc' || S.sort === 'priceDesc') notes.push('料金順は各クリエイターの最低料金（下限値）で並べています。料金を確認できていない人は末尾です。');
   $('#notes').innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join('');
 }
@@ -908,6 +984,7 @@ function updateActive() {
   if (S.pmin != null || S.pmax != null) items.push(['price', `料金 ${S.pmin != null ? yen(S.pmin) : ''}〜${S.pmax != null ? yen(S.pmax) : ''}`]);
   if (S.open) items.push(['open', '受付中のみ']);
   if (S.priced) items.push(['priced', '料金公開のみ']);
+  if (S.ja) items.push(['ja', '日本語のみ']);
   if (S.works) items.push(['works', `実績${fmtNum(S.works)}件以上`]);
   if (S.rating) items.push(['rating', `評価★${S.rating.toFixed(1)}以上`]);
   S.flags.forEach(k => items.push(['flag:' + k, FLAGS.find(f => f.key === k).label]));
@@ -962,6 +1039,7 @@ function writeURL() {
   if (S.pmax != null) p.set('pmax', S.pmax);
   if (S.open) p.set('open', '1');
   if (S.priced) p.set('priced', '1');
+  if (S.ja) p.set('lang', 'ja');
   if (S.works) p.set('works', S.works);
   if (S.rating) p.set('rating', S.rating);
   S.flags.forEach(v => p.append('f', v));
@@ -977,7 +1055,7 @@ function readURL() {
   p.getAll('tag').forEach(v => allTags.has(v) && S.tags.add(v));
   if (TYPES.some(t => t.key === p.get('type'))) S.type = p.get('type');
   S.pmin = num(p.get('pmin')); S.pmax = num(p.get('pmax'));
-  S.open = p.get('open') === '1'; S.priced = p.get('priced') === '1';
+  S.open = p.get('open') === '1'; S.priced = p.get('priced') === '1'; S.ja = p.get('lang') === 'ja';
   if (WORKS_STEPS.includes(+p.get('works'))) S.works = +p.get('works');
   if (RATING_STEPS.includes(+p.get('rating'))) S.rating = +p.get('rating');
   p.getAll('f').forEach(v => FLAGS.some(f => f.key === v) && S.flags.add(v));
@@ -1011,6 +1089,11 @@ panelBody.addEventListener('change', e => {
 panelBody.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.more != null) {
+    const g = b.closest('.grp'); const open = g.classList.toggle('show-all');
+    b.textContent = open ? '閉じる' : `すべて表示（+${d.more}）`;
+    return;
+  }
   if (d.preset != null) {
     const p = PRICE_PRESETS[+d.preset];
     const same = S.pmin === p.min && S.pmax === p.max;
@@ -1038,13 +1121,13 @@ $('#activeChips').addEventListener('click', e => {
     q: () => { S.q = ''; qEl.value = ''; },
     cat: () => S.cats.delete(v), tag: () => S.tags.delete(v), flag: () => S.flags.delete(v),
     type: () => S.type = '', price: () => { S.pmin = S.pmax = null; },
-    open: () => S.open = false, priced: () => S.priced = false,
+    open: () => S.open = false, priced: () => S.priced = false, ja: () => S.ja = false,
     works: () => S.works = 0, rating: () => S.rating = 0
   })[k]?.();
   update();
 });
 document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
-  Object.assign(S, { q: '', type: '', pmin: null, pmax: null, priced: false, open: false, works: 0, rating: 0 });
+  Object.assign(S, { q: '', type: '', pmin: null, pmax: null, priced: false, open: false, ja: false, works: 0, rating: 0 });
   S.cats.clear(); S.tags.clear(); S.flags.clear();
   qEl.value = '';
   update();
@@ -1080,15 +1163,17 @@ function detailHTML(c) {
   const priceLines = c.priceText ? c.priceText.split(/、\s*/).filter(Boolean) : [];
   const st = STATUS[c.status];
   const sec = (en, jp, body) => `<section class="d-sec"><h3>${jp}<span class="eyebrow">${en}</span></h3>${body}</section>`;
-  const fact = (label, value, { wide = false, n = false } = {}) => `<div${wide ? ' class="wide"' : ''}><dt>${label}</dt><dd${n ? ' class="n"' : ''}>${value}</dd></div>`;
+  const fact = (label, value, { wide = false, n = false, txt = false } = {}) => `<div${wide ? ' class="wide"' : ''}><dt>${label}</dt><dd class="${n ? 'n' : ''}${txt ? ' txt' : ''}">${value}</dd></div>`;
+  // 受付状況は原文（statusNote）を優先して表示
   const facts = [
-    fact('受付状況', st ? st.label + (c.statusNote ? `<small>${esc(c.statusNote)}</small>` : '')
-      : `${ASK}<small>受付状況は公開情報から確認できていません</small>`, { wide: !!(c.statusNote || !st) }),
+    fact('受付状況', c.statusNote ? esc(c.statusNote) : st ? st.label
+      : `${ASK}<small>受付状況は公開情報から確認できていません</small>`, { wide: true, txt: !!c.statusNote && c.statusNote.length > 12 }),
     c.schedule ? fact('納品・着手時期の目安', esc(c.schedule), { wide: true }) : '',
     c.priceMin != null ? fact('料金の下限', yen(c.priceMin) + '〜', { n: true }) : '',
     c.worksCount != null ? fact('実績数', fmtNum(c.worksCount) + '件', { n: true }) : '',
     c.rating != null ? fact('プラットフォーム評価', '★' + c.rating.toFixed(1), { n: true }) : '',
     c.followers != null ? fact('Xフォロワー', fmtNum(c.followers) + (c.followersAsOf ? `<small>${esc(c.followersAsOf)}時点</small>` : ''), { n: true }) : '',
+    c.language ? fact('主な言語', esc(LANGS[c.language].label) + 'メイン') : '',
     c.type ? fact('対応タイプ', esc(TYPE_LABEL[c.type])) : ''
   ].join('');
   const flags = FLAGS.filter(f => c.flags[f.key] === true);
@@ -1098,7 +1183,7 @@ function detailHTML(c) {
   ${avatarHTML(c)}
   <h2 class="d-name" id="dName">${esc(c.name)}</h2>
   <div class="d-id">@${esc(c.id)}</div>
-  <div class="d-meta">${st ? `<span class="badge ${st.cls}">${st.label}</span>` : `<span class="badge ask">受付は${ASK}</span>`}${c.categories.map(k => `<span class="tag" style="--cc:var(--c-${k})">${esc(CAT_LABEL[k] || k)}</span>`).join('')}</div>
+  <div class="d-meta">${st ? `<span class="badge ${st.cls}">${st.label}</span>` : `<span class="badge ask">受付は${ASK}</span>`}${langBadge(c)}${c.categories.map(k => `<span class="tag" style="--cc:var(--c-${k})">${esc(CAT_LABEL[k] || k)}</span>`).join('')}</div>
 </div>
 <div class="d-body">
   ${sec('Skills', '専門タグ', `<div class="tags">${c.tags.map(t => tagHTML(t, c)).join('')}</div>`)}
