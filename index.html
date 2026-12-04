@@ -79,7 +79,9 @@
    Base
    ===================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--tb-h) + 12px)}
+/* 固定ヘッダー（ツールバー）の下に要素が潜り込まないよう、スクロール時の基準位置をヘッダーの高さぶん下げる
+   （キーボード操作でのフォーカス移動・一覧先頭への自動スクロールなどに効く） */
 html:has(dialog[open]),html.lock{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 var(--font);letter-spacing:.01em;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:var(--accent-ink);text-underline-offset:3px}
@@ -256,7 +258,7 @@ button{cursor:pointer}
 .badge.ask{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-2)}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--cc,var(--muted));background:color-mix(in srgb,var(--cc,var(--muted)) 11%,transparent);font-feature-settings:"palt"}
-.tag.more{color:var(--faint);background:var(--surface-2)}
+.tag.tag-more{color:var(--faint);background:var(--surface-2)}
 .c-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 .c-price{min-width:0}
 .c-price .k,.m .k{display:block;font-size:10.5px;font-weight:700;color:var(--faint);line-height:1.4;letter-spacing:.04em}
@@ -273,12 +275,19 @@ button{cursor:pointer}
 .av{--size:48px;position:relative;flex:none;width:var(--size);height:var(--size);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h) var(--av-s) var(--av-l));color:hsl(var(--h) 45% var(--av-ink-l));font-weight:800;font-size:calc(var(--size) * .4);box-shadow:0 0 0 2.5px var(--surface),0 0 0 4px color-mix(in srgb,var(--cc,var(--accent)) 45%,transparent)}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
 .av img.ok{opacity:1}
+/* 読み込み中・再試行中は頭文字を薄く点滅させ、再試行しても取得できなかった場合だけ頭文字をはっきり表示する */
+.av .ini{transition:opacity .2s}
+.av:has(> img:not(.ok)) .ini{opacity:.3;animation:av-wait 1.4s ease-in-out infinite}
+@keyframes av-wait{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.av:has(> img:not(.ok)) .ini{animation:none}}
 .more-wrap{display:flex;justify-content:center;margin-top:22px}
 .more{display:inline-flex;align-items:center;gap:8px;min-width:260px;justify-content:center;height:50px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:var(--ink-text);font-weight:800;font-size:14.5px;box-shadow:0 12px 24px -14px rgba(21,26,46,.7);transition:transform .15s}
 .more:hover{transform:translateY(-1px)}
 .more[hidden]{display:none}
 .empty{padding:48px 16px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-2);border-radius:var(--r-l)}
 .empty p{margin:0 0 14px;font-weight:700}
+.empty-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.empty .alt{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--sh-1);font-size:12.5px;font-weight:700;color:var(--text)}
 
 /* =====================================================================
    Dialogs
@@ -530,7 +539,7 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
     <ul class="active" id="activeChips" aria-label="適用中の条件"></ul>
     <ul class="notes" id="notes"></ul>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden><p>条件に合うクリエイターが見つかりませんでした。</p><button type="button" class="reset" data-reset style="margin:0">条件をすべてリセット</button></div>
+    <div class="empty" id="empty" hidden><p id="emptyMsg">条件に合うクリエイターが見つかりませんでした。</p><div class="empty-acts"><span id="emptyAlt" style="display:contents"></span><button type="button" class="reset" data-reset style="margin:0">条件をすべてリセット</button></div></div>
     <div class="more-wrap"><button type="button" class="more" id="more" hidden>もっと見る</button></div>
     <noscript><p class="empty">このサイトの検索・表示にはJavaScriptが必要です。</p></noscript>
   </main>
@@ -747,7 +756,9 @@ const S = {
   priced: false, open: false, ja: false, works: 0, rating: 0, flags: new Set(), sort: 'default',
   limit: META.pageSize
 };
-const hasAnyFilter = () => !!(S.q || S.cats.size || S.tags.size || S.type || S.pmin != null || S.pmax != null || S.priced || S.open || S.ja || S.works || S.rating || S.flags.size);
+// キーワード以外の絞り込み条件があるか
+const hasFilters = () => !!(S.cats.size || S.tags.size || S.type || S.pmin != null || S.pmax != null || S.priced || S.open || S.ja || S.works || S.rating || S.flags.size);
+const hasAnyFilter = () => !!S.q || hasFilters();
 
 /* ================= 絞り込み軸（軸間AND・タグ/カテゴリ内OR） ================= */
 let nq = '';
@@ -796,11 +807,73 @@ const SORTERS = {
   followers: (a, b) => byNull(a.followers, b.followers, -1) || a.idx - b.idx
 };
 
+/* ================= アイコンの取得と再試行 =================
+   unavatar は未取得のアカウントで初回の取得に失敗・遅延することがあり、
+   しかも失敗（404）の応答がブラウザに長期間（約28日）キャッシュされる。
+   そのため、失敗したら URL に再試行用のパラメータ（ページを開くたびに変わる値＋回数）を付けて取り直す。
+   - 同じアイコンが一覧・詳細・ヒーローに同時に出ても、再試行の回数はアイコン（URL）ごとに数える
+   - 一覧の再描画で <img> が作り直されても、再試行の状態は引き継ぐ
+   - 再試行で取れた URL は端末に覚えておき、次回からはそれを使う（キャッシュから表示でき、取得回数も節約できる） */
+const AVATAR_RETRY_DELAYS = [2500, 6000, 12000]; // 1〜3回目の再試行までの待ち時間（ミリ秒）
+const AVATAR_SESSION = Date.now().toString(36);
+const AVATAR_STORE_KEY = 'cs-avatar-retry';
+const AVATAR_STORE_MAX = 300;
+const avatarStore = (() => { try { return JSON.parse(storage.get(AVATAR_STORE_KEY)) || {}; } catch { return {}; } })();
+const saveAvatarStore = debounce(() => {
+  const keys = Object.keys(avatarStore);
+  keys.slice(0, Math.max(0, keys.length - AVATAR_STORE_MAX)).forEach(k => delete avatarStore[k]);
+  storage.set(AVATAR_STORE_KEY, JSON.stringify(avatarStore));
+}, 1000);
+const AV = new Map(); // base URL → { n: 再試行済み回数, timer, ok: 表示できた URL, dead: 断念 }
+const avState = base => { let st = AV.get(base); if (!st) AV.set(base, st = { n: 0, timer: 0, ok: '', dead: false }); return st; };
+const avatarRetryUrl = (base, n) => `${base}${base.includes('?') ? '&' : '?'}_r=${AVATAR_SESSION}${n}`;
+// これから描画する <img> に使う URL（断念済みなら空 → 頭文字だけを表示）
+function avatarSrc(base) {
+  const st = AV.get(base);
+  if (st?.dead) return '';
+  if (st?.ok) return st.ok;
+  if (st?.n) return avatarRetryUrl(base, st.n);
+  return avatarStore[base] || base;
+}
+const avatarImgs = base => [...document.querySelectorAll('img[data-av]')].filter(im => im.dataset.av === base);
+function onAvatarLoad(img) {
+  img.classList.add('ok');
+  const base = img.dataset.av, st = avState(base), url = img.getAttribute('src');
+  if (st.ok) return;
+  st.ok = url;
+  clearTimeout(st.timer); st.timer = 0;
+  if (url !== base && avatarStore[base] !== url) { avatarStore[base] = url; saveAvatarStore(); }
+  avatarImgs(base).forEach(im => { if (!im.classList.contains('ok') && im.getAttribute('src') !== url) im.src = url; });
+}
+function onAvatarError(img) {
+  const base = img.dataset.av, st = avState(base);
+  if (st.ok) { if (img.getAttribute('src') !== st.ok) img.src = st.ok; return; } // 別の場所で取得済み
+  if (st.timer) return; // 再試行を予約済み
+  const cur = avatarSrc(base);
+  if (!cur) { img.remove(); return; } // 断念済み
+  if (img.getAttribute('src') !== cur) { img.src = cur; return; } // 古い URL の失敗は数えず、今の URL で取り直す
+  if (st.n >= AVATAR_RETRY_DELAYS.length) {
+    // 再試行しても取得できなかった → 頭文字表示にする
+    st.dead = true;
+    if (avatarStore[base]) { delete avatarStore[base]; saveAvatarStore(); }
+    avatarImgs(base).forEach(im => im.remove());
+    return;
+  }
+  st.timer = setTimeout(() => {
+    st.timer = 0;
+    st.n++;
+    const url = avatarRetryUrl(base, st.n);
+    avatarImgs(base).forEach(im => { if (!im.classList.contains('ok')) im.src = url; });
+  }, AVATAR_RETRY_DELAYS[st.n]);
+}
+
 /* ================= 描画パーツ ================= */
 function avatarHTML(c) {
-  const src = c.icon || META.avatarUrl.replace('{id}', encodeURIComponent(c.id));
-  return `<span class="av" style="--h:${c.hue};--cc:var(--c-${c.cat})" aria-hidden="true">${esc(initial(c.name))}`
-    + `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
+  const base = c.icon || META.avatarUrl.replace('{id}', encodeURIComponent(c.id));
+  const src = avatarSrc(base);
+  return `<span class="av" style="--h:${c.hue};--cc:var(--c-${c.cat})" aria-hidden="true"><span class="ini">${esc(initial(c.name))}</span>`
+    + (src ? `<img src="${esc(src)}" data-av="${esc(base)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '')
+    + `</span>`;
 }
 const tagHTML = (t, c) => `<span class="tag" style="--cc:var(--c-${tagCat(t, c)})">${esc(t)}</span>`;
 // ミニカード：受付状況が分かっている人だけバッジを出す（把握できていない人は何も出さない）
@@ -828,7 +901,7 @@ function cardHTML(c) {
   ].join('');
   return `<article class="card" style="--cc:var(--c-${c.cat})" tabindex="0" role="button" data-id="${esc(c.id)}" aria-label="${esc(c.name)} の詳細を開く">
   <div class="c-top">${avatarHTML(c)}<div class="c-who"><div class="c-name"><span class="nm">${esc(c.name)}</span>${langBadge(c)}</div><div class="c-id">@${esc(c.id)}</div></div>${statusBadge(c)}</div>
-  <div class="tags">${shown.map(t => tagHTML(t, c)).join('')}${rest > 0 ? `<span class="tag more">+${rest}</span>` : ''}</div>
+  <div class="tags">${shown.map(t => tagHTML(t, c)).join('')}${rest > 0 ? `<span class="tag tag-more">+${rest}</span>` : ''}</div>
   <div class="c-foot"><div class="c-price"><span class="k">料金目安</span>${priceShort(c)}</div>${meta ? `<div class="c-meta">${meta}</div>` : ''}</div>
 </article>`;
 }
@@ -1000,6 +1073,17 @@ function renderList() {
   grid.innerHTML = RESULTS.slice(0, S.limit).map(cardHTML).join('');
   updateMore();
   $('#empty').hidden = RESULTS.length > 0;
+  if (!RESULTS.length) renderEmpty();
+}
+// 0件のとき：キーワードと絞り込みを併用している場合は、どちらか一方だけを外せるようにする
+function renderEmpty() {
+  const both = !!S.q && hasFilters();
+  $('#emptyMsg').textContent = both
+    ? `キーワード「${S.q}」と絞り込み条件の両方に合うクリエイターが見つかりませんでした。`
+    : '条件に合うクリエイターが見つかりませんでした。';
+  $('#emptyAlt').innerHTML = both
+    ? '<button type="button" class="alt" data-empty="q">キーワードだけ外す</button><button type="button" class="alt" data-empty="filters">絞り込みだけ外す（キーワードは残す）</button>'
+    : '';
 }
 function updateMore() {
   const rest = RESULTS.length - S.limit;
@@ -1015,7 +1099,7 @@ moreBtn.addEventListener('click', () => {
   if (first) first.focus({ preventScroll: true });
 });
 
-function update({ keepLimit = false } = {}) {
+function update({ keepLimit = false, reveal = true } = {}) {
   if (!keepLimit) S.limit = META.pageSize;
   compute();
   updateFacets();
@@ -1026,6 +1110,23 @@ function update({ keepLimit = false } = {}) {
   $('#panelShow').textContent = `${fmtNum(RESULTS.length)}件を表示`;
   $('#searchBox').classList.toggle('has-q', !!S.q);
   writeURL();
+  if (reveal) revealList();
+}
+
+/* 条件を変えたら、一覧の先頭（件数の行）が見える位置までスクロールする
+   - すでに見えている（固定ヘッダーの下〜画面の下寄りまでにある）ときは動かさない
+   - スマホの絞り込みパネルを開いている間は、閉じたときにまとめてスクロールする */
+let revealPending = false;
+function revealList() {
+  if (panel.classList.contains('is-open')) { revealPending = true; return; }
+  revealPending = false;
+  const top = $('#main').getBoundingClientRect().top;
+  const minTop = toolbar.offsetHeight + 4;
+  const maxTop = Math.max(minTop + 40, innerHeight - 220);
+  if (top >= minTop && top <= maxTop) return;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // html の scroll-padding-top（固定ヘッダーの高さ＋余白）ぶん下げた位置に先頭が来る
+  $('#main').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 }
 
 /* ================= URL（条件の共有・リロード復元） ================= */
@@ -1064,9 +1165,23 @@ function readURL() {
 
 /* ================= イベント ================= */
 const qEl = $('#q'), sortEl = $('#sort');
-const onQuery = debounce(() => { S.q = qEl.value.trim(); update(); }, 150);
+// キーワードは S.q だけを書き換える（カテゴリ・タグ・「日本語のみ」などの絞り込み条件はそのまま残して併用する）
+function applyQuery() {
+  const v = qEl.value.trim();
+  if (v === S.q) return false;
+  S.q = v; update();
+  return true;
+}
+const onQuery = debounce(applyQuery, 150);
 qEl.addEventListener('input', e => { if (!e.isComposing) onQuery(); });
 qEl.addEventListener('compositionend', onQuery);
+// Enter／スマホの「検索」キー：待たずにすぐ検索し、タッチ端末ではキーボードを閉じて結果を見やすくする
+qEl.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if (!applyQuery()) revealList();
+  if (matchMedia('(hover: none)').matches) qEl.blur();
+});
 $('#qClear').addEventListener('click', () => { qEl.value = ''; S.q = ''; update(); qEl.focus(); });
 sortEl.addEventListener('change', () => { S.sort = sortEl.value; update(); });
 
@@ -1126,12 +1241,22 @@ $('#activeChips').addEventListener('click', e => {
   })[k]?.();
   update();
 });
-document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
-  Object.assign(S, { q: '', type: '', pmin: null, pmax: null, priced: false, open: false, ja: false, works: 0, rating: 0 });
+// キーワード以外の絞り込み条件を外す
+function clearFilters() {
+  Object.assign(S, { type: '', pmin: null, pmax: null, priced: false, open: false, ja: false, works: 0, rating: 0 });
   S.cats.clear(); S.tags.clear(); S.flags.clear();
-  qEl.value = '';
+  pminEl.value = ''; pmaxEl.value = '';
+}
+document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+  clearFilters();
+  S.q = ''; qEl.value = '';
   update();
 }));
+$('#empty').addEventListener('click', e => {
+  const b = e.target.closest('[data-empty]'); if (!b) return;
+  if (b.dataset.empty === 'q') { S.q = ''; qEl.value = ''; } else clearFilters();
+  update();
+});
 
 /* ---- モバイル用 絞り込みパネル ---- */
 const panel = $('#panel'), scrim = $('#scrim'), openPanelBtn = $('#openPanel');
@@ -1140,15 +1265,16 @@ function setPanel(open) {
   document.documentElement.classList.toggle('lock', open);
   openPanelBtn.setAttribute('aria-expanded', open);
   if (open) panel.querySelector('.panel-head button').focus(); else openPanelBtn.focus({ preventScroll: true });
+  if (!open && revealPending) requestAnimationFrame(revealList);
 }
 openPanelBtn.addEventListener('click', () => setPanel(true));
 document.querySelectorAll('[data-close-panel]').forEach(el => el.addEventListener('click', () => setPanel(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setPanel(false); });
 matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches && panel.classList.contains('is-open')) setPanel(false); });
 
-/* ---- アイコン：読込成功で表示、失敗時は頭文字のまま ---- */
-document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.parentElement?.classList.contains('av')) e.target.classList.add('ok'); }, true);
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.parentElement?.classList.contains('av')) e.target.remove(); }, true);
+/* ---- アイコン：読込成功で表示。失敗したら間隔を空けて最大3回まで再試行し、それでも駄目なら頭文字 ---- */
+document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.dataset.av) onAvatarLoad(e.target); }, true);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.dataset.av) onAvatarError(e.target); }, true);
 
 /* ================= 詳細カード（モーダル） ================= */
 const detailDlg = $('#detail'), detailInner = $('#detailInner');
@@ -1309,7 +1435,7 @@ if (META.dataAsOf) { $('#statAsOf').textContent = META.dataAsOf; $('#footAsOf').
 if (history.state && history.state.detail) history.replaceState(null, '');
 readURL();
 qEl.value = S.q; sortEl.value = S.sort;
-update();
+update({ reveal: false });
 onScroll();
 if (!storage.get(NOTICE_KEY)) noticeDlg.showModal();
 })();
