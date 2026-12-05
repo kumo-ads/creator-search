@@ -130,29 +130,33 @@ def main():
     fetched = unchanged = failed = 0
     failures = []
     rate_limited = False
+    # 小分けに投入し、429 が返ったら新規投入を止める（残りは次回に回す）
+    WAVE = 32
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        futures = {ex.submit(process_one, t): t for t in tasks}
-        for fut in concurrent.futures.as_completed(futures):
-            handle, status, src, err = fut.result()
-            key = handle.lower()
-            if status == "fetched":
-                fetched += 1
-                manifest[key] = {
-                    "src": src,
-                    "fetched": datetime.datetime.now(datetime.timezone.utc)
-                    .date()
-                    .isoformat(),
-                }
-            elif status == "unchanged":
-                unchanged += 1
-            elif status == "rate_limited":
-                rate_limited = True
-                failures.append((handle, err))
-            else:
-                failed += 1
-                failures.append((handle, err))
+        for start in range(0, len(tasks), WAVE):
             if rate_limited:
                 break
+            wave = tasks[start : start + WAVE]
+            futures = {ex.submit(process_one, t): t for t in wave}
+            for fut in concurrent.futures.as_completed(futures):
+                handle, status, src, err = fut.result()
+                key = handle.lower()
+                if status == "fetched":
+                    fetched += 1
+                    manifest[key] = {
+                        "src": src,
+                        "fetched": datetime.datetime.now(datetime.timezone.utc)
+                        .date()
+                        .isoformat(),
+                    }
+                elif status == "unchanged":
+                    unchanged += 1
+                elif status == "rate_limited":
+                    rate_limited = True
+                    failures.append((handle, err))
+                else:
+                    failed += 1
+                    failures.append((handle, err))
 
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1, sort_keys=True)
