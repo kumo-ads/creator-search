@@ -1,0 +1,50 @@
+name: icons
+
+# アイコンの自動取得（2026-12-05 設計）
+# - 毎日 06:00 JST に定期実行
+# - data.js が更新された push でも実行
+# - 手動実行（workflow_dispatch）も可： 仕組みの動作確認はこれで即時テストできる
+
+on:
+  schedule:
+    - cron: "0 21 * * *" # 06:00 JST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data.js]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: icons
+  cancel-in-progress: false
+
+jobs:
+  fetch-icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Fetch missing / changed icons
+        run: python3 scripts/fetch_icons.py --data data.js --icons-dir icons
+
+      - name: Commit icons if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add icons
+          if git diff --cached --quiet; then
+            echo "no icon changes"
+          else
+            git commit -m "icons: auto-fetch"
+            git push
+          fi

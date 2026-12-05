@@ -589,7 +589,7 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
 'use strict';
 
 /* ================= 設定・定数 ================= */
-const META = Object.assign({ pageSize: 24, avatarUrl: 'https://unavatar.io/x/{id}?fallback=false', dataAsOf: '', ownerX: 'VMarketing_Kumo' }, window.SITE_META || {});
+const META = Object.assign({ pageSize: 24, localIconUrl: 'icons/{id}.webp', avatarUrl: 'https://unavatar.io/x/{id}?fallback=false', dataAsOf: '', ownerX: 'VMarketing_Kumo' }, window.SITE_META || {});
 const CATS = window.CATEGORIES || [];
 const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.key, c.label]));
 const TAG_GROUPS = window.TAG_GROUPS || {};
@@ -808,13 +808,18 @@ const SORTERS = {
 };
 
 /* ================= アイコンの取得と再試行 =================
+   アイコンは次の優先順位で読み込む（1つ目が失敗したら次へ、すべて失敗したら頭文字表示）
+     1. データに icon の指定があればその URL
+     2. 同じリポジトリ内の icons/{id}.webp（id は X ID の小文字。scripts/fetch_icons.py が自動取得して保存）
+     3. unavatar.io（従来の取得先）
    unavatar は未取得のアカウントで初回の取得に失敗・遅延することがあり、
    しかも失敗（404）の応答がブラウザに長期間（約28日）キャッシュされる。
-   そのため、失敗したら URL に再試行用のパラメータ（ページを開くたびに変わる値＋回数）を付けて取り直す。
-   - 同じアイコンが一覧・詳細・ヒーローに同時に出ても、再試行の回数はアイコン（URL）ごとに数える
-   - 一覧の再描画で <img> が作り直されても、再試行の状態は引き継ぐ
-   - 再試行で取れた URL は端末に覚えておき、次回からはそれを使う（キャッシュから表示でき、取得回数も節約できる） */
-const AVATAR_RETRY_DELAYS = [2500, 6000, 12000]; // 1〜3回目の再試行までの待ち時間（ミリ秒）
+   そのため unavatar だけは、失敗したら URL に再試行用のパラメータ（ページを開くたびに変わる値＋回数）を付けて
+   間隔を空けて最大3回まで取り直す（icons/ の画像は無ければ 404 なので、再試行せずすぐ次へ進む）。
+   - 同じアイコンが一覧・詳細・ヒーローに同時に出ても、状態はクリエイターごとに1つにまとめて管理する
+   - 一覧の再描画で <img> が作り直されても、状態は引き継ぐ
+   - unavatar の再試行で取れた URL は端末に覚えておき、次回からはそれを使う */
+const AVATAR_RETRY_DELAYS = [2500, 6000, 12000]; // unavatar の1〜3回目の再試行までの待ち時間（ミリ秒）
 const AVATAR_SESSION = Date.now().toString(36);
 const AVATAR_STORE_KEY = 'cs-avatar-retry';
 const AVATAR_STORE_MAX = 300;
@@ -824,55 +829,78 @@ const saveAvatarStore = debounce(() => {
   keys.slice(0, Math.max(0, keys.length - AVATAR_STORE_MAX)).forEach(k => delete avatarStore[k]);
   storage.set(AVATAR_STORE_KEY, JSON.stringify(avatarStore));
 }, 1000);
-const AV = new Map(); // base URL → { n: 再試行済み回数, timer, ok: 表示できた URL, dead: 断念 }
-const avState = base => { let st = AV.get(base); if (!st) AV.set(base, st = { n: 0, timer: 0, ok: '', dead: false }); return st; };
-const avatarRetryUrl = (base, n) => `${base}${base.includes('?') ? '&' : '?'}_r=${AVATAR_SESSION}${n}`;
-// これから描画する <img> に使う URL（断念済みなら空 → 頭文字だけを表示）
-function avatarSrc(base) {
-  const st = AV.get(base);
-  if (st?.dead) return '';
-  if (st?.ok) return st.ok;
-  if (st?.n) return avatarRetryUrl(base, st.n);
-  return avatarStore[base] || base;
+const AV_CANDS = new Map(); // クリエイター（X ID の小文字）→ 読み込み候補 [{ url, retry }]
+const AV = new Map();       // クリエイター → { stage: 何番目の候補か, n: 再試行済み回数, timer, ok: 表示できた URL, dead: 断念 }
+const avState = key => { let st = AV.get(key); if (!st) AV.set(key, st = { stage: 0, n: 0, timer: 0, ok: '', dead: false }); return st; };
+const avatarRetryUrl = (url, n) => `${url}${url.includes('?') ? '&' : '?'}_r=${AVATAR_SESSION}${n}`;
+// クリエイターの読み込み候補を登録して、そのキーを返す
+function avatarKey(c) {
+  const key = c.id.toLowerCase();
+  if (!AV_CANDS.has(key)) {
+    const cands = [];
+    if (c.icon) cands.push({ url: c.icon, retry: false });
+    if (META.localIconUrl) cands.push({ url: META.localIconUrl.replace('{id}', encodeURIComponent(key)), retry: false });
+    if (META.avatarUrl) cands.push({ url: META.avatarUrl.replace('{id}', encodeURIComponent(c.id)), retry: true });
+    AV_CANDS.set(key, cands);
+  }
+  return key;
 }
-const avatarImgs = base => [...document.querySelectorAll('img[data-av]')].filter(im => im.dataset.av === base);
+// これから描画する <img> に使う URL（断念済みなら空 → 頭文字だけを表示）
+function avatarSrc(key) {
+  const st = AV.get(key), cand = AV_CANDS.get(key)?.[st?.stage || 0];
+  if (st?.dead || !cand) return '';
+  if (st?.ok) return st.ok;
+  if (!cand.retry) return cand.url;
+  if (st?.n) return avatarRetryUrl(cand.url, st.n);
+  return avatarStore[cand.url] || cand.url;
+}
+const avatarImgs = key => [...document.querySelectorAll('img[data-av]')].filter(im => im.dataset.av === key);
+const setAvatarImgs = (key, url) => avatarImgs(key).forEach(im => { if (!im.classList.contains('ok') && im.getAttribute('src') !== url) im.src = url; });
 function onAvatarLoad(img) {
   img.classList.add('ok');
-  const base = img.dataset.av, st = avState(base), url = img.getAttribute('src');
+  const key = img.dataset.av, st = avState(key), url = img.getAttribute('src');
   if (st.ok) return;
   st.ok = url;
   clearTimeout(st.timer); st.timer = 0;
-  if (url !== base && avatarStore[base] !== url) { avatarStore[base] = url; saveAvatarStore(); }
-  avatarImgs(base).forEach(im => { if (!im.classList.contains('ok') && im.getAttribute('src') !== url) im.src = url; });
+  const cand = AV_CANDS.get(key)?.[st.stage];
+  if (cand?.retry && url !== cand.url && avatarStore[cand.url] !== url) { avatarStore[cand.url] = url; saveAvatarStore(); }
+  setAvatarImgs(key, url);
 }
 function onAvatarError(img) {
-  const base = img.dataset.av, st = avState(base);
+  const key = img.dataset.av, st = avState(key);
   if (st.ok) { if (img.getAttribute('src') !== st.ok) img.src = st.ok; return; } // 別の場所で取得済み
   if (st.timer) return; // 再試行を予約済み
-  const cur = avatarSrc(base);
+  const cur = avatarSrc(key);
   if (!cur) { img.remove(); return; } // 断念済み
   if (img.getAttribute('src') !== cur) { img.src = cur; return; } // 古い URL の失敗は数えず、今の URL で取り直す
-  if (st.n >= AVATAR_RETRY_DELAYS.length) {
-    // 再試行しても取得できなかった → 頭文字表示にする
-    st.dead = true;
-    if (avatarStore[base]) { delete avatarStore[base]; saveAvatarStore(); }
-    avatarImgs(base).forEach(im => im.remove());
+  const cands = AV_CANDS.get(key), cand = cands[st.stage];
+  if (cand.retry && st.n < AVATAR_RETRY_DELAYS.length) {
+    // unavatar：間隔を空けて取り直す
+    st.timer = setTimeout(() => {
+      st.timer = 0;
+      st.n++;
+      setAvatarImgs(key, avatarSrc(key));
+    }, AVATAR_RETRY_DELAYS[st.n]);
     return;
   }
-  st.timer = setTimeout(() => {
-    st.timer = 0;
-    st.n++;
-    const url = avatarRetryUrl(base, st.n);
-    avatarImgs(base).forEach(im => { if (!im.classList.contains('ok')) im.src = url; });
-  }, AVATAR_RETRY_DELAYS[st.n]);
+  // この候補では取得できなかった → 次の候補へ
+  if (cand.retry && avatarStore[cand.url]) { delete avatarStore[cand.url]; saveAvatarStore(); }
+  st.stage++; st.n = 0;
+  if (st.stage >= cands.length) {
+    // すべての候補で取得できなかった → 頭文字表示にする
+    st.dead = true;
+    avatarImgs(key).forEach(im => im.remove());
+    return;
+  }
+  setAvatarImgs(key, avatarSrc(key));
 }
 
 /* ================= 描画パーツ ================= */
 function avatarHTML(c) {
-  const base = c.icon || META.avatarUrl.replace('{id}', encodeURIComponent(c.id));
-  const src = avatarSrc(base);
+  const key = avatarKey(c);
+  const src = avatarSrc(key);
   return `<span class="av" style="--h:${c.hue};--cc:var(--c-${c.cat})" aria-hidden="true"><span class="ini">${esc(initial(c.name))}</span>`
-    + (src ? `<img src="${esc(src)}" data-av="${esc(base)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '')
+    + (src ? `<img src="${esc(src)}" data-av="${esc(key)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '')
     + `</span>`;
 }
 const tagHTML = (t, c) => `<span class="tag" style="--cc:var(--c-${tagCat(t, c)})">${esc(t)}</span>`;
@@ -1272,7 +1300,7 @@ document.querySelectorAll('[data-close-panel]').forEach(el => el.addEventListene
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setPanel(false); });
 matchMedia('(min-width:960px)').addEventListener('change', e => { if (e.matches && panel.classList.contains('is-open')) setPanel(false); });
 
-/* ---- アイコン：読込成功で表示。失敗したら間隔を空けて最大3回まで再試行し、それでも駄目なら頭文字 ---- */
+/* ---- アイコン：読込成功で表示。失敗したら次の取得先へ（icons/ → unavatar（最大3回再試行））、すべて駄目なら頭文字 ---- */
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG' && e.target.dataset.av) onAvatarLoad(e.target); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.dataset.av) onAvatarError(e.target); }, true);
 
