@@ -265,6 +265,8 @@ button{cursor:pointer}
 .c-price .v{font:800 19px/1.15 var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .c-price .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:1px}
 .c-price .v.ask{font:700 12.5px/1.6 var(--font);color:var(--faint);letter-spacing:.04em}
+/* 最終確認年月：カード右下に小さく */
+.c-checked{display:block;margin-top:-5px;text-align:right;font-size:10.5px;font-weight:600;line-height:1.3;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .c-meta{display:flex;gap:12px;flex:none}
 .m{text-align:right}
 .m b{font:800 14px/1.2 var(--font-num);font-variant-numeric:tabular-nums}
@@ -318,6 +320,7 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
 .d-name{margin:0;font-size:22px;line-height:1.3;font-weight:800;font-feature-settings:"palt"}
 .d-id{font-size:13px;color:var(--faint);font-family:var(--font-num)}
 .d-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.d-checked{display:block;margin-top:9px;font-size:11.5px;font-weight:600;line-height:1.4;color:var(--faint);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .d-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:var(--sh-1);font-size:18px;line-height:1;color:var(--muted)}
 .d-body{padding:4px 22px 8px}
 .d-sec{padding:14px 0;border-top:1px solid var(--line)}
@@ -425,7 +428,8 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
   .c-name{flex:0 1 auto;min-width:0}
   .c-id{flex:1 1 0;min-width:0}
   .card .badge{position:absolute;top:12px;right:12px}
-  .card .tags,.card .c-foot{grid-column:2}
+  .card .tags,.card .c-foot,.card .c-checked{grid-column:2}
+  .card .c-checked{margin-top:-3px}
   .c-foot{padding-top:8px}
   .c-price .v{font-size:17px}
   dialog#detail{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:94dvh}
@@ -640,6 +644,12 @@ const fmtNum = n => n.toLocaleString('ja-JP');
 const fmtFollowers = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ja-JP') + '万' : fmtNum(n);
 const hue = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h % 360; };
 const initial = name => { const ch = Array.from(String(name).trim())[0] || '?'; return ch.toUpperCase(); };
+// 最終確認年月："2026-12" → { iso: "2026-12", label: "2026年12月確認" }（無い・形式が違う場合は null）
+const checkedInfo = v => {
+  const m = /^(\d{4})-(\d{1,2})$/.exec(String(v ?? '').trim());
+  if (!m || +m[2] < 1 || +m[2] > 12) return null;
+  return { iso: `${m[1]}-${m[2].padStart(2, '0')}`, label: `${m[1]}年${+m[2]}月確認` };
+};
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const storage = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -698,7 +708,8 @@ const DATA = (window.CREATORS || []).map((r, i) => {
     status: STATUS[r.status] ? r.status : null, statusNote: r.statusNote || null,
     schedule: r.schedule || null, rating: num(r.rating),
     language: LANGS[r.language] ? r.language : null,
-    flags: Object.assign({}, r.flags || {}), icon: r.icon || null
+    flags: Object.assign({}, r.flags || {}), icon: r.icon || null,
+    checked: checkedInfo(r.checkedAt)
   };
   c.search = [norm(c.name), norm(c.yomi), norm(c.id)].join('\n');
   c.sortName = c.yomi || c.name;
@@ -713,6 +724,7 @@ const DATA = (window.CREATORS || []).map((r, i) => {
   DATA.forEach(c => {
     const raw = window.CREATORS[c.idx] || {};
     if (!c.id) add('id がない', c);
+    if (raw.checkedAt != null && !c.checked) add('checkedAt の形式が不正（"YYYY-MM" で指定）', c);
     else if (seen.has(c.id.toLowerCase())) add('id が重複', c);
     seen.add(c.id.toLowerCase());
     if (c.categories.some(k => !CAT_LABEL[k])) add('未定義のカテゴリ', c);
@@ -896,6 +908,8 @@ function onAvatarError(img) {
 }
 
 /* ================= 描画パーツ ================= */
+// 最終確認年月（checkedAt が無いエントリでは何も出さない）
+const checkedHTML = (c, cls) => c.checked ? `<time class="${cls}" datetime="${c.checked.iso}">${c.checked.label}</time>` : '';
 function avatarHTML(c) {
   const key = avatarKey(c);
   const src = avatarSrc(key);
@@ -931,6 +945,7 @@ function cardHTML(c) {
   <div class="c-top">${avatarHTML(c)}<div class="c-who"><div class="c-name"><span class="nm">${esc(c.name)}</span>${langBadge(c)}</div><div class="c-id">@${esc(c.id)}</div></div>${statusBadge(c)}</div>
   <div class="tags">${shown.map(t => tagHTML(t, c)).join('')}${rest > 0 ? `<span class="tag tag-more">+${rest}</span>` : ''}</div>
   <div class="c-foot"><div class="c-price"><span class="k">料金目安</span>${priceShort(c)}</div>${meta ? `<div class="c-meta">${meta}</div>` : ''}</div>
+  ${checkedHTML(c, 'c-checked')}
 </article>`;
 }
 
@@ -1338,6 +1353,7 @@ function detailHTML(c) {
   <h2 class="d-name" id="dName">${esc(c.name)}</h2>
   <div class="d-id">@${esc(c.id)}</div>
   <div class="d-meta">${st ? `<span class="badge ${st.cls}">${st.label}</span>` : `<span class="badge ask">受付は${ASK}</span>`}${langBadge(c)}${c.categories.map(k => `<span class="tag" style="--cc:var(--c-${k})">${esc(CAT_LABEL[k] || k)}</span>`).join('')}</div>
+  ${checkedHTML(c, 'd-checked')}
 </div>
 <div class="d-body">
   ${sec('Skills', '専門タグ', `<div class="tags">${c.tags.map(t => tagHTML(t, c)).join('')}</div>`)}
