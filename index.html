@@ -509,6 +509,7 @@ dialog[open]{animation:dlg .26s cubic-bezier(.2,.8,.2,1)}
       <select id="sort" class="sort">
         <option value="default">掲載順</option>
         <option value="name">名前順</option>
+        <option value="nameAZ">名前（A-Z）順</option>
         <option value="priceAsc">料金が安い順</option>
         <option value="priceDesc">料金が高い順</option>
         <option value="works">実績数が多い順</option>
@@ -719,6 +720,11 @@ const DATA = (window.CREATORS || []).map((r, i) => {
   };
   c.search = [norm(c.name), norm(c.yomi), norm(c.id)].join('\n');
   c.sortName = c.yomi || c.name;
+  // 名前（A-Z）順のキー：読み仮名は全件未登録のため、かな・英字で始まる名前は名前そのまま、
+  // それ以外（漢字始まり等）は X の ID のアルファベット順にフォールバックする
+  const azFirst = (c.name || '').charAt(0);
+  c.azGroup = /^[ぁ-ゖァ-ヺ]/.test(azFirst) ? 0 : (/^[A-Za-z]/.test(azFirst) ? 1 : 2);
+  c.azKey = c.azGroup === 2 ? c.id : c.name;
   c.hue = hue(c.id || c.name);
   c.cat = c.categories[0];
   return c;
@@ -819,6 +825,7 @@ const byNull = (a, b, dir) => (a == null && b == null) ? 0 : a == null ? 1 : b =
 const SORTERS = {
   default: (a, b) => a.idx - b.idx,
   name: (a, b) => collator.compare(a.sortName, b.sortName) || a.idx - b.idx,
+  nameAZ: (a, b) => (a.azGroup - b.azGroup) || collator.compare(a.azKey, b.azKey) || a.idx - b.idx,
   priceAsc: (a, b) => byNull(a.priceMin, b.priceMin, 1) || a.idx - b.idx,
   priceDesc: (a, b) => byNull(a.priceMin, b.priceMin, -1) || a.idx - b.idx,
   works: (a, b) => byNull(a.worksCount, b.worksCount, -1) || a.idx - b.idx,
@@ -1093,6 +1100,7 @@ function updateNotes() {
     const n = countIf(base('ja'), c => c.language == null);
     notes.push(`「日本語のみ」は、日本語がメインと確認できた人だけを表示します${n ? `（言語を確認できていない${n}人も表示されません）` : ''}。`);
   }
+  if (S.sort === 'nameAZ') notes.push('名前（A-Z）順は、かな・英字で始まる名前は名前の順、それ以外の方はXのIDのアルファベット順で並べています。');
   if (S.sort === 'priceAsc' || S.sort === 'priceDesc') notes.push('料金順は各クリエイターの最低料金（下限値）で並べています。料金を確認できていない人は末尾です。');
   $('#notes').innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join('');
 }
