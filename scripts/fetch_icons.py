@@ -80,6 +80,10 @@ def process_one(task):
             last_err = f"HTTP {e.code}"
             if e.code == 429:
                 return (handle, "rate_limited", None, last_err)
+            if e.code in (403, 404):
+                # 403/404 は短時間のリトライでは回復しないため即失敗にする
+                # （2026-12-09 変更： 試行の無駄を削減）
+                return (handle, "failed", None, last_err)
             time.sleep(2 * (attempt + 1))
         except Exception as e:  # noqa: BLE001
             last_err = str(e)
