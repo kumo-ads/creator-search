@@ -646,7 +646,12 @@ const hue = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.codePointAt(0
 const initial = name => { const ch = Array.from(String(name).trim())[0] || '?'; return ch.toUpperCase(); };
 // 最終確認年月："2026-12" → { iso: "2026-12", label: "2026年12月確認" }（無い・形式が違う場合は null）
 const checkedInfo = v => {
-  const m = /^(\d{4})-(\d{1,2})$/.exec(String(v ?? '').trim());
+  const s = String(v ?? '').trim();
+  const md = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (md && +md[2] >= 1 && +md[2] <= 12 && +md[3] >= 1 && +md[3] <= 31) {
+    return { iso: `${md[1]}-${md[2].padStart(2, '0')}-${md[3].padStart(2, '0')}`, label: `${md[1]}年${+md[2]}月${+md[3]}日確認` };
+  }
+  const m = /^(\d{4})-(\d{1,2})$/.exec(s);
   if (!m || +m[2] < 1 || +m[2] > 12) return null;
   return { iso: `${m[1]}-${m[2].padStart(2, '0')}`, label: `${m[1]}年${+m[2]}月確認` };
 };
@@ -724,7 +729,7 @@ const DATA = (window.CREATORS || []).map((r, i) => {
   DATA.forEach(c => {
     const raw = window.CREATORS[c.idx] || {};
     if (!c.id) add('id がない', c);
-    if (raw.checkedAt != null && !c.checked) add('checkedAt の形式が不正（"YYYY-MM" で指定）', c);
+    if (raw.checkedAt != null && !c.checked) add('checkedAt の形式が不正（"YYYY-MM-DD" で指定）', c);
     else if (seen.has(c.id.toLowerCase())) add('id が重複', c);
     seen.add(c.id.toLowerCase());
     if (c.categories.some(k => !CAT_LABEL[k])) add('未定義のカテゴリ', c);
@@ -908,7 +913,7 @@ function onAvatarError(img) {
 }
 
 /* ================= 描画パーツ ================= */
-// 最終確認年月（checkedAt が無いエントリでは何も出さない）
+// 最終確認日（checkedAt が無いエントリでは何も出さない）
 const checkedHTML = (c, cls) => c.checked ? `<time class="${cls}" datetime="${c.checked.iso}">${c.checked.label}</time>` : '';
 function avatarHTML(c) {
   const key = avatarKey(c);
