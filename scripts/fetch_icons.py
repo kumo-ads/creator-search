@@ -28,14 +28,13 @@ import urllib.error
 from io import BytesIO
 
 UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+    "Twitterbot/1.0"
 )
 OG_IMAGE_RE = re.compile(r'property="og:image" content="([^"]+)"')
 ID_RE = re.compile(r'"id":\s*"([^"]+)"')
 
 
-def http_get(url, timeout=30):
+def http_get(url, timeout=8):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.status, resp.read()
@@ -135,8 +134,8 @@ def main():
     failures = []
     rate_limited = False
     # 小分けに投入し、429 が返ったら新規投入を止める（残りは次回に回す）
-    WAVE = 32
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    WAVE = 256
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
         for start in range(0, len(tasks), WAVE):
             if rate_limited:
                 break
