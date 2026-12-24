@@ -499,7 +499,7 @@ ul.list{margin:24px -16px 0}
 
 <footer class="foot">
   <span>各クリエイターや団体とは関係のない、非公式のリンク集です。Created by Kumo</span>
-  <span class="chk">「VTuberから探す」は、台帳632件（2026年12月時点）の実データです</span>
+  <span class="chk">「VTuberから探す」は、台帳766件（2026年12月時点）の実データです</span>
 </footer>
 
 <div id="pop" hidden></div>
@@ -516,7 +516,7 @@ ul.list{margin:24px -16px 0}
 <script type="module">
 /* ═════════ データ ═════════
    条件から検索：data.js（window.CREATORS）
-   VTuberから検索：entrance2-data.json（scripts/generate_entrance2.mjs で生成。有名層のみ） */
+   VTuberから検索：entrance2-data.json（scripts/generate_entrance2.mjs で生成。有名層＋中堅層 wave-1） */
 const CATS=[
   {k:'illust',label:'イラスト',layers:['art'],tags:['立ち絵','キャラクターデザイン','アイコン','SD・ミニキャラ','一枚絵','歌ってみた用イラスト','イラスト＋Live2D一括']},
   {k:'model',label:'Live2D・3D',layers:['rig'],tags:['Live2Dモデリング','3Dモデリング','パーツ分け']},
@@ -574,11 +574,11 @@ const E2=await fetch('entrance2-data.json').then(r=>r.ok?r.json():Promise.reject
 const E2ST={open:'open',limited:'limited',closed:'closed',consult:'ask',unknown:'unk'};
 const agOf=s=>({'個人':'個人勢'})[s]||String(s||'').replace(/（.*$/,'');
 /* 担当の範囲。役割の名前と同じ言葉や、役割の下に出す「ママ／パパ」は繰り返さない */
-const mmOf=s=>/ママ|mama|mom\b|お母さん|母上/i.test(s)?'ママ':/パパ|papa/i.test(s)?'パパ':'';
-const partOf=(s,role)=>{if(/役割未詳/.test(s))return '担当の詳細は未確認';s=s.replace(/（(?:ママ|パパ|mama|papa|mom)）$|／ママ$/i,'');return s===role?'':s};
+const mmOf=s=>/ママ|mama|mom\b|お母さん|母上|母様|^(まま|母)$/i.test(s)?'ママ':/パパ|papa|父様|^(ぱぱ|父)$|（父）/i.test(s)?'パパ':'';
+const partOf=(s,role)=>{if(/役割未詳/.test(s))return '担当の詳細は未確認';if(/^(ママ|まま|母|お?母様|パパ|ぱぱ|父|お?父様)$/.test(s))return '';s=s.replace(/（(?:ママ|パパ|mama|papa|mom)）$|／ママ$/i,'');return s===role?'':s};
 const VT=(E2?.vtubers||[]).map(v=>{const at=/^\w{1,15}$/.test(v.x_id||'')?v.x_id:'';   // Xの@IDの形でないものは使わない
-  /* 個人勢の@IDは、探すときにだけ使い、画面には出さない */
-  return {id:v.name,n:v.name,s:v.name.replace(/（.*$/,''),at,show:!!at&&!/^個人/.test(v.agency||''),ag:agOf(v.agency),
+  /* 個人勢の@IDは、探すときにだけ使い、画面には出さない。追加の層（tier）で所属がわからない人も、個人勢かもしれないので出さない */
+  return {id:v.name,n:v.name,s:v.name.replace(/（.*$/,''),at,show:!!at&&!/^個人/.test(v.agency||'')&&!(v.tier&&!v.agency),ag:agOf(v.agency),
     cr:v.credits.map(c=>{const role=ROLES[c.relation_type]?c.relation_type:'その他';return {role,mm:mmOf(c.role),n:c.creator_name,x:c.creator_x_id,st:E2ST[c.display_status]||'unk',self:!!at&&c.creator_x_id.toLowerCase()===at.toLowerCase(),part:partOf(c.role,role),src:c}})}});
 
 /* ═════════ 層の絵（オリジナル。推し色 KEY で刷り替わる） ═════════ */

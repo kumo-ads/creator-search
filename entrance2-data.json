@@ -1,26 +1,59 @@
 {
  "meta": {
   "generated": "2026-12-24",
-  "scope": "有名層のみ (事務所+個人勢)",
+  "scope": "有名層 (事務所+個人勢) + 中堅層 wave-1",
   "source_counts": {
    "datajs_entries": 13139,
-   "vtubers": 632,
-   "credit_rows_total": 1389,
-   "credits_included": 898,
-   "credits_excluded_unconfirmed": 473,
-   "credits_excluded_no_id": 0,
-   "credits_excluded_settled": 12,
-   "credits_excluded_selfid": 2,
-   "credits_deduped": 4,
-   "vtuber_rows_excluded_junk": 1,
-   "vtuber_rows_merged_duplicates": 1,
-   "creators_unique": 457,
+   "vtubers": 766,
+   "credits_included": 1104,
+   "creators_unique": 587,
    "status_counts": {
-    "open": 135,
-    "limited": 135,
-    "closed": 129,
-    "consult": 499,
+    "open": 205,
+    "limited": 173,
+    "closed": 154,
+    "consult": 572,
     "unknown": 0
+   }
+  },
+  "layers": {
+   "famous": {
+    "datajs_entries": 13139,
+    "vtubers": 632,
+    "credit_rows_total": 1389,
+    "credits_included": 898,
+    "credits_excluded_unconfirmed": 473,
+    "credits_excluded_no_id": 0,
+    "credits_excluded_settled": 12,
+    "credits_excluded_selfid": 2,
+    "credits_deduped": 4,
+    "vtuber_rows_excluded_junk": 1,
+    "vtuber_rows_merged_duplicates": 1,
+    "creators_unique": 457,
+    "status_counts": {
+     "open": 135,
+     "limited": 135,
+     "closed": 129,
+     "consult": 499,
+     "unknown": 0
+    }
+   },
+   "mid_wave1": {
+    "vtubers": 134,
+    "credit_rows_total": 212,
+    "credits_included": 206,
+    "credits_excluded_unconfirmed": 0,
+    "credits_excluded_not_listed": 0,
+    "credits_excluded_reference": 1,
+    "credits_excluded_settled": 1,
+    "credits_deduped": 4,
+    "creators_unique": 172,
+    "status_counts": {
+     "open": 70,
+     "limited": 38,
+     "closed": 25,
+     "consult": 73,
+     "unknown": 0
+    }
    }
   },
   "status_labels": {
@@ -31,7 +64,7 @@
    "unknown": "未確認"
   },
   "consult_note": "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
-  "excluded_settled_count": 12
+  "excluded_settled_count": 13
  },
  "vtubers": [
   {
@@ -15226,6 +15259,3596 @@
      "priceMin": null,
      "priceText": null,
      "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "宇推くりあ",
+   "x_id": "clearusui",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "宇推くりあ",
+     "creator_x_id": "clearusui",
+     "relation_type": "Live2D",
+     "role": "キャラクターデザイン（セルフ受肉）／Live2Dモデリング（セルフ受肉）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "文月みき",
+   "x_id": "fuzukimiki",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "千種みのり",
+     "creator_x_id": "minori_chigusa",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（イラストレーター）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "琴宮いおり",
+   "x_id": "Mixst_Iori",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "椎花びび",
+     "creator_x_id": "vivivivi0808",
+     "relation_type": "イラスト",
+     "role": "お母様",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "涼風しとら",
+   "x_id": "suzukazeshitora",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "皆村春樹",
+     "creator_x_id": "halllki",
+     "relation_type": "その他",
+     "role": "ぱぱ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "常世モコ",
+   "x_id": "moko_tokoyo",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "空乃はく",
+     "creator_x_id": "sorano_haku",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "茨むあん",
+   "x_id": "ibaramuan",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデリング",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "Beryl",
+     "creator_x_id": "blueberylpie",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（新デザイン／NewDesign）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "€850〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "水鞠まろな",
+   "x_id": "mizumari_marona",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "沢城あやほ",
+     "creator_x_id": "ayaoshiro",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "江戸レナ",
+   "x_id": "edo_lena",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "火村ユウヤ",
+     "creator_x_id": "Virtual_Himura",
+     "relation_type": "3D",
+     "role": "3Dモデル（天真爛漫モデル）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "斗和キセキ",
+   "x_id": "towakisekiv",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "泉彩",
+     "creator_x_id": "AC______",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "千夜イチヤ",
+   "x_id": "senya_1ya",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "朱里",
+     "creator_x_id": "ebiebieshrimp",
+     "relation_type": "その他",
+     "role": "2D",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "最低250,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "鍋公かお",
+     "creator_x_id": "omaehadareda",
+     "relation_type": "Live2D",
+     "role": "2D",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "𝒰ℛ𝒪",
+     "creator_x_id": "uro_no_uro",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "Mararao",
+     "creator_x_id": "mararao23",
+     "relation_type": "その他",
+     "role": "衣装",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "design"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "赫灼燐",
+   "x_id": "kakusyakurin",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "DiceGT",
+     "creator_x_id": "dice1239",
+     "relation_type": "イラスト",
+     "role": "お母様",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "のかのどか",
+     "creator_x_id": "noka_nodoka",
+     "relation_type": "Live2D",
+     "role": "モデリング",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "新火ると",
+   "x_id": "LutoAraka",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "甘城なつき",
+     "creator_x_id": "amsrntk3",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "旋風マヨイ",
+   "x_id": "TsumujiMayoi",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "イコモチ",
+     "creator_x_id": "rswxx",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "緋乃あかね",
+   "x_id": "hino4kane",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "しろ",
+     "creator_x_id": "Sing782Shi",
+     "relation_type": "3D",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "video",
+      "music"
+     ]
+    },
+    {
+     "creator_name": "okiq｜おきく",
+     "creator_x_id": "okiq_",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model",
+      "video"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "紫電ライム",
+   "x_id": "sidenlime",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "千種みのり",
+     "creator_x_id": "minori_chigusa",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（ママ）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    },
+    {
+     "creator_name": "千種みのり",
+     "creator_x_id": "minori_chigusa",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラストレーター",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "涼月すい",
+   "x_id": "suzutukisui",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "株式会社アウラ",
+     "creator_x_id": "aurainc_PR",
+     "relation_type": "3D",
+     "role": "3Dモデラー",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "柳かんな",
+   "x_id": "Yanagi_Kanna",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Yabi",
+     "creator_x_id": "YabiVT",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "$1,200〜",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "北田 藻",
+     "creator_x_id": "428clv",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "Refla / fevercell",
+     "creator_x_id": "__refla",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "花ノ木まる",
+   "x_id": "hananoki_maru",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "なちく",
+     "creator_x_id": "nachiku",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデリング（現行）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 15,000円〜",
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "憂姫はぐれ",
+     "creator_x_id": "yuukihagure",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラスト（現行・Uniraid!再デビュー時）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "柴崎楓音",
+   "x_id": "shibasakithebox",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "KAWORU卡歐露",
+     "creator_x_id": "kaworu1030",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／立繪",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "ふわふわにく屋",
+     "creator_x_id": "bbb577x",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "白河しらせ",
+   "x_id": "shirase_s_BW",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ももしき",
+     "creator_x_id": "momoshiki",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラスト",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "柴生かなた",
+     "creator_x_id": "shibafs",
+     "relation_type": "Live2D",
+     "role": "モデル",
+     "display_status": "closed",
+     "priceMin": 10000,
+     "priceText": "10,000円〜50,000円",
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "猫月みお",
+   "x_id": "Nekozuki_Mio",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ALulu",
+     "creator_x_id": "ALulu_D9s",
+     "relation_type": "Live2D",
+     "role": "2Dパパ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "しろ",
+     "creator_x_id": "Sing782Shi",
+     "relation_type": "3D",
+     "role": "3Dパパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "video",
+      "music"
+     ]
+    },
+    {
+     "creator_name": "すいみゃ",
+     "creator_x_id": "suimya",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "五月雨空也",
+   "x_id": "samidare_kuya",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "NOKATA",
+     "creator_x_id": "nokataaan",
+     "relation_type": "3D",
+     "role": "3Dモデルママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 29,000円〜",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "矢ノ",
+     "creator_x_id": "yya_noo_zzz",
+     "relation_type": "ロゴ",
+     "role": "ロゴママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "design"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "天使なの",
+   "x_id": "angelnano1004",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "飴玉コン",
+     "creator_x_id": "amedamacon",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "天羽音みらん",
+   "x_id": "AmahaneMiran",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ミルク",
+     "creator_x_id": "Milk_8hon",
+     "relation_type": "イラスト",
+     "role": "母様",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "猫屋敷ぷしお",
+     "creator_x_id": "neko_pushio",
+     "relation_type": "イラスト",
+     "role": "母様",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "巫神こん",
+   "x_id": "mikami_kon",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "すいみ",
+     "creator_x_id": "suisui_suimi",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "裕🐧",
+     "creator_x_id": "youcapriccio",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "雨宿れいん",
+   "x_id": "amayado_rain",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "桃空しいな",
+     "creator_x_id": "v_momosorasiina",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": 30000,
+     "priceText": "30,000円〜",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "もえ公",
+     "creator_x_id": "moeko_peach",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "紅月ナギ",
+   "x_id": "xx_nagikun_xx",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "猫月みらい",
+     "creator_x_id": "mirai_mk",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "生ハミ",
+     "creator_x_id": "_namahami_",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "暁月クララ",
+   "x_id": "akatsukiclara",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ぷらこ",
+     "creator_x_id": "puracotte117",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "黒桐アリア",
+   "x_id": "kurokiriaria",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "遠坂あさぎ",
+     "creator_x_id": "asagi_0398",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／ママ（現行モデル）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "夜羽咲クロネ",
+   "x_id": "Yousagi_Kurone",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "macomo",
+     "creator_x_id": "macomo_coco",
+     "relation_type": "その他",
+     "role": "お父様",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "design"
+     ]
+    },
+    {
+     "creator_name": "AIKO",
+     "creator_x_id": "aikolik",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラストレーター",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ゆっちょ",
+   "x_id": "YucchoV",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "夜八",
+     "creator_x_id": "orillust",
+     "relation_type": "イラスト",
+     "role": "制服ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "SAYA",
+     "creator_x_id": "SAYA_VT_",
+     "relation_type": "イラスト",
+     "role": "私服ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 8,000円〜",
+     "categories": [
+      "illust",
+      "video",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "加賀オレン",
+   "x_id": "kaga_oren",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ののん。",
+     "creator_x_id": "nonon_yuno",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "七月夏希",
+     "creator_x_id": "ukiwakudasai",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "朔栖まよ",
+   "x_id": "asaxmayo",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "てんち",
+     "creator_x_id": "motabuns_",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "limited",
+     "priceMin": 90000,
+     "priceText": "90,000円〜",
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "Ting",
+     "creator_x_id": "Tingiiio",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": 15000,
+     "priceText": "15,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "空猫くるみ",
+   "x_id": "soranekokurumi",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "わくー。",
+     "creator_x_id": "wakuu024",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": 100000,
+     "priceText": "100,000円〜140,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "RK",
+     "creator_x_id": "RKtorinegi",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "でる汰",
+   "x_id": "Deluta_IV",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "十 喪麻",
+     "creator_x_id": "souma_co0",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "光りりあ",
+   "x_id": "riria_hikari",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ぼす",
+     "creator_x_id": "Bg2_4",
+     "relation_type": "その他",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "村上ヒサシ",
+     "creator_x_id": "M_hisashi",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "シャーロット・スズ",
+   "x_id": "uissuzu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Vivi",
+     "creator_x_id": "memento_vivi",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "torino",
+     "creator_x_id": "TorinoAqua",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラストレーター",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "汐空なみり",
+   "x_id": "shiozora_namiri",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "塩かずのこ",
+     "creator_x_id": "Siokazunoko",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "音門るき",
+   "x_id": "Ruki_vita_666",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "にじはしそら",
+     "creator_x_id": "sola_no_crayon",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "にじはしそら",
+     "creator_x_id": "sola_no_crayon",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／イラスト",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "海汐もるふ",
+   "x_id": "mishiomolf",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "むりょ",
+     "creator_x_id": "muryou_tada",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "裏坂ひくめ",
+   "x_id": "hikume99",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "戌木ゆ子",
+     "creator_x_id": "Inuki_Yuko",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "嗅人（かぐと）",
+     "creator_x_id": "kagto99",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "狐白うる",
+   "x_id": "kohaku_uru",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "DOHA",
+     "creator_x_id": "dohaonya",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "んぬ",
+     "creator_x_id": "4nu15",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "月見",
+     "creator_x_id": "tsukimi08",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "星那ルリア",
+   "x_id": "RuliaHoshina",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ALulu",
+     "creator_x_id": "ALulu_D9s",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "むぬー",
+     "creator_x_id": "unyoge",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "水上蒼太",
+   "x_id": "mizukami_souta",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "薫子",
+     "creator_x_id": "kooork55",
+     "relation_type": "イラスト",
+     "role": "お母様",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "design"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "南登かなる",
+   "x_id": "nantokanaroom",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ぽんぷ長",
+     "creator_x_id": "paint002",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "まお",
+     "creator_x_id": "mao_DBmiyuki",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "むんもっしゅ",
+   "x_id": "MunMosh",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "星宮みづき",
+     "creator_x_id": "Hoshi7Mizuki",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー／Papa",
+     "display_status": "open",
+     "priceMin": 190000,
+     "priceText": "190,000円〜250,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "北田 藻",
+     "creator_x_id": "428clv",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／Mama",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "やしろあい",
+   "x_id": "yashiro_ai",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "mafuyu",
+     "creator_x_id": "mfy_le",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "黒燿リラ",
+   "x_id": "KOKUYOU_LIRA",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "遠坂あさぎ",
+     "creator_x_id": "asagi_0398",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "遠坂あさぎ",
+     "creator_x_id": "asagi_0398",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／母上",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "雪兎ちゃう",
+   "x_id": "YUKITOCHAU",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "星宮みづき",
+     "creator_x_id": "Hoshi7Mizuki",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー／パパ",
+     "display_status": "open",
+     "priceMin": 190000,
+     "priceText": "190,000円〜250,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "小原トメ太",
+     "creator_x_id": "tometa_QP",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "すず音",
+   "x_id": "suzune_rabbit",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Shunart",
+     "creator_x_id": "Shunart_illust",
+     "relation_type": "Live2D",
+     "role": "ぱぱ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "kame3",
+     "creator_x_id": "kamesansun",
+     "relation_type": "イラスト",
+     "role": "まま",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 15,000円〜",
+     "categories": [
+      "illust",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "白羽ねむ",
+   "x_id": "shiroha_nemu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "おもち もなか",
+     "creator_x_id": "monaka_0326_",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "メルシュ",
+   "x_id": "Malstrom_V",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ゆーふぉ",
+     "creator_x_id": "eufo_leia",
+     "relation_type": "3D",
+     "role": "3Dモデラー（3Dmodeling）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ふぇりしあ",
+   "x_id": "FeliciaFleur",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "むりょ",
+     "creator_x_id": "muryou_tada",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン／新モデルイラスト",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "茶々プラムム",
+   "x_id": "Chacha_Pulamumu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "茶々プラムム",
+     "creator_x_id": "Chacha_Pulamumu",
+     "relation_type": "Live2D",
+     "role": "キャラクターデザイン／Live2D（セルフ受肉）",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "冬雲凜",
+   "x_id": "samui_0521",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ふわふわにく屋",
+     "creator_x_id": "bbb577x",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "アヤ",
+     "creator_x_id": "lezon_re",
+     "relation_type": "その他",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "SpiderApple",
+     "creator_x_id": "spiderapple93",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "園原あいり",
+   "x_id": "AiriSonohara",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "アカバネ",
+     "creator_x_id": "akabane22",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "朔魔ラヴィ",
+   "x_id": "Sakuma_Lovey",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "げのげ",
+     "creator_x_id": "genoge_cg",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "ニリツ",
+     "creator_x_id": "Ann_NH",
+     "relation_type": "イラスト",
+     "role": "デザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "憩居ももあ",
+   "x_id": "ikoimomoa",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "佑りん",
+     "creator_x_id": "shibuki55",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 30,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "紗彩木ひそり",
+   "x_id": "Sasayaki_Hisori",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "くーこ",
+     "creator_x_id": "qookon",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": 170000,
+     "priceText": "170,000円〜250,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "桜神くおん",
+     "creator_x_id": "Ookami__Kuon",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "天雅深ルイ",
+   "x_id": "AmagamiRui",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "肉屋 むぎ",
+     "creator_x_id": "ushinobero",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 23,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "玉餅かずよ",
+   "x_id": "tamamochikazuyo",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "猫科純",
+     "creator_x_id": "n_syusi",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "ういり",
+     "creator_x_id": "Uiri_r",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "しの",
+   "x_id": "sinosino141",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "四ノ宮しの",
+     "creator_x_id": "sinosino141",
+     "relation_type": "Live2D",
+     "role": "Live2D（セルフ受肉）",
+     "display_status": "open",
+     "priceMin": 25000,
+     "priceText": "25,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ぺぺち",
+   "x_id": "PP_aldente1027",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "守月史貴",
+     "creator_x_id": "Kamizuki_S1",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "月城セシル",
+   "x_id": "Cecil_Moonlight",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "zearu",
+     "creator_x_id": "zearu_2d",
+     "relation_type": "Live2D",
+     "role": "2D",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "みゃーこ",
+     "creator_x_id": "mya_co_",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "星乃すぴか",
+   "x_id": "supika_hoshino",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ひさぎ",
+     "creator_x_id": "hisagi_02",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "白波瀬ソル",
+   "x_id": "sol_shirahase",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "雨壱絵穹",
+     "creator_x_id": "Esojiros",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "安藤ナツ",
+   "x_id": "natsu_and_",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "kelly",
+     "creator_x_id": "kelly_dog_cat",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "鴨神にゅう",
+   "x_id": "Kamogami_new",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "餃子ぺんぎん",
+     "creator_x_id": "pon_ponzoo",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MEDA",
+   "x_id": "medazcd",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "POKImari",
+     "creator_x_id": "POKImari02",
+     "relation_type": "イラスト",
+     "role": "イラスト／キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "星降あめる",
+   "x_id": "ameru_hoshifuru",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "くーこ",
+     "creator_x_id": "qookon",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": 170000,
+     "priceText": "170,000円〜250,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "sameta",
+     "creator_x_id": "samevampire",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "Skeb 30,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "んぬ",
+     "creator_x_id": "4nu15",
+     "relation_type": "イラスト",
+     "role": "ロリの姿ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "千堂じゅん",
+   "x_id": "sendo_jun",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "九六胡椒",
+     "creator_x_id": "96kosyou_28",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "うゆゆーん",
+     "creator_x_id": "uyuyuu_n",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "うんぽぴん",
+     "creator_x_id": "UNPOPIN",
+     "relation_type": "Live2D",
+     "role": "モデラー",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "春ボケ",
+     "creator_x_id": "haruboke_v",
+     "relation_type": "Live2D",
+     "role": "モデラー",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ねむみるつ",
+   "x_id": "NemumiRuth",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "浅葱ゆな",
+     "creator_x_id": "asagiyuna_",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "桜ノ宮レイ",
+   "x_id": "ray_deals",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "つくみ",
+     "creator_x_id": "kikyou293",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "sameta",
+     "creator_x_id": "samevampire",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "Skeb 30,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "しぐまの",
+   "x_id": "Xx__sigma__xX",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "しぐまの",
+     "creator_x_id": "Xx__sigma__xX",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（セルフ受肉）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "羽天ひより",
+   "x_id": "UtenHiyori",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "つかばたー",
+     "creator_x_id": "tukabutter3",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "により",
+     "creator_x_id": "nyorinyori",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ciちゃん",
+   "x_id": "Cichan_dayo",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "syuri22",
+     "creator_x_id": "syuri22",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ミコズミック ベイビー",
+   "x_id": "MiCosmiCbaby",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "館田ダン",
+     "creator_x_id": "done_kanda",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "小城夜みるく",
+   "x_id": "OGYAMILK",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "山谷太郎",
+     "creator_x_id": "yamatanitarou",
+     "relation_type": "3D",
+     "role": "3Dモデラー",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "しらが",
+     "creator_x_id": "siragagaga",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "星屑ぷらね",
+   "x_id": "PlaneiHoshikuzu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "真白K大",
+     "creator_x_id": "mashiroKta",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（お母さん／デザイン）",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "星宮みづき",
+     "creator_x_id": "Hoshi7Mizuki",
+     "relation_type": "Live2D",
+     "role": "パパ（モデリング）",
+     "display_status": "open",
+     "priceMin": 190000,
+     "priceText": "190,000円〜250,000円",
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "瀬戸乃とと",
+   "x_id": "setono_toto1010",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "生川（いくかわ）",
+     "creator_x_id": "morimokimori",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "さくまりる",
+   "x_id": "R15uu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "あもぷぃ",
+     "creator_x_id": "toge612",
+     "relation_type": "Live2D",
+     "role": "イラスト・Live2D",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "天硝路ろまん",
+   "x_id": "Tenshoji_Roman",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ゆずぅ",
+     "creator_x_id": "yuzutouhu_ika",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "夕月ティア",
+   "x_id": "Yuudutsu_Tear",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "スーパーピッグ",
+     "creator_x_id": "SuperPig2046",
+     "relation_type": "イラスト",
+     "role": "お母様",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "輝常うどん",
+   "x_id": "kituneudon0222",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "希田もち",
+     "creator_x_id": "kidamochi",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "rulu",
+     "creator_x_id": "rulu_py",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 47,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "くまのりんご",
+   "x_id": "kumakumaringogo",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "さふぁいあ",
+     "creator_x_id": "sapphire_bot001",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "春宵かさね",
+   "x_id": "haruyoi_kasane",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "西園寺まりりん",
+     "creator_x_id": "saionji_marilyn",
+     "relation_type": "その他",
+     "role": "Vの体製作者",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ルナティア・アヴィンスター",
+   "x_id": "lunatear_108",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "さぶかも",
+     "creator_x_id": "3i7tako",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": 100000,
+     "priceText": "100,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "響架",
+   "x_id": "Kyoka_Fes",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "塩かずのこ",
+     "creator_x_id": "Siokazunoko",
+     "relation_type": "イラスト",
+     "role": "イラストレーター",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "ぴよ汰。",
+     "creator_x_id": "nori_tama00",
+     "relation_type": "その他",
+     "role": "モデラー",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "花束ゆいは",
+   "x_id": "hanataba_yuiha",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "T山",
+     "creator_x_id": "tym_taro",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 20,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "SZNO",
+   "x_id": "szno_xx",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "りたお",
+     "creator_x_id": "ritao_kamo",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "蒼星すい",
+   "x_id": "aoisui_",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "架界ヒカル",
+     "creator_x_id": "kasakai_hikaru",
+     "relation_type": "イラスト",
+     "role": "デザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "鬼多見アユム",
+   "x_id": "kitamiayumu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ニナハチ",
+     "creator_x_id": "nijuunanayo",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "亜音ノン",
+   "x_id": "NotNonAnon",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "裕🐧",
+     "creator_x_id": "youcapriccio",
+     "relation_type": "イラスト",
+     "role": "イラストレーター",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "水月りうむ",
+   "x_id": "mizukiriumu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "JUNONN",
+     "creator_x_id": "non_shopppp",
+     "relation_type": "3D",
+     "role": "3D",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "秋乃雨音",
+     "creator_x_id": "Akino_Amane",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "Lujang",
+     "creator_x_id": "lujang_0_0",
+     "relation_type": "イラスト",
+     "role": "イラストレーター",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ねむぴぴ",
+   "x_id": "nemu_pipi_",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "こうしょうじ",
+     "creator_x_id": "kousyouji_s",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "limited",
+     "priceMin": 10000,
+     "priceText": "10,000円〜150,000円",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "たてじまうり",
+     "creator_x_id": "uri_chip",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "イツミ",
+   "x_id": "Itsumi_V",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "乾物ひもの",
+     "creator_x_id": "himono_vtuber",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー（パパ）",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "歌衣メイカ",
+     "creator_x_id": "meikahaotoko",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン（ママ）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "柚羽まくら",
+   "x_id": "yuzuhamakura",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "はるひ-Live2D",
+     "creator_x_id": "Haruhi_L2D",
+     "relation_type": "Live2D",
+     "role": "モデリング",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "絹谷ゆたか",
+     "creator_x_id": "kinutani_yutaka",
+     "relation_type": "イラスト",
+     "role": "絵",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "朱雀ナナミ",
+   "x_id": "4gvsuzaku",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "くろたま",
+     "creator_x_id": "krtmgpl",
+     "relation_type": "イラスト",
+     "role": "母",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 20,000円〜",
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "明透",
+   "x_id": "ASU_virtual",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "米山 舞 Yoneyama Mai",
+     "creator_x_id": "yoneyamai",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "栢森エマ",
+   "x_id": "Emma_Chouette",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "乾物ひもの",
+     "creator_x_id": "himono_vtuber",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー（パパ）",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "深井涼介",
+     "creator_x_id": "fpworks",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "羽澄さひろ",
+   "x_id": "HasumiSahiro",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "夏炉",
+     "creator_x_id": "karohroka",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "山田テュテュル",
+   "x_id": "Yamada_Tutur",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "atahuta",
+     "creator_x_id": "atahuta_",
+     "relation_type": "イラスト",
+     "role": "お母様",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "冬ノカム",
+     "creator_x_id": "kam_Vc",
+     "relation_type": "Live2D",
+     "role": "お父様",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 6,000円〜",
+     "categories": [
+      "model",
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "うみきょく",
+   "x_id": "KyokuUmi",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Bri",
+     "creator_x_id": "BriAtCookiebox",
+     "relation_type": "Live2D",
+     "role": "Live2Dモデラー（rigger）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "水瀬凪",
+   "x_id": "minase_nagi7",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "美和野らぐ",
+     "creator_x_id": "rag_ragko",
+     "relation_type": "イラスト",
+     "role": "母",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "ぽんぷ長",
+     "creator_x_id": "paint002",
+     "relation_type": "3D",
+     "role": "父",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "戸定梨香",
+   "x_id": "Tojou_Linca",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "あづま京",
+     "creator_x_id": "adumakei",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "アイリス・ルセン",
+   "x_id": "Iris_lucen_v",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "okiq｜おきく",
+     "creator_x_id": "okiq_",
+     "relation_type": "イラスト",
+     "role": "母",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model",
+      "video"
+     ]
+    },
+    {
+     "creator_name": "しろ",
+     "creator_x_id": "Sing782Shi",
+     "relation_type": "3D",
+     "role": "父",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "video",
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "心城ゆあら",
+   "x_id": "YuaraCocoshiro",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "てるてる法師",
+     "creator_x_id": "teltelhousi",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 21,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "華糖シェリー",
+   "x_id": "KatoCherie",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "たき",
+     "creator_x_id": "illustkaku_taki",
+     "relation_type": "イラスト",
+     "role": "母",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "maŸUko",
+   "x_id": "mayuko2525",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "SS1",
+     "creator_x_id": "SS1_mztmr",
+     "relation_type": "その他",
+     "role": "V製作",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    },
+    {
+     "creator_name": "リウイチ",
+     "creator_x_id": "riuichi35",
+     "relation_type": "その他",
+     "role": "V製作",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 18,000円〜",
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "小芋もやし",
+     "creator_x_id": "moyashi81",
+     "relation_type": "その他",
+     "role": "V製作",
+     "display_status": "limited",
+     "priceMin": 50000,
+     "priceText": "50,000円〜",
+     "categories": [
+      "model",
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "猫星ミント",
+   "x_id": "nekoboshi_minto",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "桃空しいな",
+     "creator_x_id": "v_momosorasiina",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": 30000,
+     "priceText": "30,000円〜",
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "さとうぽて",
+     "creator_x_id": "mrcosmoov",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "作楽つきひ",
+   "x_id": "twochan_1008",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "いぬもと",
+     "creator_x_id": "inumoto",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "幽ヶ浦もち",
+   "x_id": "MochiKasugaura",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "なつめさんち",
+     "creator_x_id": "natsume_sanchi",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ルルベル",
+   "x_id": "lulebel_",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "むりょ",
+     "creator_x_id": "muryou_tada",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "シャルティ",
+     "creator_x_id": "93cialtie",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "百瀬ヒバナ",
+   "x_id": "hibana_moyuru",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": []
+  },
+  {
+   "name": "さきねる",
+   "x_id": "bonbon_bakudan",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "あもぷぃ",
+     "creator_x_id": "toge612",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "吉花こころ",
+   "x_id": "yoshibanakokoro",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ぽんぷ長",
+     "creator_x_id": "paint002",
+     "relation_type": "3D",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "オノルミ",
+   "x_id": "onolumi",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "りあ",
+     "creator_x_id": "by_riaart",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "清水紗智子",
+   "x_id": "shimizusachiko_",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ナ²",
+     "creator_x_id": "naghtna",
+     "relation_type": "Live2D",
+     "role": "モデラー（父）",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "NT$20,000〜",
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "愛世らびぃ",
+   "x_id": "Lovey_Aise",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "こなもつ",
+     "creator_x_id": "motsu_kona",
+     "relation_type": "Live2D",
+     "role": "パパ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "うさぎ店長",
+     "creator_x_id": "kyomkyom118",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "多々星カイリ",
+   "x_id": "Kairi_Tadase",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "風の子",
+     "creator_x_id": "GK0322",
+     "relation_type": "イラスト",
+     "role": "デザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "七宮なこ",
+   "x_id": "nanamiyanako",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": []
+  },
+  {
+   "name": "二葉こむぎ",
+   "x_id": "Komugi_ftb",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "きんく",
+     "creator_x_id": "Kink_tail",
+     "relation_type": "イラスト",
+     "role": "まま",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "綵てまり",
+   "x_id": "temari_ayaginu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "sameta",
+     "creator_x_id": "samevampire",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "Skeb 30,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "バツ子",
+   "x_id": "GoHo_Xko_chan",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "いぶき穂音",
+     "creator_x_id": "ibuki_hono",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "東西",
+     "creator_x_id": "tzpoppin_phl95",
+     "relation_type": "イラスト",
+     "role": "デザイン",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "熊野だう",
+     "creator_x_id": "kumanodau",
+     "relation_type": "その他",
+     "role": "メイクアップ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "日色くま",
+   "x_id": "Hiiro_Kuma",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "竜宮メロウ",
+     "creator_x_id": "Ryugu_Mellow",
+     "relation_type": "その他",
+     "role": "パパ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    },
+    {
+     "creator_name": "うさ叉",
+     "creator_x_id": "matakitiX",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "銀鈴",
+   "x_id": "SilverBellVtub1",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "LINO",
+     "creator_x_id": "Lino_3o",
+     "relation_type": "イラスト",
+     "role": "原画",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "月魅暁りりか",
+   "x_id": "Tsukimia_Ririka",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "macomo",
+     "creator_x_id": "macomo_coco",
+     "relation_type": "その他",
+     "role": "パパ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "design"
+     ]
+    },
+    {
+     "creator_name": "千種みのり",
+     "creator_x_id": "minori_chigusa",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "彗月るい",
+   "x_id": "ruihazuki_sv",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "ちょん＊",
+     "creator_x_id": "xx_Chon_xx",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "朝ノ夜",
+     "creator_x_id": "Asano_yoru",
+     "relation_type": "Live2D",
+     "role": "モデリング",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "鬼ヶ島ぴぃち",
+   "x_id": "piiiti_v",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "パパ（Live2D、初代から現行まで）",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "あまね",
+   "x_id": "amane_navi",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "天川支月",
+     "creator_x_id": "shizukiamakawa_",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "春水レイ",
+   "x_id": "ShunsuiRei_SBI",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "若魔藤あんず",
+   "x_id": "nyamafujianzu",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "Date（ダテ）",
+     "creator_x_id": "date_list",
+     "relation_type": "Live2D",
+     "role": "パパ（Live2D）",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "はいぴんぐモナカ",
+   "x_id": "high_pingg",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "火村ユウヤ",
+     "creator_x_id": "Virtual_Himura",
+     "relation_type": "3D",
+     "role": "3Dモデリング",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "神谷ねこ",
+   "x_id": "necokami3",
+   "agency": "",
+   "tier": "mid_wave1",
+   "credits": [
+    {
+     "creator_name": "谷屋楽",
+     "creator_x_id": "taniya001",
+     "relation_type": "その他",
+     "role": "同じ衣装のデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model",
       "illust"
      ]
     }
