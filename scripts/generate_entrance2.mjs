@@ -43,6 +43,7 @@ const datajsPath = opt("datajs", `${HOME}/workspace/creator-search-repo/data.js`
 const outPath = opt("out", new URL("../entrance2-data.json", import.meta.url).pathname);
 
 const CONFIRMED_STATUSES = new Set([
+  "X確認済み",
   "Sonnet確認済み",
   "決着済み（Web出典で本人確定）",
   "決着済み（判定採用）",
@@ -83,6 +84,19 @@ function displayStatus(creatorEntry) {
   return STATUS_MAP[s] ?? "consult";
 }
 
+// role は表示用に整える: 出典・注記系の内部注釈 (※以降、出典/注記/補強/bio記載 を含む括弧) を落とす
+const cleanRoleOf = (c) => String(c.role_raw ?? c.role ?? "")
+  .replace(/※.*$/, "")
+  .replace(/（[^）]*(出典|注記|補強|bio記載)[^）]*）/g, "")
+  .trim();
+// 種類の名前を揃える: 「キャラクターデザイン」は「イラスト」に寄せる
+const relationOf = (c) => {
+  const r = c.relation_type || (/キャラクターデザイン/.test(c.role_raw ?? c.role ?? "") ? "イラスト" : "");
+  return r === "キャラクターデザイン" ? "イラスト" : r;
+};
+const idOf = (c) => (c.creator_x_id ? String(c.creator_x_id).replace(/^@/, "") : null);
+const isRoleUnknown = (c) => /役割未詳/.test(c.role_raw ?? c.role ?? "");
+
 // --- 有名層台帳2本を読み、確認済みクレジットだけを抽出する
 function loadLedger(path) {
   return JSON.parse(fs.readFileSync(path, "utf8"));
@@ -109,26 +123,29 @@ for (const path of basePath ? [] : [famousPath, indiePath]) {
     stats.vtubers += 1;
     const credits = [];
     const seenCreditKeys = new Set();
+    // この VTuber について、役割が確定しているクリエイターの @ID
+    const roleKnownIds = new Set((v.credits ?? [])
+      .filter((c) => CONFIRMED_STATUSES.has(c.status) && !isRoleUnknown(c) && !String(c.role_raw ?? c.role ?? "").startsWith("本人@ID"))
+      .map((c) => idOf(c)?.toLowerCase()).filter(Boolean));
     for (const c of v.credits ?? []) {
       stats.credit_rows_total += 1;
       if (!CONFIRMED_STATUSES.has(c.status)) { stats.credits_excluded_unconfirmed += 1; continue; }
       // role が「本人@ID」で始まる行は本人のID対応づけ記録であってクレジットではないので表示に入れない
       if (String(c.role_raw ?? c.role ?? "").startsWith("本人@ID")) { stats.credits_excluded_selfid += 1; continue; }
-      const xid = c.creator_x_id ? String(c.creator_x_id).replace(/^@/, "") : null;
+      const xid = idOf(c);
       if (!xid) { stats.credits_excluded_no_id += 1; continue; }
       if (SETTLED_ABSENT.has(xid.toLowerCase())) {
         stats.credits_excluded_settled += 1;
         continue;
       }
+      // 「役割未詳」の行は、同じ VTuber・同じクリエイターの役割が確定した行があれば、置き換え済みとして落とす
+      if (isRoleUnknown(c) && roleKnownIds.has(xid.toLowerCase())) { stats.credits_excluded_settled += 1; continue; }
       const entry = byId.get(xid.toLowerCase());
       const ds = displayStatus(entry);
-      // role は表示用に整える: 出典・注記系の内部注釈 (※以降、出典/注記/補強を含む括弧) を落とす
-      const cleanRole = String(c.role_raw ?? c.role ?? "")
-        .replace(/※.*$/, "")
-        .replace(/（[^）]*(出典|注記|補強)[^）]*）/g, "")
-        .trim();
+      const cleanRole = cleanRoleOf(c);
+      const relation = relationOf(c);
       // 同一VTuber内の完全重複クレジットは1件に畳む (数える前に判定する)
-      const creditKey = [xid.toLowerCase(), c.relation_type ?? "", cleanRole].join("|");
+      const creditKey = [xid.toLowerCase(), relation, cleanRole].join("|");
       if (seenCreditKeys.has(creditKey)) { stats.credits_deduped += 1; continue; }
       seenCreditKeys.add(creditKey);
       stats.status_counts[ds] += 1;
@@ -141,7 +158,7 @@ for (const path of basePath ? [] : [famousPath, indiePath]) {
       credits.push({
         creator_name: entry ? entry.name : cleanName,
         creator_x_id: xid,
-        relation_type: c.relation_type || (/キャラクターデザイン/.test(c.role_raw ?? c.role ?? "") ? "イラスト" : ""),
+        relation_type: relation,
         role: cleanRole,
         display_status: ds,
         ...(entry ? {
@@ -207,7 +224,8 @@ if (basePath) {
 const tagsOf = (e) => (e.tags ?? []).join(" ");
 // 役割の種類。文字で分かるものは文字で決める。「パパ」「モデラー」「2D」のように Live2D か 3D か
 // 書かれていない役割は、その人が data.js で片方だけを掲げているときだけ決め、それ以外は「その他」にする
-function relationOf(role, entry) {
+function midRelationOf(c, role, entry) {
+  if (c.relation_type) return relationOf(c); // 入力に種類があれば、有名層と同じ正規化だけをする
   if (/ロゴ/.test(role)) return "ロゴ";
   if (/Live2D|rigger/i.test(role)) return "Live2D";
   if (/3D/i.test(role)) return "3D";
@@ -218,9 +236,9 @@ function relationOf(role, entry) {
   if (/キャラクターデザイン|ママ|まま|母|イラスト|原画|^絵$|^デザイン$/.test(role)) return "イラスト";
   return "その他";
 }
-// 調べたときの書き込み (表記・補足・再掲など) を役割から落とす
-const cleanMidRole = (s) => String(s ?? "")
-  .replace(/（[^）]*(出典|注記|補強|補足|再掲|表記|候補|父母欄|\d+歳)[^）]*）/g, "")
+// 有名層と同じ注記除去に加えて、調べたときの書き込み (表記・補足・再掲など) も役割から落とす
+const cleanMidRole = (c) => cleanRoleOf(c)
+  .replace(/（[^）]*(補足|再掲|表記|候補|父母欄|\d+歳)[^）]*）/g, "")
   .trim();
 const layers = { famous: famousStats };
 const knownIds = new Set(outVtubers.map((v) => v.x_id?.toLowerCase()).filter(Boolean));
@@ -228,7 +246,8 @@ for (const { tier, path } of midInputs) {
   const input = JSON.parse(fs.readFileSync(path, "utf8"));
   const st = {
     vtubers: 0, credit_rows_total: input.credits.length, credits_included: 0,
-    credits_excluded_not_listed: 0, credits_excluded_reference: 0, credits_deduped: 0,
+    credits_excluded_unconfirmed: 0, credits_excluded_not_listed: 0, credits_excluded_reference: 0,
+    credits_excluded_settled: 0, credits_deduped: 0,
     creators_unique: 0, status_counts: { open: 0, limited: 0, closed: 0, consult: 0, unknown: 0 },
   };
   const creatorsHere = new Set();
@@ -239,7 +258,11 @@ for (const { tier, path } of midInputs) {
     if (knownIds.has(key)) throw new Error("すでに掲載済みの VTuber: " + v.id);
     knownIds.add(key);
     const row = { name: v.name, x_id: v.id, agency: v.agency ?? "", tier, credits: [] };
-    own.set(key, { row, seen: new Set() });
+    // この VTuber について、役割が確定しているクリエイターの @ID (有名層と同じ置き換えの規則に使う)
+    const roleKnownIds = new Set(input.credits
+      .filter((c) => String(c.vtuberId).toLowerCase() === key && !isRoleUnknown(c) && !/^参考のみ/.test(c.role))
+      .map((c) => String(c.creatorId).toLowerCase()));
+    own.set(key, { row, seen: new Set(), roleKnownIds });
     outVtubers.push(row);
     st.vtubers += 1;
   }
@@ -248,11 +271,14 @@ for (const { tier, path } of midInputs) {
     if (!target) throw new Error("VTuber が見つからないクレジット: " + c.vtuberId);
     const key = String(c.creatorId).toLowerCase();
     const entry = byId.get(key);
+    // 入力はゲート通過済み (X確認済み) の行だけのはずだが、status が付いていれば有名層と同じ語彙で確かめる
+    if (c.status && !CONFIRMED_STATUSES.has(c.status)) { st.credits_excluded_unconfirmed += 1; continue; }
     if (!entry) { st.credits_excluded_not_listed += 1; continue; }
+    if (isRoleUnknown(c) && target.roleKnownIds.has(key)) { st.credits_excluded_settled += 1; continue; }
     // 「参考のみ」の行は確認済みのクレジットではないので表示に入れない
     if (/^参考のみ/.test(c.role)) { st.credits_excluded_reference += 1; continue; }
-    const role = cleanMidRole(c.role);
-    const relation = relationOf(role, entry);
+    const role = cleanMidRole(c);
+    const relation = midRelationOf(c, role, entry);
     // 同じ VTuber・同じ人・同じ役割の行は1件に畳む (有名層と同じ)
     const creditKey = [key, relation, role].join("|");
     if (target.seen.has(creditKey)) { st.credits_deduped += 1; continue; }

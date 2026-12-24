@@ -4,26 +4,26 @@
   "scope": "有名層 (事務所+個人勢) + 中堅層 wave-1",
   "source_counts": {
    "datajs_entries": 13139,
-   "vtubers": 765,
-   "credits_included": 1099,
+   "vtubers": 766,
+   "credits_included": 1105,
    "creators_unique": 588,
    "status_counts": {
     "open": 206,
-    "limited": 168,
+    "limited": 173,
     "closed": 154,
-    "consult": 571,
+    "consult": 572,
     "unknown": 0
    }
   },
   "layers": {
    "famous": {
     "datajs_entries": 13139,
-    "vtubers": 631,
-    "credit_rows_total": 1386,
-    "credits_included": 892,
-    "credits_excluded_unconfirmed": 477,
+    "vtubers": 632,
+    "credit_rows_total": 1389,
+    "credits_included": 898,
+    "credits_excluded_unconfirmed": 473,
     "credits_excluded_no_id": 0,
-    "credits_excluded_settled": 11,
+    "credits_excluded_settled": 12,
     "credits_excluded_selfid": 2,
     "credits_deduped": 4,
     "vtuber_rows_excluded_junk": 1,
@@ -31,9 +31,9 @@
     "creators_unique": 457,
     "status_counts": {
      "open": 135,
-     "limited": 132,
+     "limited": 135,
      "closed": 129,
-     "consult": 496,
+     "consult": 499,
      "unknown": 0
     }
    },
@@ -41,15 +41,17 @@
     "vtubers": 134,
     "credit_rows_total": 212,
     "credits_included": 207,
+    "credits_excluded_unconfirmed": 0,
     "credits_excluded_not_listed": 0,
     "credits_excluded_reference": 1,
+    "credits_excluded_settled": 0,
     "credits_deduped": 4,
     "creators_unique": 173,
     "status_counts": {
      "open": 71,
-     "limited": 36,
+     "limited": 38,
      "closed": 25,
-     "consult": 75,
+     "consult": 73,
      "unknown": 0
     }
    }
@@ -62,7 +64,7 @@
    "unknown": "未確認"
   },
   "consult_note": "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
-  "excluded_settled_count": 11
+  "excluded_settled_count": 12
  },
  "vtubers": [
   {
@@ -480,7 +482,7 @@
      "creator_x_id": "sainexxx",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（デザイナー／ママ）",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11105,8 +11107,8 @@
     {
      "creator_name": "けっふぃー",
      "creator_x_id": "keffiy",
-     "relation_type": "その他",
-     "role": "本体クレジット（役割未詳・要約版）",
+     "relation_type": "Live2D",
+     "role": "Live2D rig",
      "display_status": "consult",
      "priceMin": null,
      "priceText": null,
@@ -11467,6 +11469,18 @@
      "categories": [
       "illust"
      ]
+    },
+    {
+     "creator_name": "けっふぃー",
+     "creator_x_id": "keffiy",
+     "relation_type": "Live2D",
+     "role": "Live2D rig",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
     }
    ]
   },
@@ -11586,6 +11600,18 @@
      "categories": [
       "model"
      ]
+    },
+    {
+     "creator_name": "けっふぃー",
+     "creator_x_id": "keffiy",
+     "relation_type": "Live2D",
+     "role": "Live2D rig",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
     }
    ]
   },
@@ -11630,6 +11656,18 @@
      "creator_x_id": "keffiy",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（パパ）",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "けっふぃー",
+     "creator_x_id": "keffiy",
+     "relation_type": "Live2D",
+     "role": "Live2D rig",
      "display_status": "consult",
      "priceMin": null,
      "priceText": null,
@@ -12409,7 +12447,7 @@
      "creator_x_id": "sainexxx",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -15184,6 +15222,49 @@
    "credits": []
   },
   {
+   "name": "rpr",
+   "x_id": "rpr",
+   "agency": "個人勢（有名層）／KINOTROPE gaming所属ストリーマー",
+   "credits": [
+    {
+     "creator_name": "LAM",
+     "creator_x_id": "ramdayo1122",
+     "relation_type": "イラスト",
+     "role": "VTuberモデルのデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    },
+    {
+     "creator_name": "けっふぃー",
+     "creator_x_id": "keffiy",
+     "relation_type": "Live2D",
+     "role": "Live2D",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ]
+    },
+    {
+     "creator_name": "ユウマ",
+     "creator_x_id": "UMA_0126",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ]
+    }
+   ]
+  },
+  {
    "name": "宇推くりあ",
    "x_id": "clearusui",
    "agency": "",
@@ -16382,7 +16463,7 @@
      "creator_x_id": "4nu15",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -17138,7 +17219,7 @@
      "creator_x_id": "4nu15",
      "relation_type": "イラスト",
      "role": "ロリの姿ママ",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
