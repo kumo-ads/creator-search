@@ -6,18 +6,20 @@
    "datajs_entries": 13139,
    "vtubers": 631,
    "credit_rows_total": 1386,
-   "credits_included": 898,
+   "credits_included": 892,
    "credits_excluded_unconfirmed": 477,
    "credits_excluded_no_id": 0,
    "credits_excluded_settled": 11,
+   "credits_excluded_selfid": 2,
+   "credits_deduped": 4,
    "vtuber_rows_excluded_junk": 1,
    "vtuber_rows_merged_duplicates": 1,
-   "creators_unique": 459,
+   "creators_unique": 457,
    "status_counts": {
-    "open": 136,
-    "limited": 133,
+    "open": 135,
+    "limited": 132,
     "closed": 129,
-    "consult": 500,
+    "consult": 496,
     "unknown": 0
    }
   },
@@ -514,7 +516,7 @@
    ]
   },
   {
-   "name": "高宮リオン",
+   "name": "鷹宮リオン",
    "x_id": "TakamiyaRion",
    "agency": "にじさんじ",
    "credits": []
@@ -4226,7 +4228,7 @@
   },
   {
    "name": "或世イヌ",
-   "x_id": "或世イヌ",
+   "x_id": null,
    "agency": "Neo-Porte",
    "credits": [
     {
@@ -13654,7 +13656,7 @@
   },
   {
    "name": "おめがシスターズ",
-   "x_id": "omesis_ray／@omesis_rio",
+   "x_id": null,
    "agency": "個人",
    "credits": [
     {
@@ -13713,18 +13715,6 @@
    "x_id": "hebi0211",
    "agency": "個人",
    "credits": [
-    {
-     "creator_name": "Anmi",
-     "creator_x_id": "Anmi_",
-     "relation_type": "イラスト",
-     "role": "キャラクターデザイン／イラストレーター",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ]
-    },
     {
      "creator_name": "Anmi",
      "creator_x_id": "Anmi_",
@@ -14001,31 +13991,6 @@
      ]
     },
     {
-     "creator_name": "伽藍幸",
-     "creator_x_id": "Garancoxxx",
-     "relation_type": "イラスト",
-     "role": "イラストレーション／モデルアート",
-     "display_status": "open",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ]
-    },
-    {
-     "creator_name": "Cetra",
-     "creator_x_id": "etctr_",
-     "relation_type": "Live2D",
-     "role": "Live2D",
-     "display_status": "limited",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "model",
-      "illust"
-     ]
-    },
-    {
      "creator_name": "Cetra",
      "creator_x_id": "etctr_",
      "relation_type": "Live2D",
@@ -14102,18 +14067,6 @@
      ]
     },
     {
-     "creator_name": "Nanoless",
-     "creator_x_id": "Nanoless_",
-     "relation_type": "イラスト",
-     "role": "キャラクターデザイン",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ]
-    },
-    {
      "creator_name": "Bri",
      "creator_x_id": "BriAtCookiebox",
      "relation_type": "Live2D",
@@ -14144,38 +14097,13 @@
    "name": "Matara Kan",
    "x_id": "MataraKan",
    "agency": "個人",
-   "credits": [
-    {
-     "creator_name": "Matara Kan",
-     "creator_x_id": "MataraKan",
-     "relation_type": "その他",
-     "role": "本人@ID",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "other"
-     ]
-    }
-   ]
+   "credits": []
   },
   {
    "name": "Kuro Kurenai",
    "x_id": "K9_KURO",
    "agency": "個人",
    "credits": [
-    {
-     "creator_name": "Kuro Kurenai",
-     "creator_x_id": "K9_KURO",
-     "relation_type": "その他",
-     "role": "本人@ID",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "other"
-     ]
-    },
     {
      "creator_name": "hen-tie",
      "creator_x_id": "henxtie",

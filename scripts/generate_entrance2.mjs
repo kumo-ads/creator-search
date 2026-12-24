@@ -39,6 +39,10 @@ const CONFIRMED_STATUSES = new Set([
   "決着済み（役割分担で確定）",
 ]);
 
+// VTuber名の訂正 (一次情報で確認済みのものだけを入れること)
+// - TakamiyaRion: 台帳の主表記「高宮リオン」は誤記。正しくは「鷹宮リオン」(にじさんじ公式サイト表記)
+const VTUBER_NAME_CORRECTIONS = { takamiyarion: "鷹宮リオン" };
+
 // --- 条件検索側台帳 (data.js) を読み、@ID -> 表示用フィールド の索引を作る
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -81,6 +85,8 @@ const stats = {
   credits_excluded_unconfirmed: 0,
   credits_excluded_no_id: 0,
   credits_excluded_settled: 0,
+  credits_excluded_selfid: 0,
+  credits_deduped: 0,
   vtuber_rows_excluded_junk: 0,
   vtuber_rows_merged_duplicates: 0,
   creators_unique: new Set(),
@@ -92,9 +98,12 @@ for (const path of [famousPath, indiePath]) {
   for (const v of ledger.vtubers) {
     stats.vtubers += 1;
     const credits = [];
+    const seenCreditKeys = new Set();
     for (const c of v.credits ?? []) {
       stats.credit_rows_total += 1;
       if (!CONFIRMED_STATUSES.has(c.status)) { stats.credits_excluded_unconfirmed += 1; continue; }
+      // role が「本人@ID」で始まる行は本人のID対応づけ記録であってクレジットではないので表示に入れない
+      if (String(c.role_raw ?? c.role ?? "").startsWith("本人@ID")) { stats.credits_excluded_selfid += 1; continue; }
       const xid = c.creator_x_id ? String(c.creator_x_id).replace(/^@/, "") : null;
       if (!xid) { stats.credits_excluded_no_id += 1; continue; }
       if (SETTLED_ABSENT.has(xid.toLowerCase())) {
@@ -103,6 +112,15 @@ for (const path of [famousPath, indiePath]) {
       }
       const entry = byId.get(xid.toLowerCase());
       const ds = displayStatus(entry);
+      // role は表示用に整える: 出典・注記系の内部注釈 (※以降、出典/注記/補強を含む括弧) を落とす
+      const cleanRole = String(c.role_raw ?? c.role ?? "")
+        .replace(/※.*$/, "")
+        .replace(/（[^）]*(出典|注記|補強)[^）]*）/g, "")
+        .trim();
+      // 同一VTuber内の完全重複クレジットは1件に畳む (数える前に判定する)
+      const creditKey = [xid.toLowerCase(), c.relation_type ?? "", cleanRole].join("|");
+      if (seenCreditKeys.has(creditKey)) { stats.credits_deduped += 1; continue; }
+      seenCreditKeys.add(creditKey);
       stats.status_counts[ds] += 1;
       stats.creators_unique.add(xid.toLowerCase());
       stats.credits_included += 1;
@@ -110,11 +128,6 @@ for (const path of [famousPath, indiePath]) {
       // 内部注記を含む priceText は表示に使わない。
       const cleanName = String(c.creator_name ?? "").replace(/（[^）]*未確認[^）]*）/g, "").trim();
       const priceText = entry && entry.priceText && !/要検証|未確認/.test(entry.priceText) ? entry.priceText : null;
-      // role は表示用に整える: 出典・注記系の内部注釈 (※以降、出典/注記/補強を含む括弧) を落とす
-      const cleanRole = String(c.role_raw ?? c.role ?? "")
-        .replace(/※.*$/, "")
-        .replace(/（[^）]*(出典|注記|補強)[^）]*）/g, "")
-        .trim();
       credits.push({
         creator_name: entry ? entry.name : cleanName,
         creator_x_id: xid,
@@ -129,11 +142,14 @@ for (const path of [famousPath, indiePath]) {
       });
     }
     // 名前が無い行 (台帳側のプレースホルダー行) は表示データに入れない
-    const cleanVtuberName = String(v.name ?? "").replace(/（[^）]*出典表記[^）]*）/g, "").trim();
+    let cleanVtuberName = String(v.name ?? "").replace(/（[^）]*出典表記[^）]*）/g, "").trim();
     if (!cleanVtuberName || cleanVtuberName === "（なし）") { stats.vtuber_rows_excluded_junk += 1; continue; }
+    const rawXid = v.x_id ? String(v.x_id).replace(/^@/, "") : null;
+    if (rawXid && VTUBER_NAME_CORRECTIONS[rawXid.toLowerCase()]) cleanVtuberName = VTUBER_NAME_CORRECTIONS[rawXid.toLowerCase()];
     outVtubers.push({
       name: cleanVtuberName,
-      x_id: v.x_id ? String(v.x_id).replace(/^@/, "") : null,
+      // @ID として妥当な文字列 (英数字とアンダースコア) の場合だけ採用する。それ以外は未確認として null
+      x_id: rawXid && /^[A-Za-z0-9_]+$/.test(rawXid) ? rawXid : null,
       agency: v.agency ?? "",
       credits,
     });
