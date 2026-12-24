@@ -48,18 +48,18 @@ if (!Array.isArray(creators)) throw new Error("CREATORS not found in data.js");
 const byId = new Map();
 for (const c of creators) byId.set(String(c.id).toLowerCase(), c);
 
-// 再監査 (famous_reaudit_final_2026-12-24.md) で「台帳に無い」が全件決着済みのクリエイター。
-// 表示データには含めず、meta.excluded_settled に理由つきで記録する。
+// 再監査 (2026-12-24 最終判定) で「台帳に無い」が全件決着済みのクリエイターの @ID。
+// 表示データには含めない。個別の理由は内部記録側にのみ置き、このファイルには書かない。
 // (未決着の欠落ではない。「未確認」表示の対象でもない)
-const SETTLED_ABSENT = {
-  ashitaba_s: "故人のため掲載除外",
-  towawa_towatowa: "故人のため掲載除外",
-  u3n17: "鍵アカウントで判定不可のため保留",
-  sano_zi: "鍵アカウントで判定不可のため保留",
-  zenseikun: "凍結のため保留",
-  ectoplusma: "未掲載保留リスト登録済み (調査待ちとして管理下)",
-  "id未確認": "プレースホルダー (実在の@IDではない)",
-};
+const SETTLED_ABSENT = new Set([
+  "ashitaba_s",
+  "towawa_towatowa",
+  "u3n17",
+  "sano_zi",
+  "zenseikun",
+  "ectoplusma",
+  "id未確認",
+]);
 
 const STATUS_MAP = { open: "open", limited: "limited", closed: "closed" };
 function displayStatus(creatorEntry) {
@@ -81,11 +81,12 @@ const stats = {
   credits_excluded_unconfirmed: 0,
   credits_excluded_no_id: 0,
   credits_excluded_settled: 0,
+  vtuber_rows_excluded_junk: 0,
+  vtuber_rows_merged_duplicates: 0,
   creators_unique: new Set(),
   status_counts: { open: 0, limited: 0, closed: 0, consult: 0, unknown: 0 },
 };
 const outVtubers = [];
-const excludedSettled = [];
 for (const path of [famousPath, indiePath]) {
   const ledger = loadLedger(path);
   for (const v of ledger.vtubers) {
@@ -96,10 +97,8 @@ for (const path of [famousPath, indiePath]) {
       if (!CONFIRMED_STATUSES.has(c.status)) { stats.credits_excluded_unconfirmed += 1; continue; }
       const xid = c.creator_x_id ? String(c.creator_x_id).replace(/^@/, "") : null;
       if (!xid) { stats.credits_excluded_no_id += 1; continue; }
-      const settledReason = SETTLED_ABSENT[xid.toLowerCase()];
-      if (settledReason) {
+      if (SETTLED_ABSENT.has(xid.toLowerCase())) {
         stats.credits_excluded_settled += 1;
-        excludedSettled.push({ creator_x_id: xid, creator_name: c.creator_name, vtuber: v.name, reason: settledReason });
         continue;
       }
       const entry = byId.get(xid.toLowerCase());
@@ -107,27 +106,54 @@ for (const path of [famousPath, indiePath]) {
       stats.status_counts[ds] += 1;
       stats.creators_unique.add(xid.toLowerCase());
       stats.credits_included += 1;
+      // 表示名は台帳側の表示名を優先する (台帳側クレジット名には内部注記が混じる場合があるため)。
+      // 内部注記を含む priceText は表示に使わない。
+      const cleanName = String(c.creator_name ?? "").replace(/（[^）]*未確認[^）]*）/g, "").trim();
+      const priceText = entry && entry.priceText && !/要検証|未確認/.test(entry.priceText) ? entry.priceText : null;
       credits.push({
-        creator_name: c.creator_name,
+        creator_name: entry ? entry.name : cleanName,
         creator_x_id: xid,
-        relation_type: c.relation_type,
+        relation_type: c.relation_type || (/キャラクターデザイン/.test(c.role_raw ?? c.role ?? "") ? "イラスト" : ""),
         role: c.role_raw ?? c.role ?? "",
         display_status: ds,
         ...(entry ? {
-          ledger_name: entry.name,
           priceMin: entry.priceMin ?? null,
-          priceText: entry.priceText ?? null,
+          priceText,
           categories: entry.categories ?? [],
         } : {}),
       });
     }
+    // 名前が無い行 (台帳側のプレースホルダー行) は表示データに入れない
+    const cleanVtuberName = String(v.name ?? "").replace(/（[^）]*出典表記[^）]*）/g, "").trim();
+    if (!cleanVtuberName || cleanVtuberName === "（なし）") { stats.vtuber_rows_excluded_junk += 1; continue; }
     outVtubers.push({
-      name: v.name,
+      name: cleanVtuberName,
       x_id: v.x_id ? String(v.x_id).replace(/^@/, "") : null,
       agency: v.agency ?? "",
       credits,
     });
   }
+}
+// 同一人物の重複行 (表記ゆれ等で台帳に二重にある行) を統合する。
+// @ID が同じでも名前が違う場合は統合しない (共有アカウントで活動する別々のVTuberがいるため)。
+{
+  const merged = [];
+  const index = new Map();
+  for (const v of outVtubers) {
+    const key = (v.x_id ? "x:" + v.x_id.toLowerCase() : "n:") + "|" + v.name;
+    if (index.has(key)) {
+      const base = merged[index.get(key)];
+      base.credits.push(...v.credits);
+      if (!base.agency && v.agency) base.agency = v.agency;
+      stats.vtuber_rows_merged_duplicates += 1;
+    } else {
+      index.set(key, merged.length);
+      merged.push(v);
+    }
+  }
+  outVtubers.length = 0;
+  outVtubers.push(...merged);
+  stats.vtubers = merged.length;
 }
 stats.creators_unique = stats.creators_unique.size;
 
@@ -144,7 +170,8 @@ const out = {
       unknown: "未確認",
     },
     consult_note: "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
-    excluded_settled: excludedSettled,
+    // 表示対象外にした決着済みクレジットは件数だけを記録する (対象者と理由は内部記録側にのみ置く)
+    excluded_settled_count: stats.credits_excluded_settled,
   },
   vtubers: outVtubers,
 };
