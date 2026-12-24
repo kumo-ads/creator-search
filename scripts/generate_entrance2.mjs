@@ -33,6 +33,7 @@ const datajsPath = opt("datajs", `${HOME}/workspace/creator-search-repo/data.js`
 const outPath = opt("out", new URL("../entrance2-data.json", import.meta.url).pathname);
 
 const CONFIRMED_STATUSES = new Set([
+  "X確認済み",
   "Sonnet確認済み",
   "決着済み（Web出典で本人確定）",
   "決着済み（判定採用）",
