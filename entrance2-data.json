@@ -5,10 +5,10 @@
   "source_counts": {
    "datajs_entries": 13139,
    "vtubers": 766,
-   "credits_included": 1105,
-   "creators_unique": 588,
+   "credits_included": 1104,
+   "creators_unique": 587,
    "status_counts": {
-    "open": 206,
+    "open": 205,
     "limited": 173,
     "closed": 154,
     "consult": 572,
@@ -40,15 +40,15 @@
    "mid_wave1": {
     "vtubers": 134,
     "credit_rows_total": 212,
-    "credits_included": 207,
+    "credits_included": 206,
     "credits_excluded_unconfirmed": 0,
     "credits_excluded_not_listed": 0,
     "credits_excluded_reference": 1,
-    "credits_excluded_settled": 0,
+    "credits_excluded_settled": 1,
     "credits_deduped": 4,
-    "creators_unique": 173,
+    "creators_unique": 172,
     "status_counts": {
-     "open": 71,
+     "open": 70,
      "limited": 38,
      "closed": 25,
      "consult": 73,
@@ -64,7 +64,7 @@
    "unknown": "未確認"
   },
   "consult_note": "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
-  "excluded_settled_count": 12
+  "excluded_settled_count": 13
  },
  "vtubers": [
   {
@@ -18387,20 +18387,7 @@
    "x_id": "hibana_moyuru",
    "agency": "",
    "tier": "mid_wave1",
-   "credits": [
-    {
-     "creator_name": "あらへなす",
-     "creator_x_id": "arahenas",
-     "relation_type": "イラスト",
-     "role": "イラストレーター",
-     "display_status": "open",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ]
-    }
-   ]
+   "credits": []
   },
   {
    "name": "さきねる",

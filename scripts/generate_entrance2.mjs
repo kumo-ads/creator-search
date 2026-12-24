@@ -238,7 +238,7 @@ function midRelationOf(c, role, entry) {
 }
 // 有名層と同じ注記除去に加えて、調べたときの書き込み (表記・補足・再掲など) も役割から落とす
 const cleanMidRole = (c) => cleanRoleOf(c)
-  .replace(/（[^）]*(補足|再掲|表記|候補|父母欄|\d+歳)[^）]*）/g, "")
+  .replace(/（[^）]*(補足|再掲|表記|父母欄|\d+歳)[^）]*）/g, "")
   .trim();
 const layers = { famous: famousStats };
 const knownIds = new Set(outVtubers.map((v) => v.x_id?.toLowerCase()).filter(Boolean));
@@ -277,6 +277,8 @@ for (const { tier, path } of midInputs) {
     if (isRoleUnknown(c) && target.roleKnownIds.has(key)) { st.credits_excluded_settled += 1; continue; }
     // 「参考のみ」の行は確認済みのクレジットではないので表示に入れない
     if (/^参考のみ/.test(c.role)) { st.credits_excluded_reference += 1; continue; }
+    // 役割に「候補」が付いた行は未確定なので落とす (確認が取れて「候補」が外れたら、次の生成で戻る)
+    if (/候補/.test(c.role)) { st.credits_excluded_settled += 1; continue; }
     const role = cleanMidRole(c);
     const relation = midRelationOf(c, role, entry);
     // 同じ VTuber・同じ人・同じ役割の行は1件に畳む (有名層と同じ)
@@ -330,7 +332,7 @@ const out = {
     },
     consult_note: "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
     // 表示対象外にした決着済みクレジットは件数だけを記録する (対象者と理由は内部記録側にのみ置く)
-    excluded_settled_count: famousStats.credits_excluded_settled,
+    excluded_settled_count: Object.values(layers).reduce((n, l) => n + l.credits_excluded_settled, 0),
   },
   vtubers: outVtubers,
 };
