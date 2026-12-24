@@ -192,6 +192,8 @@ ul.list{margin:26px -20px 0}
 .is-closed .ico{opacity:.5}
 .det{padding:8px 20px 28px 133px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;font-size:14px}
 .det .askn{grid-column:1/-1;margin:0}
+/* 条件テキスト。一覧では2行まで、開くと全文 */
+.stt .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere} .det .cond{grid-column:1/-1;overflow-wrap:anywhere}
 .det h3{font-size:12px;font-weight:700;color:var(--faint);margin-bottom:3px}
 .det .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
 .go.sm{min-height:42px;font-size:14px;padding:0 20px}
@@ -557,7 +559,9 @@ const LTAG={en:'EN',zh:'中国語',ko:'韓国語',other:'外国語'},FKEY={b:'be
 const maskOf=l=>(l?.length?l:['other']).reduce((m,k)=>{const i=CATS.findIndex(c=>c.k===k);return i<0?m:m|1<<i},0);
 /* 料金の絞り込みには、下限の数値（priceMin）がある人だけを使う。数値がなく金額の記載だけがある人（Skebのおまかせ金額・外貨）は、参考金額として添える */
 const priceOfRow=c=>({p:c.priceMin??null,ref:c.priceMin==null&&c.priceText||'',brk:c.priceMin!=null&&c.priceText||''});
-const ALL=(window.CREATORS||[]).map((c,i)=>({i,id:c.id,n:c.name||c.id,y:c.yomi||'',m:maskOf(c.categories),tags:tagsOf(c.tags),st:SF[OK[c.status]||'a'],...priceOfRow(c),w:c.worksCount??null,f:c.followers??null,d:c.checkedAt||'',fl:Object.keys(FKEY).filter(k=>c.flags?.[FKEY[k]]===true).join(''),lang:c.language??null,type:c.type,r:c.rating??null}));
+/* 条件テキスト。statusNote に、受付状況の呼び名だけではない文が入っていれば、それを出す（SPEC §3.3） */
+const STLABEL=new Set(['受付中','条件付き','停止中','要相談','受付中（要相談）']),condOf=s=>{s=(s||'').trim();return STLABEL.has(s)?'':s};
+const ALL=(window.CREATORS||[]).map((c,i)=>({i,id:c.id,n:c.name||c.id,y:c.yomi||'',m:maskOf(c.categories),tags:tagsOf(c.tags),st:SF[OK[c.status]||'a'],...priceOfRow(c),w:c.worksCount??null,f:c.followers??null,d:c.checkedAt||'',fl:Object.keys(FKEY).filter(k=>c.flags?.[FKEY[k]]===true).join(''),lang:c.language??null,cond:condOf(c.statusNote),type:c.type,r:c.rating??null}));
 const LEDGER={total:ALL.length,priced:ALL.filter(c=>c.p!=null).length};
 
 /* 役割 → 板（layer）と、同じ制作を依頼できる人を探すときの条件 */
@@ -923,14 +927,14 @@ function lamps(){const el=$('#lamps'),t=tally(run('st')),top=Math.max(1,...[...S
   [...el.children].forEach((b,i)=>{const k=SK[i],on=S.st.includes(k);b.setAttribute('aria-pressed',on);b.classList.toggle('nobody',!t[k]);b.querySelector('.lm').textContent=on?LAMP[SF[k]]:'のぞいています';b.querySelector('.qty').style.width=t[k]?`max(4px,${(t[k]/top*100).toFixed(2)}%)`:'0';Roll.set(b.querySelector('.n'),t[k])})}
 
 /* ═════════ 描画：条件の結果 ═════════ */
-/* 状況の一言。台帳の補足文（確認作業のメモ）は使わず、区分ごとに決まった言葉だけを出す */
+/* 状況の一言。入口1では条件テキストを優先し、なければ区分ごとに決まった言葉を出す。VTuberの結果では、決まった言葉だけを使う */
 const noteOf=c=>({ask:'受注についての明言なし',limited:'時期や内容に条件'})[c.st]||'';
 const whatOf=c=>c.tags.length?c.tags:CATS.filter((_,i)=>c.m>>i&1).map(x=>x.label);
 function rowHTML(c,o={}){
   const id=(o.pre||'r')+c.id,un=c.un;
   return `<li class="row is-${c.st}"${o.layer?` data-layer="${o.layer}"`:''} data-id="${c.id}"><button type="button" class="hit" aria-expanded="false" aria-controls="${id}">${lamp(c.st)}${o.role||''}${ico(o.n?{...c,n:o.n}:c)}
   <span class="who"><span class="nm">${esc(o.n||c.n)}${LTAG[c.lang]?`<small>${LTAG[c.lang]}</small>`:''}</span>${o.part?`<span class="pt">${esc(o.part)}</span>`:''}${o.role?`<span class="stl"><b>${un?UNK:ST[c.st]}</b><span class="sub">${esc(un?'料金も未確認。「条件で探す」にも掲載なし':noteOf(c))}</span></span>`:`<span class="sub">${esc(whatOf(c).slice(0,3).join('、'))}</span>`}</span>
-  ${o.role?'':`<span class="stt"><b>${ST[c.st]}</b><span class="sub">${esc(noteOf(c))}</span></span>`}
+  ${o.role?'':`<span class="stt"><b>${ST[c.st]}</b><span class="sub">${esc(c.cond||noteOf(c))}</span></span>`}
   <span class="pr">${un?'':yen(c)}${c.ref?`<span class="sub tn rf">${refText(c)}</span>`:''}${un?'':`<span class="sub tn">${dayText(c)}</span>`}</span></button>
   <div class="fold" id="${id}"><div></div></div></li>`;
 }
@@ -941,7 +945,7 @@ function detail(c,inV){
   const it=(h,v)=>v?`<div><h3>${h}</h3>${v}</div>`:'';
   const by=(MADE.get(c.id.toLowerCase())||[]).filter(v=>v.id!==inV),made=it(inV?'ほかに関わったVTuber':'関わったVTuber',by.length?`<div class="mv">${by.map(v=>`<a class="txt" href="${vHref(v)}">${esc(v.s)}</a>`).join('')}</div>`:''),x=`<div class="acts"><a class="go sm" href="https://x.com/${encodeURIComponent(c.id)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Xを開く</a><span class="sub">@${esc(c.id)}</span></div>`;
   if(c.un)return `<div class="det"><p class="unk">この方の受付状況と料金は、まだ確認できていません。「条件で探す」にも掲載がありません。Xで最新の案内をご確認ください。</p>${made}${x}</div>`;
-  return `<div class="det">${c.st==='ask'?`<p class="askn">${mk('ask')}受注についての情報を明言されていない方です。ご依頼については、改めてご確認・ご相談をお願いします。</p>`:''}${it('できること',esc(whatOf(c).join('、')))}${it('料金',c.p!=null?esc(c.brk)||num(c.p)+'円〜':c.ref?`公開情報では確認できていません（${/^Skeb/.test(c.ref)?'Skebのおまかせ金額は':'金額の記載は'}${esc(c.ref.replace(/^Skeb\s*/,''))}）`:'公開情報では確認できていません')}
+  return `<div class="det">${c.st==='ask'?`<p class="askn">${mk('ask')}受注についての情報を明言されていない方です。ご依頼については、改めてご確認・ご相談をお願いします。</p>`:''}${!inV&&c.cond?`<div class="cond"><h3>受付状況の詳細</h3>${esc(c.cond)}</div>`:''}${it('できること',esc(whatOf(c).join('、')))}${it('料金',c.p!=null?esc(c.brk)||num(c.p)+'円〜':c.ref?`公開情報では確認できていません（${/^Skeb/.test(c.ref)?'Skebのおまかせ金額は':'金額の記載は'}${esc(c.ref.replace(/^Skeb\s*/,''))}）`:'公開情報では確認できていません')}
   ${c.out?'<p class="unk">この方は、「条件で探す」にはまだ掲載がありません。実績などは、Xでご確認ください。</p>':it('実績',c.w?`${num(c.w)}件${c.r?`（評価 ${c.r.toFixed(1)}）`:''}`:'件数の公開なし')}${it('Xフォロワー',c.f!=null?man(c.f)+'人':'')}${it('こだわり',[...c.fl].map(f=>FLAGS[f]).join('、'))}${made}
   ${x}</div>`;
 }

@@ -44,6 +44,24 @@ if (!Array.isArray(creators)) throw new Error("CREATORS not found in input");
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 // 調査メモ文体の強いマーカー (公開版の表示文体では現れない表現だけを選定し、公開版で校正済み)
 const MEMO_NOTE_RE = /先例|surveyNote|実測日|Kubota|文言基準|見送り|受付文言が(なく|ない)|文言では(ない|ありません)|がなく未確認|と判断|次回更新|ため(未確認|条件付き|停止中|受付中|要相談)|バッチ\d|両文記録|経路案内|案内のみ|誘導のみ|唯一(の依頼)?窓口|明確な受付文言|(のみで|なく|できず)未確認|の明示として|窓口明示で/;
+// 分離方式 (v4): メモ文体の statusNote は丸ごと捨てず、判定文の断片だけを除いて
+// 公開由来の事実文 (条件文など) を残す。残らなければ表示ラベルに置き換える。
+const RESIDUE_RE = /先例|surveyNote|実測日|Kubota|文言基準|見送り|受付文言が(なく|ない)|文言では(ない|ありません)|がなく未確認|と判断|次回更新|バッチ\d|両文記録|経路案内|案内のみ|誘導のみ|明確な受付文言|窓口明示で|の明示として|規則\d|根拠にしない|記録する|境界件|再確認対象|を正とする|優先する/;
+function cleanMemoNote(sn) {
+  let s = sn
+    .replace(/（[^）]*(先例|Kubota|文言基準|実測日|surveyNote)[^）]*）/g, "")
+    .replace(/先例（[a-zA-Z()]+）/g, "")
+    .replace(/(ため|ので)(未確認|条件付き|停止中|受付中|要相談)[^。]*/g, "");
+  const sentences = s.split("。").map((x) => x.trim()).filter(Boolean)
+    .filter((x) => !RESIDUE_RE.test(x));
+  s = sentences.join("。");
+  if (sentences.length && !/[。、）]$/.test(s)) s += "。";
+  s = s.replace(/\s{2,}/g, " ").trim();
+  s = s.replace(/(の|は|が)。$/, "。"); // 判定文を切った跡の文末の残り
+  const open = (s.match(/（/g) || []).length, close = (s.match(/）/g) || []).length;
+  if (open !== close) return null; // 括弧の対応が崩れた文は残さない
+  return s.length >= 8 ? s : null;
+}
 const STATUS_LABEL = { open: "受付中", limited: "条件付き", closed: "停止中" };
 // 個別対応の対象 (ID 自体はリポジトリ外の設定ファイルから読む)
 const NOTE_LABEL_IDS = new Set((redactConfig.note_label_ids ?? []).map((x) => String(x).toLowerCase()));
@@ -54,6 +72,7 @@ const stats = {
   entries: creators.length,
   emails_removed: 0,
   statusNote_replaced: 0,
+  statusNote_cleaned: 0,
   price_unverified_nulled: 0,
   works_notes_stripped: 0,
   survey_refs_removed: 0,
@@ -103,8 +122,9 @@ for (const c of creators) {
   } else if (NOTE_LABEL_IDS.has(lowerId)) {
     if (c.statusNote) { c.statusNote = STATUS_LABEL[c.status] ?? "要相談"; stats.individual_notes_replaced += 1; }
   } else if (typeof c.statusNote === "string" && MEMO_NOTE_RE.test(c.statusNote)) {
-    c.statusNote = STATUS_LABEL[c.status] ?? "要相談";
-    stats.statusNote_replaced += 1;
+    const cleaned = cleanMemoNote(c.statusNote);
+    if (cleaned) { c.statusNote = cleaned; stats.statusNote_cleaned += 1; }
+    else { c.statusNote = STATUS_LABEL[c.status] ?? "要相談"; stats.statusNote_replaced += 1; }
   }
   if (SCHEDULE_NULL_IDS.has(lowerId)) c.schedule = null;
 }
