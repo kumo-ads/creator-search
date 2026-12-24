@@ -122,7 +122,10 @@ for (const c of creators) {
   } else if (NOTE_LABEL_IDS.has(lowerId)) {
     if (c.statusNote) { c.statusNote = STATUS_LABEL[c.status] ?? "要相談"; stats.individual_notes_replaced += 1; }
   } else if (typeof c.statusNote === "string" && MEMO_NOTE_RE.test(c.statusNote)) {
-    const cleaned = cleanMemoNote(c.statusNote);
+    // 分離方式で事実文を残すのは条件付き (limited) のみ (2026-12-24 Kubota 決定:
+    // 載せるのは条件の内容。線引きはステータスではなく中身で、個人的事情は載せない)。
+    // 他ステータスは従来どおり表示ラベルに置き換える。
+    const cleaned = c.status === "limited" ? cleanMemoNote(c.statusNote) : null;
     if (cleaned) { c.statusNote = cleaned; stats.statusNote_cleaned += 1; }
     else { c.statusNote = STATUS_LABEL[c.status] ?? "要相談"; stats.statusNote_replaced += 1; }
   }

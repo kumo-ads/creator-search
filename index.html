@@ -559,8 +559,10 @@ const LTAG={en:'EN',zh:'中国語',ko:'韓国語',other:'外国語'},FKEY={b:'be
 const maskOf=l=>(l?.length?l:['other']).reduce((m,k)=>{const i=CATS.findIndex(c=>c.k===k);return i<0?m:m|1<<i},0);
 /* 料金の絞り込みには、下限の数値（priceMin）がある人だけを使う。数値がなく金額の記載だけがある人（Skebのおまかせ金額・外貨）は、参考金額として添える */
 const priceOfRow=c=>({p:c.priceMin??null,ref:c.priceMin==null&&c.priceText||'',brk:c.priceMin!=null&&c.priceText||''});
-/* 条件テキスト。statusNote に、受付状況の呼び名だけではない文が入っていれば、それを出す（SPEC §3.3） */
-const STLABEL=new Set(['受付中','条件付き','停止中','要相談','受付中（要相談）']),condOf=s=>{s=(s||'').trim();return STLABEL.has(s)?'':s};
+/* 条件テキスト。statusNote に、受付状況の呼び名だけではない文が入っていれば、それを出す（SPEC §3.3）。
+   個人的な事情（体調・家庭など）を示す語が1つでも入っている文は、出さずに決まった言葉へ落とす */
+const PRIVATE=/体調|健康(面|上|状態)|不調|病気|病院|闘病|入院|通院|療養|休養|手術|怪我|ケガ|妊娠|出産|産休|育休|育児|子育て|介護|看病|看護|忌引|一身上|(家庭|家族|個人的|身内)な?の?(事情|都合|理由)/;
+const STLABEL=new Set(['受付中','条件付き','停止中','要相談','受付中（要相談）']),condOf=s=>{s=(s||'').trim();return STLABEL.has(s)||PRIVATE.test(s)?'':s};
 const ALL=(window.CREATORS||[]).map((c,i)=>({i,id:c.id,n:c.name||c.id,y:c.yomi||'',m:maskOf(c.categories),tags:tagsOf(c.tags),st:SF[OK[c.status]||'a'],...priceOfRow(c),w:c.worksCount??null,f:c.followers??null,d:c.checkedAt||'',fl:Object.keys(FKEY).filter(k=>c.flags?.[FKEY[k]]===true).join(''),lang:c.language??null,cond:condOf(c.statusNote),type:c.type,r:c.rating??null}));
 const LEDGER={total:ALL.length,priced:ALL.filter(c=>c.p!=null).length};
 
