@@ -6,10 +6,10 @@
    "datajs_entries": 13139,
    "vtubers": 632,
    "credit_rows_total": 1389,
-   "credits_included": 899,
+   "credits_included": 898,
    "credits_excluded_unconfirmed": 473,
    "credits_excluded_no_id": 0,
-   "credits_excluded_settled": 11,
+   "credits_excluded_settled": 12,
    "credits_excluded_selfid": 2,
    "credits_deduped": 4,
    "vtuber_rows_excluded_junk": 1,
@@ -19,7 +19,7 @@
     "open": 135,
     "limited": 135,
     "closed": 129,
-    "consult": 500,
+    "consult": 499,
     "unknown": 0
    }
   },
@@ -31,7 +31,7 @@
    "unknown": "未確認"
   },
   "consult_note": "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
-  "excluded_settled_count": 11
+  "excluded_settled_count": 12
  },
  "vtubers": [
   {
@@ -11074,18 +11074,6 @@
     {
      "creator_name": "けっふぃー",
      "creator_x_id": "keffiy",
-     "relation_type": "その他",
-     "role": "本体クレジット（役割未詳・要約版）",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "model"
-     ]
-    },
-    {
-     "creator_name": "けっふぃー",
-     "creator_x_id": "keffiy",
      "relation_type": "Live2D",
      "role": "Live2D rig",
      "display_status": "consult",
@@ -15208,7 +15196,7 @@
     {
      "creator_name": "LAM",
      "creator_x_id": "ramdayo1122",
-     "relation_type": "キャラクターデザイン",
+     "relation_type": "イラスト",
      "role": "VTuberモデルのデザイン",
      "display_status": "consult",
      "priceMin": null,
@@ -15232,8 +15220,8 @@
     {
      "creator_name": "ユウマ",
      "creator_x_id": "UMA_0126",
-     "relation_type": "キャラクターデザイン",
-     "role": "ママ（bio記載。SCARZ時代のキャラクター制作）",
+     "relation_type": "イラスト",
+     "role": "ママ",
      "display_status": "limited",
      "priceMin": null,
      "priceText": null,
