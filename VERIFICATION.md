@@ -18,6 +18,35 @@ python3 scripts/verify_data.py data.js <生成した台帳JSON>
 
 1件でもヒットしたらコミットしない。混入経路を特定してから直す。
 
+### 1.1 表示の照合（生成のたびに必須）
+
+`entrance2-data.json` を生成したら、`verify_data.py` と並んで、毎回 `verify_display.mjs` も実行する。
+生成側とは独立に、原簿から「表示されるべきクレジット」を計算し直し、生成済みデータと双方向に突き合わせる。
+
+```bash
+node scripts/verify_display.mjs \
+  --famous <有名層・事務所台帳JSON> \
+  --indie <有名層・個人勢台帳JSON> \
+  --mid mid_wave1=<wave-1 の入力JSON> \
+  --datajs data.js \
+  --entrance2 entrance2-data.json \
+  --samples scripts/display_samples.json \
+  --exceptions scripts/display_exceptions.json
+```
+
+- 台帳と入力JSONはリポジトリの外に置いたものを指定する。リポジトリには入れない。
+- `--mid` は「層の名前=パス」で指定し、掲載中の層の数だけ書く。
+- `--samples` を省くと固定サンプルの確認が行われないまま PASS になり得るので、必ず指定する。
+
+合格条件（すべて 0件で `RESULT: PASS`）:
+- missing: 原簿で合格なのに表示されていないクレジット
+- extra: 表示されているのに原簿に合格行がないクレジット
+- duplicated: 重複して表示されているクレジット
+- unknown status vocabulary: 原簿に現れた未知のステータス語彙
+- sample failures: 固定サンプルの不一致
+
+例外ファイル（`scripts/display_exceptions.json`）には、確認済みの既知の差分だけを理由つきで置く。差分が解消したら、その例外を外す。
+
 ## 2. 件数の検算
 
 - 生成データの件数が SPEC.md §4.1 の実測値と一致することを示す（台帳の meta.counts と突合）。
