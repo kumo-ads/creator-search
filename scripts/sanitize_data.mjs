@@ -1,66 +1,107 @@
 #!/usr/bin/env node
 /**
- * data.js サニタイズ (公開用)
+ * data.js サニタイズ (公開用) v2
  *
- * 入力: ローカル台帳の data.js (window.CREATORS)
- * 出力: 公開用 data.js
+ * 使い方: node scripts/sanitize_data.mjs <入力 data.js> <テンプレート data.js> <出力 data.js>
+ *   入力: ローカル台帳の data.js (window.CREATORS のみ、13,139件)
+ *   テンプレート: 公開版 (main) の data.js。ヘッダーコメント・SITE_META・CATEGORIES・TAG_GROUPS を
+ *                 そのまま引き継ぎ、CREATORS 配列だけをサニタイズ済みの入力で差し替える。
  *
  * 処理 (表示情報はできるだけ壊さない):
- *  1. 全フィールドの文字列からメールアドレスを除去する (前置の区切り記号も一緒に落とす)
- *  2. statusNote が調査メモ文体 (先例コード / surveyNote 参照 / 実測日 / 「〜ため未確認」等の判定文)
- *     の場合は、status から作る表示ラベル (受付中/条件付き/停止中/要相談) に置き換える。
- *     詳細カードは statusNote が無い場合も status から表示するため、表示の意味は変わらない。
- *  3. priceText 等に残る surveyNote 参照の括弧書きを除去する。
+ *  1. 全フィールドの文字列からメールアドレスを除去する
+ *  2. statusNote が調査メモ文体の場合は status から作る表示ラベルに置き換える。
+ *     文体の判定は「強いマーカー」で行う (公開版の表示文体ではほぼ現れない表現だけを選定し、
+ *     公開版 data.js で校正済み: 強いマーカーのヒットは公開版では クロール系を除きほぼ 0)。
+ *  3. priceText に「要検証」を含む場合は、その料金自体が未検証なので priceText / priceMin ともに null にする
+ *  4. works 等に残る調査工程の注記 (wave見送りメモ等) の断片を除去する
+ *  5. 健康情報の除去 (2026-12-23 に公開版で除去済みの3名。台帳側が未修正のため、毎回ここで落とす):
+ *     対象者の statusNote は表示ラベルに置換し、kyogno の schedule は null にする
+ *  6. surveyNote への参照を除去する
  *
  * 実行後に必ず: python3 scripts/verify_data.py <出力ファイル> で PASS を確認すること。
  */
 import fs from "node:fs";
 import vm from "node:vm";
 
-const [inPath, outPath] = process.argv.slice(2);
-if (!inPath || !outPath) { console.error("usage: sanitize_data.mjs <input data.js> <output data.js>"); process.exit(2); }
+const [inPath, templatePath, outPath] = process.argv.slice(2);
+if (!inPath || !templatePath || !outPath) {
+  console.error("usage: sanitize_data.mjs <input data.js> <template data.js> <output data.js>");
+  process.exit(2);
+}
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(inPath, "utf8"), sandbox);
 const creators = sandbox.window.CREATORS;
-if (!Array.isArray(creators)) throw new Error("CREATORS not found");
+if (!Array.isArray(creators)) throw new Error("CREATORS not found in input");
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const MEMO_NOTE_RE = /先例|surveyNote|実測日|ため(未確認|条件付き|停止中|受付中|要相談)/;
+// 調査メモ文体の強いマーカー (公開版の表示文体ではほぼ現れない表現)
+const MEMO_NOTE_RE = /先例|surveyNote|実測日|Kubota|文言基準|見送り|受付文言が(なく|ない)|文言では(ない|ありません)|がなく未確認|と判断|次回更新|ため(未確認|条件付き|停止中|受付中|要相談)/;
 const STATUS_LABEL = { open: "受付中", limited: "条件付き", closed: "停止中" };
+// 健康情報の除去対象 (2026-12-23 公開版で除去済み。理由の詳細は内部記録にのみ置く)
+const HEALTH_NOTE_IDS = new Set(["kyogno", "kamimurahiiro", "koshikimi_aoi"]);
 
-const stats = { entries: creators.length, emails_removed: 0, statusNote_replaced: 0, survey_refs_removed: 0 };
+const stats = {
+  entries: creators.length,
+  emails_removed: 0,
+  statusNote_replaced: 0,
+  price_unverified_nulled: 0,
+  works_notes_stripped: 0,
+  survey_refs_removed: 0,
+  health_notes_replaced: 0,
+};
 
 function stripEmails(s) {
   return s.replace(/[（(【「]?\s*[▷▶→・:：]?\s*[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (m) => {
     stats.emails_removed += 1;
-    return m.startsWith("（") || m.startsWith("(") || m.startsWith("【") || m.startsWith("「") ? m[0] : "";
+    return /^(（|\(|【|「)/.test(m) ? m[0] : "";
   }).replace(/\s{2,}/g, " ");
 }
-function cleanString(s) {
+function stripWorksNotes(s) {
+  let out = s
+    .replace(/\s*※wave\d+見送りメモより/g, () => { stats.works_notes_stripped += 1; return ""; })
+    .replace(/、?wave\d+調査時の実測/g, () => { stats.works_notes_stripped += 1; return ""; })
+    .replace(/（[^）]*(見送り|調査時)[^）]*）/g, () => { stats.works_notes_stripped += 1; return ""; });
+  return out;
+}
+function cleanString(s, field) {
   let out = stripEmails(s);
+  if (field === "works") out = stripWorksNotes(out);
   if (/surveyNote/.test(out)) {
     out = out.replace(/（[^）]*surveyNote[^）]*）/g, () => { stats.survey_refs_removed += 1; return ""; });
     out = out.replace(/surveyNote/g, () => { stats.survey_refs_removed += 1; return ""; });
   }
   return out;
 }
-function walk(v) {
-  if (typeof v === "string") return cleanString(v);
-  if (Array.isArray(v)) return v.map(walk);
-  if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = walk(x); return o; }
+function walk(v, field) {
+  if (typeof v === "string") return cleanString(v, field);
+  if (Array.isArray(v)) return v.map((x) => walk(x, field));
+  if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = walk(x, k); return o; }
   return v;
 }
 
 for (const c of creators) {
-  for (const k of Object.keys(c)) c[k] = walk(c[k]);
-  if (typeof c.statusNote === "string" && MEMO_NOTE_RE.test(c.statusNote)) {
+  for (const k of Object.keys(c)) c[k] = walk(c[k], k);
+  if (typeof c.priceText === "string" && /要検証/.test(c.priceText)) {
+    c.priceText = null;
+    c.priceMin = null;
+    stats.price_unverified_nulled += 1;
+  }
+  if (HEALTH_NOTE_IDS.has(String(c.id).toLowerCase())) {
+    if (c.statusNote) { c.statusNote = STATUS_LABEL[c.status] ?? "要相談"; stats.health_notes_replaced += 1; }
+    if (String(c.id).toLowerCase() === "kyogno") c.schedule = null;
+  } else if (typeof c.statusNote === "string" && MEMO_NOTE_RE.test(c.statusNote)) {
     c.statusNote = STATUS_LABEL[c.status] ?? "要相談";
     stats.statusNote_replaced += 1;
   }
 }
 
-fs.writeFileSync(outPath, "window.CREATORS = " + JSON.stringify(creators, null, 1) + ";\n");
+// テンプレート (公開版) の CREATORS 以外を引き継ぐ
+const template = fs.readFileSync(templatePath, "utf8");
+const marker = "window.CREATORS = [";
+const head = template.slice(0, template.indexOf(marker));
+const body = creators.map((c) => "  " + JSON.stringify(c)).join(",\n");
+fs.writeFileSync(outPath, head + marker + "\n" + body + "\n];\n");
 console.log("wrote", outPath);
 console.log(JSON.stringify(stats, null, 1));

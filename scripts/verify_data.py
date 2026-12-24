@@ -18,6 +18,10 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 MEMO_FIELD_RE = re.compile(
     r'"(surveyNote|survey_note|memo|investigationNote|investigation_note|chosaMemo)"\s*:'
 )
+# 調査メモ文体の強いマーカー (公開データに残ってはいけない表現)
+MEMO_TEXT_RE = re.compile(
+    r"先例（|surveyNote|要検証|見送りメモ|Kubota決定|Kubota 判断|調査時の|wave\d+見送り"
+)
 ID_RE = re.compile(r'"id"\s*:')
 
 
@@ -26,13 +30,16 @@ def check(path: str) -> int:
         text = f.read()
     emails = EMAIL_RE.findall(text)
     memo_fields = MEMO_FIELD_RE.findall(text)
+    memo_texts = MEMO_TEXT_RE.findall(text)
     ids = len(ID_RE.findall(text))
-    print(f"{path}: entries(id)={ids} emails={len(emails)} memo_fields={len(memo_fields)}")
+    print(f"{path}: entries(id)={ids} emails={len(emails)} memo_fields={len(memo_fields)} memo_texts={len(memo_texts)}")
     for e in emails[:5]:
         print(f"  EMAIL HIT: {e}")
     for m in memo_fields[:5]:
         print(f"  MEMO FIELD HIT: {m}")
-    return 1 if (emails or memo_fields) else 0
+    for m in memo_texts[:5]:
+        print(f"  MEMO TEXT HIT: {m}")
+    return 1 if (emails or memo_fields or memo_texts) else 0
 
 
 def main() -> int:
