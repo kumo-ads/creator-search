@@ -102,8 +102,8 @@ for (const path of [famousPath, indiePath]) {
     for (const c of v.credits ?? []) {
       stats.credit_rows_total += 1;
       if (!CONFIRMED_STATUSES.has(c.status)) { stats.credits_excluded_unconfirmed += 1; continue; }
-      // role が「本人@ID」の行は本人のID対応づけ記録であってクレジットではないので表示に入れない
-      if ((c.role_raw ?? c.role ?? "") === "本人@ID") { stats.credits_excluded_selfid += 1; continue; }
+      // role が「本人@ID」で始まる行は本人のID対応づけ記録であってクレジットではないので表示に入れない
+      if (String(c.role_raw ?? c.role ?? "").startsWith("本人@ID")) { stats.credits_excluded_selfid += 1; continue; }
       const xid = c.creator_x_id ? String(c.creator_x_id).replace(/^@/, "") : null;
       if (!xid) { stats.credits_excluded_no_id += 1; continue; }
       if (SETTLED_ABSENT.has(xid.toLowerCase())) {
