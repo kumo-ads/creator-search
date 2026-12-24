@@ -9,7 +9,7 @@
 | --- | --- |
 | `index.html` | サイト本体（HTML／CSS／JavaScript を1ファイルに同梱。外部ライブラリ不使用。文字は Google Fonts の LINE Seed JP） |
 | `data.js` | 掲載データ（`CREATORS` 配列）と、カテゴリ・タグの定義 |
-| `entrance2-data.json` | 「VTuberから探す」のデータ（有名層のVTuberと、関わったクリエイター・受付状況）。`scripts/generate_entrance2.mjs` で生成し、手では直さない |
+| `entrance2-data.json` | 「VTuberから探す」のデータ（有名層と中堅層 wave-1 のVTuberと、関わったクリエイター・受付状況）。`scripts/generate_entrance2.mjs` で生成し、手では直さない |
 | `icons/` | アイコン画像（`{X IDの小文字}.webp`）。`scripts/fetch_icons.py` が自動取得して保存（`manifest.json`・`icons_missing.md` も自動生成） |
 | `scripts/fetch_icons.py` | X の公開プロフィールページからアイコン画像を取得し、200×200 の WebP で `icons/` に保存するスクリプト |
 | `.github/workflows/icons.yml` | 上記スクリプトを毎日 06:00（日本時間）・`data.js` 更新時・手動で実行し、取得したアイコンを自動コミットする GitHub Actions |

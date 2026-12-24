@@ -6,6 +6,10 @@
  *   --famous  有名層・事務所台帳JSON (現行版)
  *   --indie   有名層・個人勢台帳JSON (現行版)
  *   --datajs  条件検索側のローカル台帳 data.js (window.CREATORS)
+ *   --mid     追加する層 (中堅・新人) の入力JSON。「層の名前=パス」で指定し、何回でも書ける (例: --mid mid_wave1=/path/wave1.json)
+ *             形式は { vtubers: [{name, id}], credits: [{vtuberId, role, creatorId}] }。表示ゲート (SPEC.md §4.2) を通した分だけを渡す
+ *   --base    生成済みの entrance2-data.json。指定すると --famous / --indie は読まず、
+ *             その中の有名層をそのまま引き継ぐ (有名層の台帳が手元に無いときに、追加の層だけを足すため)
  * 出力:
  *   entrance2-data.json (このリポジトリに置く、表示用フィールドだけのサニタイズ済みデータ)
  *
@@ -29,6 +33,12 @@ function opt(name, def) {
 const HOME = process.env.HOME;
 const famousPath = opt("famous", `${HOME}/workspace/business/クリエイター調査/famous_final_ledger_2026-12-22.json`);
 const indiePath = opt("indie", `${HOME}/workspace/business/クリエイター調査/indie_final_ledger_2026-12-23.json`);
+const basePath = opt("base", null);
+const midInputs = args.flatMap((a, i) => (a === "--mid" ? [args[i + 1]] : [])).map((s) => {
+  const i = s.indexOf("=");
+  if (i < 1) throw new Error("--mid は「層の名前=パス」で指定する");
+  return { tier: s.slice(0, i), path: s.slice(i + 1) };
+});
 const datajsPath = opt("datajs", `${HOME}/workspace/creator-search-repo/data.js`);
 const outPath = opt("out", new URL("../entrance2-data.json", import.meta.url).pathname);
 
@@ -93,7 +103,7 @@ const stats = {
   status_counts: { open: 0, limited: 0, closed: 0, consult: 0, unknown: 0 },
 };
 const outVtubers = [];
-for (const path of [famousPath, indiePath]) {
+for (const path of basePath ? [] : [famousPath, indiePath]) {
   const ledger = loadLedger(path);
   for (const v of ledger.vtubers) {
     stats.vtubers += 1;
@@ -178,11 +188,113 @@ for (const path of [famousPath, indiePath]) {
 }
 stats.creators_unique = stats.creators_unique.size;
 
+// --- 有名層の件数。--base のときは、生成済みデータの記録と本体をそのまま引き継ぐ
+let famousStats = stats;
+if (basePath) {
+  const base = JSON.parse(fs.readFileSync(basePath, "utf8"));
+  famousStats = base.meta.layers?.famous ?? base.meta.source_counts;
+  outVtubers.push(...base.vtubers.filter((v) => !v.tier));
+  // 受付状況などが今の data.js と食い違っていたら止める (古い状態を引き継がない)
+  for (const c of outVtubers.flatMap((v) => v.credits)) {
+    const e = byId.get(c.creator_x_id.toLowerCase());
+    if (displayStatus(e) !== c.display_status || (e && (e.priceMin ?? null) !== c.priceMin)) {
+      throw new Error("--base の有名層が data.js と食い違う。台帳から作り直すこと: " + c.creator_x_id);
+    }
+  }
+}
+
+// --- 追加の層 (中堅・新人)。有名層と同じく data.js と突合して、受付状況・料金・カテゴリを付ける
+const tagsOf = (e) => (e.tags ?? []).join(" ");
+// 役割の種類。文字で分かるものは文字で決める。「パパ」「モデラー」「2D」のように Live2D か 3D か
+// 書かれていない役割は、その人が data.js で片方だけを掲げているときだけ決め、それ以外は「その他」にする
+function relationOf(role, entry) {
+  if (/ロゴ/.test(role)) return "ロゴ";
+  if (/Live2D|rigger/i.test(role)) return "Live2D";
+  if (/3D/i.test(role)) return "3D";
+  if (/2D|パパ|ぱぱ|父|モデラー|モデリング|^モデル/.test(role) && !/キャラクターデザイン/.test(role)) {
+    const l2d = /Live2D/.test(tagsOf(entry)), d3 = /3D/.test(tagsOf(entry));
+    return l2d && !d3 ? "Live2D" : d3 && !l2d ? "3D" : "その他";
+  }
+  if (/キャラクターデザイン|ママ|まま|母|イラスト|原画|^絵$|^デザイン$/.test(role)) return "イラスト";
+  return "その他";
+}
+// 調べたときの書き込み (表記・補足・再掲など) を役割から落とす
+const cleanMidRole = (s) => String(s ?? "")
+  .replace(/（[^）]*(出典|注記|補強|補足|再掲|表記|候補|父母欄|\d+歳)[^）]*）/g, "")
+  .trim();
+const layers = { famous: famousStats };
+const knownIds = new Set(outVtubers.map((v) => v.x_id?.toLowerCase()).filter(Boolean));
+for (const { tier, path } of midInputs) {
+  const input = JSON.parse(fs.readFileSync(path, "utf8"));
+  const st = {
+    vtubers: 0, credit_rows_total: input.credits.length, credits_included: 0,
+    credits_excluded_not_listed: 0, credits_excluded_reference: 0, credits_deduped: 0,
+    creators_unique: 0, status_counts: { open: 0, limited: 0, closed: 0, consult: 0, unknown: 0 },
+  };
+  const creatorsHere = new Set();
+  const own = new Map();
+  for (const v of input.vtubers) {
+    const key = String(v.id).toLowerCase();
+    if (!/^[A-Za-z0-9_]{1,15}$/.test(v.id)) throw new Error("@ID の形が正しくない: " + v.id);
+    if (knownIds.has(key)) throw new Error("すでに掲載済みの VTuber: " + v.id);
+    knownIds.add(key);
+    const row = { name: v.name, x_id: v.id, agency: v.agency ?? "", tier, credits: [] };
+    own.set(key, { row, seen: new Set() });
+    outVtubers.push(row);
+    st.vtubers += 1;
+  }
+  for (const c of input.credits) {
+    const target = own.get(String(c.vtuberId).toLowerCase());
+    if (!target) throw new Error("VTuber が見つからないクレジット: " + c.vtuberId);
+    const key = String(c.creatorId).toLowerCase();
+    const entry = byId.get(key);
+    if (!entry) { st.credits_excluded_not_listed += 1; continue; }
+    // 「参考のみ」の行は確認済みのクレジットではないので表示に入れない
+    if (/^参考のみ/.test(c.role)) { st.credits_excluded_reference += 1; continue; }
+    const role = cleanMidRole(c.role);
+    const relation = relationOf(role, entry);
+    // 同じ VTuber・同じ人・同じ役割の行は1件に畳む (有名層と同じ)
+    const creditKey = [key, relation, role].join("|");
+    if (target.seen.has(creditKey)) { st.credits_deduped += 1; continue; }
+    target.seen.add(creditKey);
+    const ds = displayStatus(entry);
+    st.status_counts[ds] += 1;
+    st.credits_included += 1;
+    creatorsHere.add(key);
+    target.row.credits.push({
+      creator_name: entry.name,
+      creator_x_id: entry.id,
+      relation_type: relation,
+      role,
+      display_status: ds,
+      priceMin: entry.priceMin ?? null,
+      priceText: entry.priceText && !/要検証|未確認/.test(entry.priceText) ? entry.priceText : null,
+      categories: entry.categories ?? [],
+    });
+  }
+  st.creators_unique = creatorsHere.size;
+  layers[tier] = st;
+}
+
+// --- 全体の件数は、書き出す本体から数え直す
+const allCredits = outVtubers.flatMap((v) => v.credits);
+const total = {
+  datajs_entries: creators.length,
+  vtubers: outVtubers.length,
+  credits_included: allCredits.length,
+  creators_unique: new Set(allCredits.map((c) => c.creator_x_id.toLowerCase())).size,
+  status_counts: { open: 0, limited: 0, closed: 0, consult: 0, unknown: 0 },
+};
+for (const c of allCredits) total.status_counts[c.display_status] += 1;
+const TIER_LABELS = { mid_wave1: "中堅層 wave-1", mid_wave2: "中堅層 wave-2", mid_wave3: "中堅層 wave-3", newcomer: "新人層" };
+
 const out = {
   meta: {
     generated: new Date().toISOString().slice(0, 10),
-    scope: "有名層のみ (事務所+個人勢)",
-    source_counts: stats,
+    scope: ["有名層 (事務所+個人勢)", ...midInputs.map((m) => TIER_LABELS[m.tier] ?? m.tier)].join(" + "),
+    source_counts: total,
+    // 層ごとの件数
+    layers,
     status_labels: {
       open: "受付中",
       limited: "条件付き",
@@ -192,10 +304,10 @@ const out = {
     },
     consult_note: "受付中（要相談）のクリエイター様は、受注についての情報を明言されていない方です。ご依頼については改めてご確認・ご相談をお願いします",
     // 表示対象外にした決着済みクレジットは件数だけを記録する (対象者と理由は内部記録側にのみ置く)
-    excluded_settled_count: stats.credits_excluded_settled,
+    excluded_settled_count: famousStats.credits_excluded_settled,
   },
   vtubers: outVtubers,
 };
 fs.writeFileSync(outPath, JSON.stringify(out, null, 1));
 console.log("wrote", outPath);
-console.log(JSON.stringify(stats, null, 1));
+console.log(JSON.stringify({ total, layers }, null, 1));
