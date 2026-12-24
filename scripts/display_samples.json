@@ -1,0 +1,89 @@
+[
+ {
+  "count": 1,
+  "creator_x_id": "keffiy",
+  "label": "けっふぃー×角巻わため (共有リガー・複数所属)",
+  "relation": "Live2D",
+  "type": "credits_count",
+  "vtuber_name": "角巻わため"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "keffiy",
+  "label": "けっふぃー×儒烏風亭らでん",
+  "relation": "Live2D",
+  "type": "credits_count",
+  "vtuber_name": "儒烏風亭らでん"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "keffiy",
+  "label": "けっふぃー×尾丸ポルカ",
+  "relation": "Live2D",
+  "type": "credits_count",
+  "vtuber_name": "尾丸ポルカ"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "keffiy",
+  "label": "けっふぃー×風真いろは",
+  "relation": "Live2D",
+  "type": "credits_count",
+  "vtuber_name": "風真いろは"
+ },
+ {
+  "creator_x_id": "ShirasawaKazane",
+  "display_status": "consult",
+  "label": "白沢飾音は全件 受付中（要相談）",
+  "type": "all_status"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "ramdayo1122",
+  "label": "rpr×LAM はイラスト",
+  "relation": "イラスト",
+  "type": "credits_count",
+  "vtuber_name": "rpr"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "keffiy",
+  "label": "rpr×けっふぃー はLive2D",
+  "relation": "Live2D",
+  "type": "credits_count",
+  "vtuber_name": "rpr"
+ },
+ {
+  "creator_x_id": "UMA_0126",
+  "label": "rpr×ユウマ の役割は「ママ」",
+  "role": "ママ",
+  "type": "role_is",
+  "vtuber_name": "rpr"
+ },
+ {
+  "type": "creator_total_credits",
+  "label": "入江燈のクレジット総数",
+  "creator_x_id": "tou_ilie",
+  "min": 10
+ },
+ {
+  "count": 0,
+  "creator_x_id": "arahenas",
+  "label": "百瀬ヒバナ×arahenas のクレジット数",
+  "type": "credits_count",
+  "vtuber_name": "百瀬ヒバナ"
+ },
+ {
+  "count": 1,
+  "creator_x_id": "minori_chigusa",
+  "label": "文月みき×千種みのり (wave-1)",
+  "type": "credits_count",
+  "vtuber_x_id": "fuzukimiki"
+ },
+ {
+  "label": "グウェル・オス・ガール (候補状態の@IDで掲載済み)",
+  "min": 0,
+  "type": "vtuber_min_credits",
+  "vtuber_x_id": "Gwelu_os_gar"
+ }
+]
