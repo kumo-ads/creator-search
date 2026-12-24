@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""公開データの混入チェック (VERIFICATION.md §1).
+
+使い方: python3 scripts/verify_data.py <ファイル> [<ファイル>...]
+
+チェック内容:
+- メールアドレスらしい文字列 (正規表現) のヒット数
+- 調査メモ系フィールド名 (surveyNote / memo / survey / investigation 等) のヒット数
+- "id" の出現数 (掲載件数の目安)
+
+ヒットが1件でもあれば終了コード 1。公開リポジトリへ入れるデータは
+必ずこのチェックを通すこと (SPEC.md §6 脅威モデル)。
+"""
+import re
+import sys
+
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+MEMO_FIELD_RE = re.compile(
+    r'"(surveyNote|survey_note|memo|investigationNote|investigation_note|chosaMemo)"\s*:'
+)
+ID_RE = re.compile(r'"id"\s*:')
+
+
+def check(path: str) -> int:
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        text = f.read()
+    emails = EMAIL_RE.findall(text)
+    memo_fields = MEMO_FIELD_RE.findall(text)
+    ids = len(ID_RE.findall(text))
+    print(f"{path}: entries(id)={ids} emails={len(emails)} memo_fields={len(memo_fields)}")
+    for e in emails[:5]:
+        print(f"  EMAIL HIT: {e}")
+    for m in memo_fields[:5]:
+        print(f"  MEMO FIELD HIT: {m}")
+    return 1 if (emails or memo_fields) else 0
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print("usage: verify_data.py <file> [<file>...]")
+        return 2
+    rc = 0
+    for path in sys.argv[1:]:
+        rc |= check(path)
+    print("RESULT:", "FAIL" if rc else "PASS")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
