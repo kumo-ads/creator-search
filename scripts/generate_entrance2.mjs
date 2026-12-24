@@ -110,11 +110,16 @@ for (const path of [famousPath, indiePath]) {
       // 内部注記を含む priceText は表示に使わない。
       const cleanName = String(c.creator_name ?? "").replace(/（[^）]*未確認[^）]*）/g, "").trim();
       const priceText = entry && entry.priceText && !/要検証|未確認/.test(entry.priceText) ? entry.priceText : null;
+      // role は表示用に整える: 出典・注記系の内部注釈 (※以降、出典/注記/補強を含む括弧) を落とす
+      const cleanRole = String(c.role_raw ?? c.role ?? "")
+        .replace(/※.*$/, "")
+        .replace(/（[^）]*(出典|注記|補強)[^）]*）/g, "")
+        .trim();
       credits.push({
         creator_name: entry ? entry.name : cleanName,
         creator_x_id: xid,
         relation_type: c.relation_type || (/キャラクターデザイン/.test(c.role_raw ?? c.role ?? "") ? "イラスト" : ""),
-        role: c.role_raw ?? c.role ?? "",
+        role: cleanRole,
         display_status: ds,
         ...(entry ? {
           priceMin: entry.priceMin ?? null,
