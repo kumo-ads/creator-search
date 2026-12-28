@@ -11,6 +11,9 @@
  *                 対象のIDや理由はこのスクリプトには書かない (SPEC §6)。
  *
  * 処理 (表示情報はできるだけ壊さない):
+ *  0. flags.hidden === true のエントリは公開データに出さない (丸ごと除外する)。
+ *     internalNote は内部注記フィールドなので必ず除去する。flags 自体は公開フィールド
+ *     (major / commercial 等のタグ属性) なので残し、内部マーカーの hidden キーだけを除去する
  *  1. 全フィールドの文字列からメールアドレスを除去する
  *  2. statusNote が調査メモ文体の場合は status から作る表示ラベルに置き換える。
  *     文体の判定は「強いマーカー」で行う (公開版の表示文体では現れない表現だけを選定し、
@@ -70,6 +73,8 @@ const NOTE_OVERRIDES = redactConfig.note_overrides ?? {};
 
 const stats = {
   entries: creators.length,
+  hidden_dropped: 0,
+  internal_fields_stripped: 0,
   emails_removed: 0,
   statusNote_replaced: 0,
   statusNote_cleaned: 0,
@@ -108,7 +113,22 @@ function walk(v, field) {
   return v;
 }
 
+// 非表示エントリ (flags.hidden) は公開データに出さない
+const visible = [];
 for (const c of creators) {
+  if (c.flags && c.flags.hidden === true) { stats.hidden_dropped += 1; continue; }
+  visible.push(c);
+}
+
+for (const c of visible) {
+  if ("internalNote" in c || (c.flags && "hidden" in c.flags)) {
+    delete c.internalNote;
+    if (c.flags) {
+      delete c.flags.hidden;
+      if (Object.keys(c.flags).length === 0) delete c.flags;
+    }
+    stats.internal_fields_stripped += 1;
+  }
   for (const k of Object.keys(c)) c[k] = walk(c[k], k);
   if (typeof c.priceText === "string" && /要検証|実測報告/.test(c.priceText)) {
     c.priceText = null;
@@ -136,7 +156,7 @@ for (const c of creators) {
 const template = fs.readFileSync(templatePath, "utf8");
 const marker = "window.CREATORS = [";
 const head = template.slice(0, template.indexOf(marker));
-const body = creators.map((c) => "  " + JSON.stringify(c)).join(",\n");
+const body = visible.map((c) => "  " + JSON.stringify(c)).join(",\n");
 fs.writeFileSync(outPath, head + marker + "\n" + body + "\n];\n");
 console.log("wrote", outPath);
 console.log(JSON.stringify(stats, null, 1));
