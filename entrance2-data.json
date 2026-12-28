@@ -5,13 +5,13 @@
   "source_counts": {
    "datajs_entries": 15775,
    "vtubers": 2792,
-   "credits_included": 3937,
-   "creators_unique": 2222,
+   "credits_included": 3936,
+   "creators_unique": 2221,
    "status_counts": {
-    "open": 1541,
-    "limited": 714,
-    "closed": 472,
-    "consult": 1210,
+    "open": 1532,
+    "limited": 725,
+    "closed": 463,
+    "consult": 1216,
     "unknown": 0
    }
   },
@@ -1162,7 +1162,7 @@
      "creator_x_id": "ha_ni_w",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -1508,7 +1508,7 @@
      "creator_x_id": "ttomarii",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -1873,7 +1873,7 @@
      "creator_x_id": "lq_saku",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -1893,7 +1893,7 @@
      "creator_x_id": "momoco_haru",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -2262,7 +2262,7 @@
      "creator_x_id": "ogyazombie",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン／ママ",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -2403,7 +2403,7 @@
      "creator_x_id": "youcapriccio",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -2589,7 +2589,7 @@
      "creator_x_id": "takumikuta0116",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -2909,7 +2909,7 @@
      "creator_x_id": "momoco_haru",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -3348,7 +3348,7 @@
      "creator_x_id": "nana_tetra",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（イラストレーター）",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -3881,7 +3881,7 @@
      "creator_x_id": "youcapriccio",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -4125,7 +4125,7 @@
      "creator_x_id": "momoco_haru",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -4227,7 +4227,7 @@
      "creator_x_id": "y_e_j_j_i_",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -4785,7 +4785,7 @@
      "creator_x_id": "mikkun_04",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -4805,7 +4805,7 @@
      "creator_x_id": "karohroka",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -4946,7 +4946,7 @@
      "creator_x_id": "vampirekiller",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -5044,7 +5044,7 @@
      "creator_x_id": "momoco_haru",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（新ビジュアル／リデザイン）",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -5537,7 +5537,7 @@
      "creator_x_id": "youcapriccio",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -5757,7 +5757,7 @@
      "creator_x_id": "rag_ragko",
      "relation_type": "イラスト",
      "role": "イラストレーター（キャラクターデザイン）",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -6014,7 +6014,7 @@
      "creator_x_id": "wasabilabel",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "closed",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -6774,7 +6774,7 @@
      "creator_x_id": "rag_ragko",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -6971,7 +6971,7 @@
      "creator_x_id": "rag_ragko",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -7269,7 +7269,7 @@
      "creator_x_id": "ekureea",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -7289,7 +7289,7 @@
      "creator_x_id": "ekureea",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -7775,7 +7775,7 @@
      "creator_x_id": "ekureea",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -7828,7 +7828,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2Dモデル（初期モデル）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8282,7 +8282,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8295,7 +8295,7 @@
      "creator_x_id": "tatsuki_3d",
      "relation_type": "3D",
      "role": "3D",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8308,7 +8308,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "3D",
      "role": "3D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8454,7 +8454,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D（パパ）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8705,7 +8705,7 @@
      "creator_x_id": "shiba_tsukune",
      "relation_type": "3D",
      "role": "3D",
-     "display_status": "open",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -8864,7 +8864,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9093,7 +9093,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9317,7 +9317,7 @@
      "creator_x_id": "natumegu",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "open",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9515,7 +9515,7 @@
      "creator_x_id": "n_syusi",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9635,7 +9635,7 @@
      "creator_x_id": "morimokimori",
      "relation_type": "イラスト",
      "role": "デザイン",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9853,7 +9853,7 @@
      "creator_x_id": "yosk6000",
      "relation_type": "イラスト",
      "role": "デザイン",
-     "display_status": "open",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -9987,7 +9987,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10187,7 +10187,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10267,7 +10267,7 @@
      "creator_x_id": "takamachigo3",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10347,7 +10347,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10367,7 +10367,7 @@
      "creator_x_id": "semi_finalfight",
      "relation_type": "イラスト",
      "role": "デザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10478,7 +10478,7 @@
      "creator_x_id": "tpa425",
      "relation_type": "イラスト",
      "role": "衣装イラスト",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10504,7 +10504,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10864,7 +10864,7 @@
      "creator_x_id": "yasu00kamiki",
      "relation_type": "イラスト",
      "role": "デザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10890,7 +10890,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10936,7 +10936,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -10976,7 +10976,7 @@
      "creator_x_id": "natumegu",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "open",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11298,7 +11298,7 @@
      "creator_x_id": "yuya67919887",
      "relation_type": "ロゴ",
      "role": "個人ロゴ",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11324,7 +11324,7 @@
      "creator_x_id": "n_syusi",
      "relation_type": "Live2D",
      "role": "衣装Live2D",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11357,7 +11357,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11390,7 +11390,7 @@
      "creator_x_id": "ShowichiFurumi",
      "relation_type": "イラスト",
      "role": "デザイン",
-     "display_status": "limited",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11643,7 +11643,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "その他",
      "role": "本体クレジット（役割未詳・要約版）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11676,7 +11676,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "その他",
      "role": "本体クレジット（役割未詳・要約版）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11722,7 +11722,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "その他",
      "role": "本体クレジット（役割未詳・要約版）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11742,7 +11742,7 @@
      "creator_x_id": "momoco_haru",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -11855,7 +11855,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "本体クレジット（役割未詳・要約版）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -12261,7 +12261,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（パパ）",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -12301,7 +12301,7 @@
      "creator_x_id": "ttomarii",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -12367,7 +12367,7 @@
      "creator_x_id": "mishima_kurone",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "open",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -12493,7 +12493,7 @@
      "creator_x_id": "morimokimori",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（ママ）",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -12526,7 +12526,7 @@
      "creator_x_id": "li04r",
      "relation_type": "イラスト",
      "role": "イラスト",
-     "display_status": "closed",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -13170,7 +13170,7 @@
      "creator_x_id": "yasu00kamiki",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -13264,7 +13264,7 @@
      "creator_x_id": "qookon",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": 170000,
      "priceText": "170,000円〜250,000円",
      "categories": [
@@ -13523,7 +13523,7 @@
      "creator_x_id": "n_syusi",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -14170,7 +14170,7 @@
      "creator_x_id": "dohaonya",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -14375,7 +14375,7 @@
      "creator_x_id": "tou_ilie",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -15422,7 +15422,7 @@
      "creator_x_id": "rimuuarts",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン／ママ（モデル2.0、2021-11〜）",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -15583,7 +15583,7 @@
      "creator_x_id": "kotobumi_komano",
      "relation_type": "3D",
      "role": "3Dアバターモデリング",
-     "display_status": "limited",
+     "display_status": "open",
      "priceMin": 260000,
      "priceText": "260,000円〜",
      "categories": [
@@ -15757,7 +15757,7 @@
      "creator_x_id": "wasabilabel",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "closed",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -15848,7 +15848,7 @@
      "creator_x_id": "nagise_shizuku",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン（Design）",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -16107,7 +16107,7 @@
      "creator_x_id": "todoki_uka",
      "relation_type": "3D",
      "role": "キャラクターデザイン／3Dモデリング",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -16120,7 +16120,7 @@
      "creator_x_id": "todoki_uka",
      "relation_type": "3D",
      "role": "3Dモデリング",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -17055,7 +17055,7 @@
      "creator_x_id": "youcapriccio",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -17089,7 +17089,7 @@
      "creator_x_id": "moeko_peach",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "closed",
+     "display_status": "consult",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -17588,7 +17588,7 @@
      "creator_x_id": "dohaonya",
      "relation_type": "Live2D",
      "role": "パパ",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -18104,7 +18104,7 @@
      "creator_x_id": "qookon",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": 170000,
      "priceText": "170,000円〜250,000円",
      "categories": [
@@ -18159,7 +18159,7 @@
      "creator_x_id": "n_syusi",
      "relation_type": "Live2D",
      "role": "Live2D",
-     "display_status": "consult",
+     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -18400,7 +18400,7 @@
      "creator_x_id": "qookon",
      "relation_type": "Live2D",
      "role": "パパ",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": 170000,
      "priceText": "170,000円〜250,000円",
      "categories": [
@@ -18720,7 +18720,7 @@
      "creator_x_id": "morimokimori",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -19022,7 +19022,7 @@
      "creator_x_id": "youcapriccio",
      "relation_type": "イラスト",
      "role": "イラストレーター",
-     "display_status": "consult",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -19282,7 +19282,7 @@
      "creator_x_id": "karohroka",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "open",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -19359,7 +19359,7 @@
      "creator_x_id": "rag_ragko",
      "relation_type": "イラスト",
      "role": "母",
-     "display_status": "consult",
+     "display_status": "limited",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -19648,21 +19648,7 @@
    "x_id": "hibana_moyuru",
    "agency": "",
    "tier": "mid_wave1",
-   "credits": [
-    {
-     "creator_name": "あらへなす",
-     "creator_x_id": "arahenas",
-     "relation_type": "イラスト",
-     "role": "イラストレーター（キャラクターデザイン候補）",
-     "display_status": "open",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ],
-     "checkedAt": "2026-12-17"
-    }
-   ]
+   "credits": []
   },
   {
    "name": "さきねる",
@@ -19772,7 +19758,7 @@
      "creator_x_id": "kyomkyom118",
      "relation_type": "イラスト",
      "role": "ママ",
-     "display_status": "limited",
+     "display_status": "open",
      "priceMin": null,
      "priceText": null,
      "categories": [
