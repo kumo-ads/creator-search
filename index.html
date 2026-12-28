@@ -317,7 +317,7 @@ body:not(.lite) #lite{display:none} body.lite #gl{display:none}
   .hit{grid-template-columns:4px 48px minmax(0,1fr) auto;column-gap:13px;padding:13px 12px}
   .ico{width:48px;height:48px} .edge{width:4px;height:64px}
   .stt{grid-column:3;grid-row:2} .stt .sub{display:none} .stt b{font-size:13px;line-height:1.6}
-  .pr b.np{font-size:12px;line-height:1.9} .cutl{margin-inline:12px}
+  .pr b.np{font-size:12px;line-height:1.9} .dt .nw{display:block} .cutl{margin-inline:12px}
   #pop.price,#pop.st,#pop.cat{width:auto}
   .hit .edge,.hit .ico,.hit .pr{grid-row:1/3} .nm{font-size:16px} .pr b{font-size:19px}
   .det,#vlist .det{grid-template-columns:1fr;padding:4px 14px 22px 78px;gap:14px}
@@ -499,7 +499,7 @@ ul.list{margin:24px -16px 0}
 
 <footer class="foot">
   <span>各クリエイターや団体とは関係のない、非公式のリンク集です。Created by Kumo</span>
-  <span class="chk">「VTuberから探す」は、台帳766件（2026年12月時点）の実データです</span>
+  <span class="chk">「VTuberから探す」は、台帳2,792件（2026年12月時点）の実データです</span>
 </footer>
 
 <div id="pop" hidden></div>
@@ -516,7 +516,7 @@ ul.list{margin:24px -16px 0}
 <script type="module">
 /* ═════════ データ ═════════
    条件から検索：data.js（window.CREATORS）
-   VTuberから検索：entrance2-data.json（scripts/generate_entrance2.mjs で生成。有名層＋中堅層 wave-1） */
+   VTuberから検索：entrance2-data.json（有名層・中堅層・新人層など、入口2の全件） */
 const CATS=[
   {k:'illust',label:'イラスト',layers:['art'],tags:['立ち絵','キャラクターデザイン','アイコン','SD・ミニキャラ','一枚絵','歌ってみた用イラスト','イラスト＋Live2D一括']},
   {k:'model',label:'Live2D・3D',layers:['rig'],tags:['Live2Dモデリング','3Dモデリング','パーツ分け']},
@@ -577,8 +577,8 @@ const agOf=s=>({'個人':'個人勢'})[s]||String(s||'').replace(/（.*$/,'');
 const mmOf=s=>/ママ|mama|mom\b|お母さん|母上|母様|^(まま|母)$/i.test(s)?'ママ':/パパ|papa|父様|^(ぱぱ|父)$|（父）/i.test(s)?'パパ':'';
 const partOf=(s,role)=>{if(/役割未詳/.test(s))return '担当の詳細は未確認';if(/^(ママ|まま|母|お?母様|パパ|ぱぱ|父|お?父様)$/.test(s))return '';s=s.replace(/（(?:ママ|パパ|mama|papa|mom)）$|／ママ$/i,'');return s===role?'':s};
 const VT=(E2?.vtubers||[]).map(v=>{const at=/^\w{1,15}$/.test(v.x_id||'')?v.x_id:'';   // Xの@IDの形でないものは使わない
-  /* 個人勢の@IDは、探すときにだけ使い、画面には出さない。追加の層（tier）で所属がわからない人も、個人勢かもしれないので出さない */
-  return {id:v.name,n:v.name,s:v.name.replace(/（.*$/,''),at,show:!!at&&!/^個人/.test(v.agency||'')&&!(v.tier&&!v.agency),ag:agOf(v.agency),
+  /* 個人勢の@IDは、探すときにだけ使い、画面には出さない。所属がわからない人も、個人勢かもしれないので出さない */
+  return {id:v.name,n:v.name,s:v.name.replace(/（.*$/,''),at,show:!!at&&!!v.agency&&!/^個人/.test(v.agency),ag:agOf(v.agency),
     cr:v.credits.map(c=>{const role=ROLES[c.relation_type]?c.relation_type:'その他';return {role,mm:mmOf(c.role),n:c.creator_name,x:c.creator_x_id,st:E2ST[c.display_status]||'unk',self:!!at&&c.creator_x_id.toLowerCase()===at.toLowerCase(),part:partOf(c.role,role),src:c}})}});
 
 /* ═════════ 層の絵（オリジナル。推し色 KEY で刷り替わる） ═════════ */
@@ -862,8 +862,8 @@ ALL.forEach(c=>c.key=[c.n,c.y,c.id].map(normQ).join('\n'));
 const IDX=new Map(ALL.map(c=>[c.id.toLowerCase(),c])),MADE=new Map;
 for(const v of VT)for(const r of v.cr){const k=r.x.toLowerCase();if(!IDX.has(k))IDX.set(k,{id:r.x,n:r.n,st:r.st,out:1,un:r.st==='unk',m:maskOf(r.src.categories),tags:[],fl:'',...priceOfRow(r.src)});const l=MADE.get(k)||MADE.set(k,[]).get(k);if(!l.includes(v))l.push(v)}
 const byId=id=>IDX.get(String(id).toLowerCase()),refText=c=>c.ref?(/^Skeb/.test(c.ref)?'':'参考 ')+c.ref:'';
-/* 確認日。"2026-12-16" → 12月16日 確認、"2026-12" → 12月 確認 */
-const dayText=c=>{const m=/^\d{4}-(\d{1,2})(?:-(\d{1,2}))?$/.exec(c.d||'');return m?`${+m[1]}月${m[2]?+m[2]+'日':''} 確認`:''};
+/* 最終確認日。"2026-12-16" → 最終確認日 12月16日、"2026-12" → 最終確認日 12月。日付として正しくないものは出さない */
+const dayText=c=>{const m=/^\d{4}-(\d{1,2})(?:-(\d{1,2}))?$/.exec(c.d||'');return m&&+m[1]>=1&&+m[1]<=12&&(!m[2]||(+m[2]>=1&&+m[2]<=new Date(+c.d.slice(0,4),+m[1],0).getDate()))?`<span class="nw">最終確認日</span> <span class="nw">${+m[1]}月${m[2]?+m[2]+'日':''}</span>`:''};
 const blank=()=>({picks:[],price:5,max:null,ask:true,st:'ola',q:'',works:0,type:'',fl:'',ja:false,rate:0,sort:'def',shown:20});
 let S=blank();
 const priceOf=()=>S.max!=null?{max:S.max,t:num(S.max)+'円以内'}:PRICES[S.price];
@@ -937,7 +937,7 @@ function rowHTML(c,o={}){
   return `<li class="row is-${c.st}"${o.layer?` data-layer="${o.layer}"`:''} data-id="${c.id}"><button type="button" class="hit" aria-expanded="false" aria-controls="${id}">${lamp(c.st)}${o.role||''}${ico(o.n?{...c,n:o.n}:c)}
   <span class="who"><span class="nm">${esc(o.n||c.n)}${LTAG[c.lang]?`<small>${LTAG[c.lang]}</small>`:''}</span>${o.part?`<span class="pt">${esc(o.part)}</span>`:''}${o.role?`<span class="stl"><b>${un?UNK:ST[c.st]}</b><span class="sub">${esc(un?'料金も未確認。「条件で探す」にも掲載なし':noteOf(c))}</span></span>`:`<span class="sub">${esc(whatOf(c).slice(0,3).join('、'))}</span>`}</span>
   ${o.role?'':`<span class="stt"><b>${ST[c.st]}</b><span class="sub">${esc(c.cond||noteOf(c))}</span></span>`}
-  <span class="pr">${un?'':yen(c)}${c.ref?`<span class="sub tn rf">${refText(c)}</span>`:''}${un?'':`<span class="sub tn">${dayText(c)}</span>`}</span></button>
+  <span class="pr">${un?'':yen(c)}${c.ref?`<span class="sub tn rf">${refText(c)}</span>`:''}${un?'':`<span class="sub tn dt">${dayText(c)}</span>`}</span></button>
   <div class="fold" id="${id}"><div></div></div></li>`;
 }
 /* 開いた行の人。VTuberの結果では、行に出ている受付状況をそのまま使う */
@@ -1008,7 +1008,7 @@ function renderV(){
   const seen=new Set,open=new Set;V.cr.forEach(r=>{if(['open','limited','ask'].includes(stOf(r)))open.add(ROLES[r.role][1])});
   L.innerHTML=V.cr.map((x,i)=>{const m=ROLES[x.role],st=stOf(x),role=`<span class="role"><b>${x.role}</b>${x.mm||x.self?`<span class="sub">${x.self?'本人':x.mm}</span>`:''}</span>`;
     if(!x.x||(x.self&&st==='none'))return `<li class="row is-${st}" data-layer="${m[0]||''}"><div class="hit">${lamp(x.self?'':'unk')}${role}${ico({id:x.x||x.n,n:x.n,un:1,noid:!x.x})}<span class="who"><span class="nm">${esc(x.n)}</span>${x.part?`<span class="pt">${esc(x.part)}</span>`:''}<span class="stl">${x.self?'<span class="sub">本人が制作</span>':`<b>${UNK}</b><span class="sub">Xアカウントも未確認</span>`}</span></span><span></span></div></li>`;
-    const row=rowHTML({...byId(x.x),st,un:st==='unk'},{role,layer:m[0]||'',pre:'v'+i+'-',n:x.n,part:x.part});
+    const row=rowHTML({...byId(x.x),st,un:st==='unk',d:x.src.checkedAt||''},{role,layer:m[0]||'',pre:'v'+i+'-',n:x.n,part:x.part});
     if(st!=='closed'||!m[1]||seen.has(m[1]))return row;seen.add(m[1]);
     return row.replace(/<\/li>$/,`<a class="alt txt" href="${seekHref(m)}">${seekText(m).replace('人を探す','人をほかに探す')}</a></li>`)}).join('');
   /* 依頼できる人が見つからない分野には、条件で探す道を出す */
