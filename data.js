@@ -15540,5 +15540,6 @@ window.CREATORS = [
   {"id":"anoyode0","name":"Anoyo","categories":["illust"],"status":null,"statusNote":"","priceMin":null,"priceText":null,"checkedAt":"2026-12-27","language":"ja"},
   {"id":"concon777","name":"きゃらこん","categories":["illust"],"status":"limited","statusNote":"個人の方からのご依頼は受け付けておりません","priceMin":null,"priceText":null,"checkedAt":"2026-12-27","language":"ja"},
   {"id":"anlessya","name":"Anlessya","categories":["illust"],"status":"open","statusNote":null,"priceMin":null,"priceText":null,"checkedAt":"2026-12-27","language":"en"},
-  {"id":"vLilyM27","name":"VMWT","categories":["illust"],"status":"open","statusNote":null,"priceMin":null,"priceText":null,"checkedAt":"2026-12-27","language":"ja"}
+  {"id":"vLilyM27","name":"VMWT","categories":["illust"],"status":"open","statusNote":null,"priceMin":null,"priceText":null,"checkedAt":"2026-12-27","language":"ja"},
+  {"id":"AmakamiKonomi","name":"甘狼このみ","categories":["illust"],"status":null,"statusNote":"","priceMin":null,"priceText":null,"checkedAt":"2026-12-30","language":"ja"}
 ];
