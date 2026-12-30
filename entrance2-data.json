@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated": "2026-12-28",
-  "scope": "全層（有名層＋中堅層＋新人層、その他の入口2収集分すべて）",
+  "generated": "2026-12-30",
+  "scope": "全層",
   "source_counts": {
-   "datajs_entries": 15775,
-   "vtubers": 2792,
-   "credits_included": 3936,
-   "creators_unique": 2221,
+   "datajs_entries": 15465,
+   "vtubers": 2800,
+   "credits_included": 3945,
+   "creators_unique": 2222,
    "status_counts": {
     "open": 1532,
-    "limited": 725,
+    "limited": 726,
     "closed": 463,
-    "consult": 1216,
+    "consult": 1224,
     "unknown": 0
    }
   },
@@ -14480,7 +14480,7 @@
      "creator_name": "jimmy",
      "creator_x_id": "jimmy_madomagi",
      "relation_type": "イラスト",
-     "role": "キャラクターデザイン／イラストレーター",
+     "role": "キャラクターデザイン／イラストレーター（神楽めあとして同定した場合の候補。名簿表記「みあ／MeA」との同一性は要X確認）",
      "display_status": "open",
      "priceMin": null,
      "priceText": null,
@@ -16603,7 +16603,7 @@
   {
    "name": "旋風マヨイ",
    "x_id": "TsumujiMayoi",
-   "agency": "",
+   "agency": "ミリプロ",
    "tier": "mid_wave1",
    "credits": [
     {
@@ -16611,6 +16611,19 @@
      "creator_x_id": "rswxx",
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-16"
+    },
+    {
+     "creator_name": "イコモチ",
+     "creator_x_id": "rswxx",
+     "relation_type": "イラスト",
+     "role": "母上",
      "display_status": "consult",
      "priceMin": null,
      "priceText": null,
@@ -22796,7 +22809,7 @@
      "creator_name": "うなぬん",
      "creator_x_id": "unanunofficial",
      "relation_type": "Live2D",
-     "role": "パパ",
+     "role": "パパ（Live2Dモデラー相当・出典表記は「パパ」）",
      "display_status": "open",
      "priceMin": 60000,
      "priceText": "60,000円〜",
@@ -30408,7 +30421,7 @@
      "role": "ママ・イラスト（Art）",
      "display_status": "limited",
      "priceMin": null,
-     "priceText": null,
+     "priceText": "相談10000要検証",
      "categories": [
       "illust"
      ],
@@ -31952,7 +31965,7 @@
      "role": "まま",
      "display_status": "limited",
      "priceMin": null,
-     "priceText": null,
+     "priceText": "相談10000要検証",
      "categories": [
       "illust"
      ],
@@ -37703,7 +37716,7 @@
      "role": "ママ",
      "display_status": "limited",
      "priceMin": null,
-     "priceText": null,
+     "priceText": "相談10000要検証",
      "categories": [
       "illust"
      ],
@@ -50434,7 +50447,7 @@
   {
    "name": "眠雲ツクリ",
    "x_id": "nemukumotsukuri",
-   "agency": "",
+   "agency": "ミリプロ",
    "credits": [
     {
      "creator_name": "りいちゅ",
@@ -71756,6 +71769,166 @@
       "illust"
      ],
      "checkedAt": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "name": "鹿乃まほろ",
+   "x_id": "kano_2525",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "へちま",
+     "creator_x_id": "hechima10040",
+     "relation_type": "イラスト",
+     "role": "mama",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "雨夜リズ",
+   "x_id": "amayoliz_",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "りいちゅ",
+     "creator_x_id": "rityulate",
+     "relation_type": "イラスト",
+     "role": "mommy",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "海琳あおい",
+   "x_id": "MitamaAoi",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "memeno",
+     "creator_x_id": "mementojai",
+     "relation_type": "イラスト",
+     "role": "ママ",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "name": "夕霧レイ",
+   "x_id": "YugiriRay",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "巻羊",
+     "creator_x_id": "rollsheeeep",
+     "relation_type": "イラスト",
+     "role": "mom",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "音ノ乃のの",
+   "x_id": "_nonono_nono",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "甘狼このみ",
+     "creator_x_id": "AmakamiKonomi",
+     "relation_type": "イラスト",
+     "role": "stylist",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "name": "音ノ瀬らこ",
+   "x_id": "OtonoseRaco",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "甘狼このみ",
+     "creator_x_id": "AmakamiKonomi",
+     "relation_type": "イラスト",
+     "role": "お仕立て",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "name": "小廻こま",
+   "x_id": "komawarikoma",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "甘狼このみ",
+     "creator_x_id": "AmakamiKonomi",
+     "relation_type": "イラスト",
+     "role": "お仕立て",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "name": "ゆらぎゆら",
+   "x_id": "_YuraYuragi",
+   "agency": "ミリプロ",
+   "credits": [
+    {
+     "creator_name": "甘狼このみ",
+     "creator_x_id": "AmakamiKonomi",
+     "relation_type": "イラスト",
+     "role": "お仕立て",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-30"
     }
    ]
   }
