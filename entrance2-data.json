@@ -5,13 +5,13 @@
   "source_counts": {
    "datajs_entries": 15731,
    "vtubers": 2805,
-   "credits_included": 4631,
+   "credits_included": 4625,
    "creators_unique": 2665,
    "status_counts": {
-    "open": 1691,
+    "open": 1690,
     "limited": 782,
     "closed": 502,
-    "consult": 1656,
+    "consult": 1651,
     "unknown": 0
    }
   },
@@ -21379,21 +21379,6 @@
      "checkedAt": "2026-12-31"
     },
     {
-     "creator_name": "だっぴー",
-     "creator_x_id": "_dappy__",
-     "relation_type": "動画",
-     "role": "Movie",
-     "roleNormalized": "MV制作",
-     "roleGroup": "video",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "video"
-     ],
-     "checkedAt": "2026-12-31"
-    },
-    {
      "creator_name": "ろぼった",
      "creator_x_id": "robotta86",
      "relation_type": "イラスト",
@@ -24061,19 +24046,6 @@
      "priceText": null,
      "categories": [
       "model"
-     ],
-     "checkedAt": "2026-12-17"
-    },
-    {
-     "creator_name": "jimmy",
-     "creator_x_id": "jimmy_madomagi",
-     "relation_type": "イラスト",
-     "role": "キャラクターデザイン／イラストレーター（神楽めあとして同定した場合の候補。名簿表記「みあ／MeA」との同一性は要X確認）",
-     "display_status": "open",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
      ],
      "checkedAt": "2026-12-17"
     }
@@ -82066,21 +82038,6 @@
      "checkedAt": "2026-12-19"
     },
     {
-     "creator_name": "MONO-Devoid",
-     "creator_x_id": "devoidfire",
-     "relation_type": "動画",
-     "role": "Movie",
-     "roleNormalized": "MV制作",
-     "roleGroup": "video",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "video"
-     ],
-     "checkedAt": "2026-12-30"
-    },
-    {
      "creator_name": "sakiyama",
      "creator_x_id": "sakiyama8ma",
      "relation_type": "動画",
@@ -82269,21 +82226,6 @@
      "checkedAt": "2026-12-18"
     },
     {
-     "creator_name": "kain",
-     "creator_x_id": "kain2525",
-     "relation_type": "音楽",
-     "role": "Mix/Mastering",
-     "roleNormalized": "MIX・マスタリング",
-     "roleGroup": "music",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "music"
-     ],
-     "checkedAt": "2026-12-31"
-    },
-    {
      "creator_name": "sameko",
      "creator_x_id": "ggghostlady",
      "relation_type": "イラスト",
@@ -82306,36 +82248,6 @@
    "x_id": "uni_mafumafu",
    "agency": "個人",
    "credits": [
-    {
-     "creator_name": "MONO-Devoid",
-     "creator_x_id": "devoidfire",
-     "relation_type": "動画",
-     "role": "映像",
-     "roleNormalized": "MV制作",
-     "roleGroup": "video",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "video"
-     ],
-     "checkedAt": "2026-12-30"
-    },
-    {
-     "creator_name": "MONO-Devoid",
-     "creator_x_id": "devoidfire",
-     "relation_type": "動画",
-     "role": "映像",
-     "roleNormalized": "MV制作",
-     "roleGroup": "video",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "video"
-     ],
-     "checkedAt": "2026-12-30"
-    },
     {
      "creator_name": "MONO-Devoid",
      "creator_x_id": "devoidfire",
