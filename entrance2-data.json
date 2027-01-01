@@ -5,13 +5,13 @@
   "source_counts": {
    "datajs_entries": 16659,
    "vtubers": 2941,
-   "credits_included": 7444,
+   "credits_included": 7437,
    "creators_unique": 3987,
    "status_counts": {
     "open": 2588,
     "limited": 1047,
-    "closed": 674,
-    "consult": 3135,
+    "closed": 673,
+    "consult": 3129,
     "unknown": 0
    }
   },
@@ -26092,21 +26092,6 @@
      "checkedAt": "2026-12-24"
     },
     {
-     "creator_name": "はるっと",
-     "creator_x_id": "ani_haltto",
-     "relation_type": "音楽",
-     "role": "mix＆mastering",
-     "roleNormalized": "MIX",
-     "roleGroup": "music",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "music"
-     ],
-     "checkedAt": "2026-12-27"
-    },
-    {
      "creator_name": "快晴P",
      "creator_x_id": "KAISE_P",
      "relation_type": "音楽",
@@ -26137,22 +26122,6 @@
      "checkedAt": "2026-12-19"
     },
     {
-     "creator_name": "エリカチャン",
-     "creator_x_id": "erikarina_vtube",
-     "relation_type": "イラスト",
-     "role": "movie",
-     "roleNormalized": "MV制作",
-     "roleGroup": "video",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust",
-      "model"
-     ],
-     "checkedAt": "2026-12-23"
-    },
-    {
      "creator_name": "ASA",
      "creator_x_id": "Asa_going",
      "relation_type": "イラスト",
@@ -26166,22 +26135,6 @@
       "illust"
      ],
      "checkedAt": "2026-12-17"
-    },
-    {
-     "creator_name": "エリカチャン",
-     "creator_x_id": "erikarina_vtube",
-     "relation_type": "イラスト",
-     "role": "illust",
-     "roleNormalized": "イラスト",
-     "roleGroup": "character",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust",
-      "model"
-     ],
-     "checkedAt": "2026-12-23"
     },
     {
      "creator_name": "UNACHA",
@@ -28384,21 +28337,6 @@
      "relation_type": "音楽",
      "role": "作詞",
      "roleNormalized": "作詞",
-     "roleGroup": "music",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "music"
-     ],
-     "checkedAt": "2026-12-17"
-    },
-    {
-     "creator_name": "水槽",
-     "creator_x_id": "suisoh_",
-     "relation_type": "音楽",
-     "role": "編曲",
-     "roleNormalized": "編曲",
      "roleGroup": "music",
      "display_status": "consult",
      "priceMin": null,
@@ -33109,19 +33047,6 @@
      "relation_type": "イラスト",
      "role": "キャラクターデザイン",
      "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ],
-     "checkedAt": "2026-12-17"
-    },
-    {
-     "creator_name": "ニナハチ",
-     "creator_x_id": "nijuunanayo",
-     "relation_type": "イラスト",
-     "role": "担当イラストレーター",
-     "display_status": "closed",
      "priceMin": null,
      "priceText": null,
      "categories": [
@@ -49255,21 +49180,6 @@
       "model"
      ],
      "checkedAt": "2026-12-24"
-    },
-    {
-     "creator_name": "ロニン",
-     "creator_x_id": "zeth_total",
-     "relation_type": "イラスト",
-     "role": "Beautiful album art",
-     "roleNormalized": "イラスト",
-     "roleGroup": "character",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "illust"
-     ],
-     "checkedAt": "2026-12-31"
     },
     {
      "creator_name": "ロニン",
@@ -116871,21 +116781,6 @@
       "video"
      ],
      "checkedAt": "2026-12-17"
-    },
-    {
-     "creator_name": "Junky",
-     "creator_x_id": "junky_box",
-     "relation_type": "音楽",
-     "role": "Lyrics,Music & Arrangement",
-     "roleNormalized": "Lyrics,Music & Arrangement",
-     "roleGroup": "music",
-     "display_status": "consult",
-     "priceMin": null,
-     "priceText": null,
-     "categories": [
-      "music"
-     ],
-     "checkedAt": "2026-12-30"
     },
     {
      "creator_name": "みくに392",
