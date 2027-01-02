@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "scope": "全層",
   "source_counts": {
    "datajs_entries": 16659,
-   "vtubers": 2941,
-   "credits_included": 7437,
-   "creators_unique": 3987,
+   "vtubers": 2999,
+   "credits_included": 7476,
+   "creators_unique": 3998,
    "status_counts": {
-    "open": 2588,
-    "limited": 1047,
-    "closed": 673,
-    "consult": 3129,
+    "open": 2605,
+    "limited": 1055,
+    "closed": 676,
+    "consult": 3140,
     "unknown": 0
    }
   },
@@ -125795,6 +125795,963 @@
      "checkedAt": "2027-01-01"
     }
    ]
+  },
+  {
+   "name": "ぽんぽこ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "saba",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "AmaLee",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "Bao",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "河崎翠",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "Zentreya",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "riguruma",
+     "creator_x_id": "riguruma",
+     "relation_type": "動画",
+     "role": "Edited by",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "name": "杏仁ミル",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "マカ猫",
+     "creator_x_id": "MakanekoII2O",
+     "relation_type": "イラスト",
+     "role": "illustration",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ],
+     "checkedAt": "2026-12-24"
+    },
+    {
+     "creator_name": "海原カイロ",
+     "creator_x_id": "unabarakairo",
+     "relation_type": "イラスト",
+     "role": "illustration",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "name": "ヘアピンまみれ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "へにゃ・ざ・じーにあす",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "佐佐咲キキ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "タケユキ",
+     "creator_x_id": "Takeyuki_Tkyk",
+     "relation_type": "音楽",
+     "role": "Mix",
+     "roleNormalized": "MIX",
+     "roleGroup": "music",
+     "display_status": "consult",
+     "priceMin": 15000,
+     "priceText": "15,000円〜80,000円",
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "name": "鮫升コモリ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "トマリ",
+     "creator_x_id": "ttomarii",
+     "relation_type": "イラスト",
+     "role": "メインビジュアル",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "creator_name": "乾物ひもの",
+     "creator_x_id": "himono_vtuber",
+     "relation_type": "イラスト",
+     "role": "Live2D",
+     "roleNormalized": "Live2D",
+     "roleGroup": "character",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ],
+     "checkedAt": "2026-12-16"
+    },
+    {
+     "creator_name": "へちま",
+     "creator_x_id": "hechima10040",
+     "relation_type": "イラスト",
+     "role": "キービジュアル",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "空想料理店 蟹",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "アズマリム",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "ファム・ファタル",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "春日部つくし",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "Rurudo",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "市松寿ゞ謡",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "犬塚いちご",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "コンプサウルス",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "ししおー",
+     "creator_x_id": "440mix",
+     "relation_type": "音楽",
+     "role": "Mix",
+     "roleNormalized": "MIX",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": 10000,
+     "priceText": "10,000円〜20,000円",
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "creator_name": "おもちチャウダー",
+     "creator_x_id": "omochigomee",
+     "relation_type": "イラスト",
+     "role": "illust",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "快晴P",
+     "creator_x_id": "KAISE_P",
+     "relation_type": "音楽",
+     "role": "mix",
+     "roleNormalized": "MIX",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": 15000,
+     "priceText": "15,000円〜70,000円",
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "しょくむら",
+     "creator_x_id": "syokumura",
+     "relation_type": "イラスト",
+     "role": "illust",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-25"
+    },
+    {
+     "creator_name": "zukio",
+     "creator_x_id": "mzkch_",
+     "relation_type": "音楽",
+     "role": "inst",
+     "roleNormalized": "作曲",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "name": "毒ヶ衣ちなみ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "乾物ひもの",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "MaiR",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "芽唯",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "たみー",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "琥珀ねね",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "いかり",
+     "creator_x_id": "13_ikari",
+     "relation_type": "イラスト",
+     "role": "Illust",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-16"
+    },
+    {
+     "creator_name": "しろみにみ ݁𓈒𐙚🤍コミティア158⌇の23ab",
+     "creator_x_id": "shiromi_23nimi",
+     "relation_type": "イラスト",
+     "role": "CostumeDesign",
+     "roleNormalized": "デザイン",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "千鳥ひな",
+     "creator_x_id": "Chidori_Hina",
+     "relation_type": "動画",
+     "role": "Movie",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "風瑛なづき",
+     "creator_x_id": "huei_naduki",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザインママ",
+     "roleNormalized": "デザイン",
+     "roleGroup": "character",
+     "display_status": "closed",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "rikka",
+     "creator_x_id": "rossignuol",
+     "relation_type": "イラスト",
+     "role": "Live2dモデリングママ",
+     "roleNormalized": "Live2D",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "design"
+     ],
+     "checkedAt": "2026-12-26"
+    },
+    {
+     "creator_name": "おゆざき",
+     "creator_x_id": "oyzk_2nc",
+     "relation_type": "動画",
+     "role": "OP/ED動画",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "name": "志士雄",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "にーな",
+     "creator_x_id": "sunsun_2727",
+     "relation_type": "イラスト",
+     "role": "Illustration",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "closed",
+     "priceMin": 28000,
+     "priceText": "28,000円〜",
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "メリッサ",
+     "creator_x_id": "LockP_melissa",
+     "relation_type": "音楽",
+     "role": "Lyric&Music&Mix",
+     "roleNormalized": "作詞・作曲・MIX",
+     "roleGroup": "music",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "name": "ヤミクモケリン",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "敷嶋てとら",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "アキモトユウスケ",
+     "creator_x_id": "_uskuskusk_",
+     "relation_type": "音楽",
+     "role": "MIX・マスタリング",
+     "roleNormalized": "MIX・マスタリング",
+     "roleGroup": "music",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "塚本のべる",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "雪乃下ぴお",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "花幽カノン",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "音枝優日",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "ルキ（RxR-STUDIO）",
+     "creator_x_id": "Luki_RxR",
+     "relation_type": "音楽",
+     "role": "Encode",
+     "roleNormalized": "エンコード",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": 9000,
+     "priceText": "9,000円〜",
+     "categories": [
+      "music",
+      "video"
+     ],
+     "checkedAt": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "name": "小花衣ももみ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "かしこまり",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "紡生ムルク",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "花守へるし",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "らいり（らいり_movie）",
+     "creator_x_id": "_Rai28",
+     "relation_type": "動画",
+     "role": "MV",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "open",
+     "priceMin": 5000,
+     "priceText": "5,000円〜",
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "桃川うさぴ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "まぐろな",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "鴨見カモミ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "朔夜トバリ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "江戸川スミス",
+     "creator_x_id": "edogawa_smith",
+     "relation_type": "音楽",
+     "role": "楽曲制作",
+     "roleNormalized": "作曲",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2027-01-01"
+    },
+    {
+     "creator_name": "Keinoaza",
+     "creator_x_id": "aza_exist",
+     "relation_type": "音楽",
+     "role": "MIX",
+     "roleNormalized": "MIX",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": 8000,
+     "priceText": "8,000円〜15,000円",
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "白鳥怜奈",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "ナナホシナナ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "海月シェル",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "まさる.jp",
+     "creator_x_id": "masarudottocom",
+     "relation_type": "イラスト",
+     "role": "キャラクターデザイン",
+     "roleNormalized": "デザイン",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": "Skeb 50,000円〜",
+     "categories": [
+      "illust",
+      "model"
+     ],
+     "checkedAt": "2026-12-23"
+    },
+    {
+     "creator_name": "pasako",
+     "creator_x_id": "pachiko_blender",
+     "relation_type": "3D",
+     "role": "3Dモデラー",
+     "roleNormalized": "3D",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": 700000,
+     "priceText": "700,000円〜",
+     "categories": [
+      "model"
+     ],
+     "checkedAt": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "name": "天曰ひよ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "ひととぎ／Hitotogi",
+     "creator_x_id": "hitotogi",
+     "relation_type": "動画",
+     "role": "Movie",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "open",
+     "priceMin": 30000,
+     "priceText": "30,000円〜",
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "name": "夜想といき",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "やまふぁ",
+     "creator_x_id": "yamafa2525",
+     "relation_type": "音楽",
+     "role": "music &mix",
+     "roleNormalized": "作曲・MIX",
+     "roleGroup": "music",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-18"
+    },
+    {
+     "creator_name": "☽",
+     "creator_x_id": "Sirotuki_nown",
+     "relation_type": "イラスト",
+     "role": "いらすと",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": 3000,
+     "priceText": "3,000円",
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "name": "YU-RI",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "夜都",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "syunA",
+     "creator_x_id": "sy_u_n4",
+     "relation_type": "音楽",
+     "role": "Music",
+     "roleNormalized": "作曲",
+     "roleGroup": "music",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-15"
+    },
+    {
+     "creator_name": "らるか",
+     "creator_x_id": "RullCu10",
+     "relation_type": "動画",
+     "role": "Movie",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "目安5,000円〜",
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-19"
+    },
+    {
+     "creator_name": "Degarashi",
+     "creator_x_id": "degarashi_01",
+     "relation_type": "動画",
+     "role": "Animation",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "video"
+     ],
+     "checkedAt": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "name": "白石香月",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "葉山翠",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "汐音ベリーちゃん",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "ALmic",
+     "creator_x_id": "ALmic_al",
+     "relation_type": "イラスト",
+     "role": "イラスト",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "open",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "name": "朝陽にいな",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "どせい",
+     "creator_x_id": "DoseisanUt",
+     "relation_type": "イラスト",
+     "role": "Illust",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "illust",
+      "model"
+     ],
+     "checkedAt": "2026-12-23"
+    },
+    {
+     "creator_name": "アキモトユウスケ",
+     "creator_x_id": "_uskuskusk_",
+     "relation_type": "音楽",
+     "role": "Mix",
+     "roleNormalized": "MIX",
+     "roleGroup": "music",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "music"
+     ],
+     "checkedAt": "2026-12-17"
+    },
+    {
+     "creator_name": "たんしお",
+     "creator_x_id": "shino_bu15",
+     "relation_type": "動画",
+     "role": "Movie",
+     "roleNormalized": "MV制作",
+     "roleGroup": "video",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "video"
+     ],
+     "checkedAt": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "name": "のりまきゆずゆ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": [
+    {
+     "creator_name": "犬山ななみ",
+     "creator_x_id": "zo3mie",
+     "relation_type": "イラスト",
+     "role": "Live2Dモデルイラスト",
+     "roleNormalized": "イラスト",
+     "roleGroup": "character",
+     "display_status": "limited",
+     "priceMin": null,
+     "priceText": "Skeb 20,000円〜",
+     "categories": [
+      "illust"
+     ],
+     "checkedAt": "2026-12-23"
+    },
+    {
+     "creator_name": "Lost",
+     "creator_x_id": "Lost_live2d",
+     "relation_type": "イラスト",
+     "role": "Live2Dモデルモデリング",
+     "roleNormalized": "Live2D",
+     "roleGroup": "character",
+     "display_status": "consult",
+     "priceMin": null,
+     "priceText": null,
+     "categories": [
+      "model"
+     ],
+     "checkedAt": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "name": "小雪Yukichan",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "天羽ぎん",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "黒月夜桜",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "炉なる",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "海日月ぷらむ",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
+  },
+  {
+   "name": "瑠璃野ねも",
+   "x_id": null,
+   "agency": "独立系",
+   "credits": []
   }
  ]
 }
